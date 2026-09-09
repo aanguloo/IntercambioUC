@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  resources :posts, except: [:edit, :new] do
+    collection do
+      get 'formulario', as: :new
+    end
   
   root 'home#index'
   get "home/index"
