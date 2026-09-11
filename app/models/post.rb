@@ -1,5 +1,6 @@
 class Post < ApplicationRecord
-  belongs_to :user
+  # quitar optional
+  belongs_to :user, optional: true
   validates :titulo, presence: true
   validates :descripcion, presence: true
   validates :user_id, presence: true
