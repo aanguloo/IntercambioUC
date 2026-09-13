@@ -16,4 +16,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :requests
+  resources :notifications
 end

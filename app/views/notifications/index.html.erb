@@ -1,0 +1,15 @@
+<h1>Tus Notificaciones</h1>
+
+<% if @notifications.any? %>
+  <% @notifications.each do |notification| %>
+    <div class="notification">
+      <p><%= notification.texto %></p>
+      <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
+      <p>
+        <%= link_to "Ver solicitud", solicitud_path(notification.solicitud) %>
+      </p>
+    </div>
+  <% end %>
+<% else %>
+  <p>No tienes notificaciones.</p>
+<% end %>
