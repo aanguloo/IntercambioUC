@@ -14,7 +14,8 @@ class RequestsController < ApplicationController
     def create
         @request = Request.new(request_params)
         @request.estado = "Pendiente"
-        #@request.usuario_id = current_user.id (se necesita login y Devise)
+        #@request.id_solicitante = current_user.id (se necesita login y Devise)
+        #@request.id_solicitado = post.user (se necesita login)
         @request.id_solicitante = 1 # Hardcodeado por ahora, se necesita login y Devise
         @request.id_solicitado = 2 # Hardcodeado por ahora, se necesita login y Devise
         @request.id_publicacion = 1 # Hardcodeado por ahora, se necesita login y Devise
@@ -27,7 +28,7 @@ class RequestsController < ApplicationController
 
     private
     def request_params
-        params.require(:request).permit(:title, :body, :description, :author)
+        params.require(:request).permit(:id_solicitante, :id_solicitado, :id_publicacion, :mensaje)
     end
     
 end
