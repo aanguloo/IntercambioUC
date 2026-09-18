@@ -3,7 +3,7 @@ class CreateUsers < ActiveRecord::Migration[8.1]
     create_table :users do |t|
       t.string :name
       t.float :average_rating
-      t.string :status
+      t.string :status, default: "activo"
       t.datetime :registration_date
 
       t.timestamps

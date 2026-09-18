@@ -24,8 +24,18 @@
   </head>
 
   <body>
-    <%= yield %>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+  <% if credential_signed_in? %>
+    <p>Logged in as <%= current_credential.user.name %></p>
+    <%= link_to "Edit", edit_credential_registration_path %>
+    <%= button_to "Sign out", destroy_credential_session_path, method: :delete %>
+  <% else %>
+    <%= link_to "Sign in", new_credential_session_path %>
+    <%= link_to "Sign up", new_credential_registration_path %>
+  <% end %>
+
+  <p class="notice"><%= notice %></p>
+  <p class="alert"><%= alert %></p>
+
+  <%= yield %>
   </body>
 </html>

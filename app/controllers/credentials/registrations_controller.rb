@@ -10,9 +10,27 @@ class Credentials::RegistrationsController < Devise::RegistrationsController
   # end
 
   # POST /resource
-  # def create
-  #   super
-  # end
+  def create
+    @user = User.new(name: params[:credential][:name])
+    
+    if @user.save
+      build_resource(sign_up_params)
+      resource.user = @user
+
+      if resource.save
+        sign_up(resource_name, resource)
+        respond_with resource, location: after_sign_up_path_for(resource)
+      else
+        @user.destroy
+        clean_up_passwords(resource)
+        respond_with resource
+      end
+    else
+      build_resource(sign_up_params)
+      respond_with resource
+    end
+
+  end
 
   # GET /resource/edit
   # def edit

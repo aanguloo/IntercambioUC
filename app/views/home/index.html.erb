@@ -1,10 +1,2 @@
 <!-- app/views/home/index.html.erb -->
 <h1>Welcome</h1>
-
-<% if credential_signed_in? %>
-  <p>Welcome <%= current_credential.email %></p>
-  <%= link_to 'Sign out', destroy_credential_session_path, method: :delete %>
-<% else %>
-  <%= link_to 'Sign in', new_credential_session_path %> |
-  <%= link_to 'Sign up', new_credential_registration_path %>
-<% end %>
