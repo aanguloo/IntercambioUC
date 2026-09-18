@@ -1,0 +1,43 @@
+<h1>Formulario de Publicación</h1>
+<%= form_with model: @post do |form| %>
+<div>
+    <div>
+        <%= form.label :Titulo %><br>
+        <%= form.text_field :titulo %>
+        <% @post.errors.full_messages_for(:titulo).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    <div>
+        <%= form.label :Modalidad %><br>
+        <%= form.select :modalidad, [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]], { include_blank: "Selecciona" } %>
+        <% @post.errors.full_messages_for(:modalidad).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+        <%= form.label :Categoría %><br>
+        <%= form.text_field :categoria %>
+        <% @post.errors.full_messages_for(:categoria).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    
+    # Borrar cuando haya usuario
+    <div>
+        <%= form.label :user_id, "Usuario" %>
+        <%= form.collection_select :user_id, User.all, :id, :nombre %>
+    </div>
+
+    <div>
+        <%= form.label :Descripcion %><br>
+        <%= form.text_area :descripcion %>
+        <% @post.errors.full_messages_for(:descripcion).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    <div>
+    <%= form.submit%>
+    </div>
+</div>
+<% end %>
+
+<%= link_to "Cancelar", root_path %>
