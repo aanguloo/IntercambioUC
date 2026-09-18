@@ -27,7 +27,9 @@ class Credentials::RegistrationsController < Devise::RegistrationsController
       end
     else
       build_resource(sign_up_params)
-      respond_with resource
+      @user.errors.full_messages.each { |msg| resource.errors.add(:base, msg) }
+      clean_up_passwords(resource)
+      render :new, status: :unprocessable_entity
     end
 
   end
