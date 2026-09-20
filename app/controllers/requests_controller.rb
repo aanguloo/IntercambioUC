@@ -8,17 +8,16 @@ class RequestsController < ApplicationController
     end
 
     def new
-        @request = Request.new
+        @post = Post.find(params[:post_id])
+        @request = Request.new(post: @post)
     end
 
     def create
+        @post = Post.find(params[:post_id])
         @request = Request.new(request_params)
         @request.estado = "Pendiente"
-        #@request.id_solicitante = current_user.id (se necesita login y Devise)
-        #@request.id_solicitado = post.user (se necesita login)
-        @request.id_solicitante = 1 # Hardcodeado por ahora, se necesita login y Devise
-        @request.id_solicitado = 2 # Hardcodeado por ahora, se necesita login y Devise
-        @request.id_publicacion = 1 # Hardcodeado por ahora, se necesita login y Devise
+        @request.solicitante = current_user (se necesita login y Devise)
+        @request.post = @post
         if @request.save
             redirect_to action: 'show', id: @request.id
         else
@@ -28,7 +27,7 @@ class RequestsController < ApplicationController
 
     private
     def request_params
-        params.require(:request).permit(:id_solicitante, :id_solicitado, :id_publicacion, :mensaje)
+        params.require(:request).permit(:mensaje)
     end
     
 end

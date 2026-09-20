@@ -1,7 +1,7 @@
-<h1><%= @request.id_publicacion %></h1>
-<p><strong>Solicitante:</strong> <%= @request.id_solicitante %></p>
-<p><strong>Solicitado:</strong> <%= @request.id_solicitado %></p>
-<p><strong>Articulo solicitado:</strong> <%= @request.id_publicacion %></p>
+<h1><%= @request.post.titulo %></h1>
+<p><strong>Solicitante:</strong> <%= @request.solicitante.nombre %></p>
+<p><strong>Solicitado:</strong> <%= @request.solicitado.nombre %></p>
+<p><strong>Articulo solicitado:</strong> <%= @request.post.titulo %></p>
 <p><strong>Mensaje:</strong> <%= @request.mensaje %></p>
 <p><strong>Fecha de publicación:</strong> <%= @request.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @request.estado %></p>
