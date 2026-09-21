@@ -1,6 +1,6 @@
 class NotificationsController < ApplicationController
     before_action :set_notification, only: [:mark_as_read]
-    
+    before_action :authenticate_credential!, only: [:index, :mark_as_read, :show]
     def index
         @notifications = current_user.notifications.recent
     end
