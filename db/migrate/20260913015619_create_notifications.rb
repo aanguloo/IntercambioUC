@@ -1,0 +1,11 @@
+class CreateNotifications < ActiveRecord::Migration[8.1]
+  def change
+    create_table :notifications do |t|
+      t.integer :usuario_solicitado
+      t.references :request, null: false, foreign_key: true
+      t.boolean :read
+
+      t.timestamps
+    end
+  end
+end

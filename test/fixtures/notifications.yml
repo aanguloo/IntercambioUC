@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  usuario_solicitado: 1
+  request: one
+  read: false
+
+two:
+  usuario_solicitado: 1
+  request: two
+  read: false

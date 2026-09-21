@@ -6,4 +6,7 @@
 <p><strong>Fecha de publicación:</strong> <%= @post.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @post.estado %></p>
 
+<%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
+
+
 <%= link_to "Volver", root_path, class: 'btn primary' %>

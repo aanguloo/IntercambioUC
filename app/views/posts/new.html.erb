@@ -21,11 +21,6 @@
         <% end %>
     </div>
     
-    # Borrar cuando haya usuario
-    <div>
-        <%= form.label :user_id, "Usuario" %>
-        <%= form.collection_select :user_id, User.all, :id, :nombre %>
-    </div>
 
     <div>
         <%= form.label :Descripcion %><br>
