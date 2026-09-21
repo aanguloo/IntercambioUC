@@ -6,7 +6,7 @@ class PostsController < ApplicationController
   def create
     @post = Post.new(post_params)
     @post.estado = "Disponible"
-    @post.user_id = 1 #current_user.id
+    @post.user_id = current_user.id
     if @post.save
       redirect_to action: 'show', id: @post.id, notice: 'Se creó la publicación exitosamente'
     else
