@@ -1,4 +1,6 @@
 class PostsController < ApplicationController
+  before_action :authenticate_credential!, only: [:new, :create]
+
   def index
     @post = Post.all
   end
