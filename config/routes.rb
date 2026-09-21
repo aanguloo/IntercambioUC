@@ -19,16 +19,17 @@ Rails.application.routes.draw do
 
   resources :notifications
   resources :posts, except: [:edit] do
-    resources :requests, only: [:create, :new, :show] 
+    resources :requests, only: [:create, :new, :show] do
+      member do
+        patch :accept
+        patch :reject
+      end
+    end
   end
   
   resources :notifications, only: [:index, :show] do
     member do
       patch :mark_as_read
-    end
-    collection do
-      patch :mark_all_as_read
-    end
-    
+    end    
   end
 end

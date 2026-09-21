@@ -1,4 +1,6 @@
 class RequestsController < ApplicationController
+    before_action :set_request, only: [:show, :accept, :reject]
+    
     def index
         @request = Request.all
     end
@@ -25,9 +27,24 @@ class RequestsController < ApplicationController
         end
     end
 
+     def accept
+        @request.accept!
+        redirect_to action: 'show', id: @request.id, notice: "Solicitud aceptada"
+    end
+
+    def reject
+        @request.reject!
+        redirect_to action: 'show', id: @request.id, notice: "Solicitud rechazada"
+    end
+
     private
     def request_params
         params.require(:request).permit(:mensaje)
+    end
+
+    def set_request
+        @request = Request.find(params[:id])
+        redirect_to root_path, alert: "No autorizado" unless @request.solicitado == current_user
     end
     
 end
