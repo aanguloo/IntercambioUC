@@ -1,30 +1,18 @@
 class NotificationsController < ApplicationController
+    before_action :set_notification, only: [:mark_as_read]
+    
     def index
-        @notification = Notification.all
-        @notifications.unread.update_all(read: true)
+        @notifications = current_user.notifications.recent
+    end
+
+    def mark_as_read
+        @notification.mark_as_read!
+        redirect_back fallback_location: notifications_path
     end
 
     def show
-        @notification = Notification.find(params[:id])
+        @notification = current_user.notifications.find(params[:id])
     end
 
-    def new
-        @notification = Notification.new
-    end
 
-    def create
-        @notification = Notification.new(notification_params)
-        #@notification.id_solicitante = current_user.id (se necesita login y Devise)
-        #@notification.id_solicitado = user.id (se necesita login)
-        if @notification.save
-            redirect_to action: 'show', id: @notification.id
-        else
-            render :new, status: :unprocessable_entity
-        end
-    end
-
-    private
-    def notification_params
-        params.require(:notification).permit(:usuario_solicitado, :solicitud)
-    end
 end

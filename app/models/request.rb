@@ -13,7 +13,7 @@ class Request < ApplicationRecord
     private
 
     def notificacion
-        Notification.create!(usuario_solicitado: 1, request: self, read: false) #Cambiar
+        notifications.create!(user: solicitado) 
     end
         
 end

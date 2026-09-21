@@ -5,5 +5,6 @@ class User < ApplicationRecord
     validates :average_rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }
     has_many :posts, dependent: :destroy
     has_many :requests_solicitante, class_name: "Request", foreign_key: "id_solicitante", dependent: :destroy
+    has_many :notifications, dependent: :destroy
     
 end
