@@ -16,7 +16,7 @@ class RequestsController < ApplicationController
         @post = Post.find(params[:post_id])
         @request = Request.new(request_params)
         @request.estado = "Pendiente"
-        @request.solicitante = current_user (se necesita login y Devise)
+        @request.id_requester = 1 #current_user
         @request.post = @post
         if @request.save
             redirect_to action: 'show', id: @request.id
