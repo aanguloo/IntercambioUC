@@ -1,0 +1,24 @@
+<h1> Tus Chats </h1>
+
+<% if @chats.any? %>
+
+  <% @chats.each do |chat| %>
+    <div class="chat">
+      <p><strong>Chat con:</strong> <%= chat.user_one == current_user ? chat.user_two.name : chat.user_one.name %></p>
+      <p><strong>Último mensaje:</strong> <%= chat.messages.last&.content || "No hay mensajes aún" %></p>
+      <small><%= time_ago_in_words(chat.updated_at) %> atrás</small>
+      <p>
+        <%= link_to "Ver Chat", chat_path(chat) %>
+      </p>
+      <p>
+        <%= link_to "Ver solicitud", post_request_path(chat.request.post, chat.request) %>
+      </p>
+    </div>
+  <% end %>
+
+  <% else %>
+    <p> No tienes chats aún </p>
+
+<% end %>
+
+<%= link_to "Volver", root_path, class: 'btn primary' %>
