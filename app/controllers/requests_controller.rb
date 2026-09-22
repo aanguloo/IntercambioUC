@@ -1,6 +1,7 @@
 class RequestsController < ApplicationController
     before_action :set_request, only: [:show, :accept, :reject]
     
+    before_action :authenticate_credential!, only: [:new, :create]
     def index
         @request = Request.all
     end

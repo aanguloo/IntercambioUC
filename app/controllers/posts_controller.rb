@@ -1,6 +1,8 @@
 class PostsController < ApplicationController
+  before_action :authenticate_credential!, only: [:new, :create]
+
   def index
-    @post = Post.all
+    @posts = Post.all.order(created_at: :desc)
   end
 
   def create
