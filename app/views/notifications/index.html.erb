@@ -3,7 +3,8 @@
 <% if @notifications.any? %>
 
   <% @notifications.each do |notification| %>
-    <div class="notifications">
+    <div class="notification">
+      <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
       <p><%= notification.texto %></p>
       <p><%= notification.request.estado %></p>
       <p><%= notification.read ? "Leído" : "No leído" %></p>

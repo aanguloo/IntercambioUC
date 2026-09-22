@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :notifications
+
   resources :posts, except: [:edit] do
     resources :requests, only: [:create, :new, :show] do
       member do
@@ -32,4 +32,8 @@ Rails.application.routes.draw do
       patch :mark_as_read
     end    
   end
+
+  resources :chats
+  resources :messages
+
 end

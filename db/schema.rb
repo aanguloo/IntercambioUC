@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_21_210023) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_22_192920) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "chats", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "request_id", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_one_id", null: false
+    t.bigint "user_two_id", null: false
+    t.index ["request_id"], name: "index_chats_on_request_id"
+    t.index ["user_one_id"], name: "index_chats_on_user_one_id"
+    t.index ["user_two_id"], name: "index_chats_on_user_two_id"
+  end
 
   create_table "credentials", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -27,6 +38,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_21_210023) do
     t.index ["email"], name: "index_credentials_on_email", unique: true
     t.index ["reset_password_token"], name: "index_credentials_on_reset_password_token", unique: true
     t.index ["user_id"], name: "index_credentials_on_user_id"
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.bigint "chat_id", null: false
+    t.datetime "created_at", null: false
+    t.text "mensaje"
+    t.bigint "reciever_id", null: false
+    t.bigint "sender_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_id"], name: "index_messages_on_chat_id"
+    t.index ["reciever_id"], name: "index_messages_on_reciever_id"
+    t.index ["sender_id"], name: "index_messages_on_sender_id"
   end
 
   create_table "notifications", force: :cascade do |t|
@@ -74,7 +97,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_21_210023) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "chats", "requests"
+  add_foreign_key "chats", "users", column: "user_one_id"
+  add_foreign_key "chats", "users", column: "user_two_id"
   add_foreign_key "credentials", "users"
+  add_foreign_key "messages", "chats"
+  add_foreign_key "messages", "users", column: "reciever_id"
+  add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "notifications", "requests"
   add_foreign_key "notifications", "users"
   add_foreign_key "posts", "users"

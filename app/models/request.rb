@@ -3,25 +3,27 @@ class Request < ApplicationRecord
     belongs_to :post
     validates :mensaje, presence: true
     has_many :notifications, dependent: :destroy
+    has_one :chat, dependent: :destroy
 
     enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada" }
-
-    def accept!
-        update!(estado: :accepted)
-        post.update!(estado: "En proceso de intercambio")
-        # Chat.create!(user_one: requester, user_two: solicitado)  # ajusta a tu esquema de Chat
-    end
-
-  def reject!
-    update!(estado: :rejected)
-    notifications.destroy_all
-  end
-
-    after_create_commit :notificacion
 
     def solicitado
         post.user
     end
+
+    def accept!
+        update!(estado: :accepted)
+        post.update!(estado: "En proceso de intercambio")
+        create_chat!(user_one: solicitante, user_two: solicitado)
+    end
+
+    def reject!
+        update!(estado: :rejected)
+        notifications.destroy_all
+    end
+
+    after_create_commit :notificacion
+
 
     private
 

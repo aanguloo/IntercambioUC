@@ -1,0 +1,3 @@
+<h1> Chat </h1>
+<p><strong>Chat con:</strong> <%= @chat.user_one == current_user ? @chat.user_two.name : @chat.user_one.name %></p>
+<p><strong>Solicitud:</strong> <%= @chat.request.id %></p>
