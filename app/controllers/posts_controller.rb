@@ -6,7 +6,7 @@ class PostsController < ApplicationController
   def create
     @post = Post.new(post_params)
     @post.estado = "Disponible"
-    #@post.usuario_id = current_user.id (se necesita login y Devise)
+    @post.user_id = current_user.id
     if @post.save
       redirect_to action: 'show', id: @post.id, notice: 'Se creó la publicación exitosamente'
     else
@@ -28,7 +28,7 @@ class PostsController < ApplicationController
 
   private
   def post_params
-    params.require(:post).permit(:titulo, :descripcion, :modalidad, :categoria, :user_id) #agregar fecha
+    params.require(:post).permit(:titulo, :descripcion, :modalidad, :categoria) #agregar fecha
   end
 
 end
