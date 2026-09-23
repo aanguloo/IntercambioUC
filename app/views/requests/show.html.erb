@@ -6,4 +6,27 @@
 <p><strong>Fecha de publicación:</strong> <%= @request.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @request.estado %></p>
 
+<% if @request.accepted? %>
+  <div class="confirmacion-intercambio">
+    <p>
+      <strong>Confirmación solicitante:</strong>
+      <%= @request.confirmed_by_solicitante? ? "Confirmado" : "Pendiente" %>
+    </p>
+    <p>
+      <strong>Confirmación solicitado:</strong>
+      <%= @request.confirmed_by_solicitado? ? "Confirmado" : "Pendiente" %>
+    </p>
+
+    <% if current_user == @request.solicitante && !@request.confirmed_by_solicitante? %>
+      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+    <% elsif current_user == @request.solicitado && !@request.confirmed_by_solicitado? %>
+      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+    <% end %>
+  </div>
+<% end %>
+
+<% if @request.completed? %>
+  <p class="badge-estado badge-no-disponible">Intercambio completado</p>
+<% end %>
+
 <%= link_to "Volver", root_path, class: 'btn primary' %>

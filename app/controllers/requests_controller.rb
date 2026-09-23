@@ -1,5 +1,5 @@
 class RequestsController < ApplicationController
-    before_action :set_request, only: [:show, :accept, :reject]
+    before_action :set_request, only: [:show, :accept, :reject, :confirm]
     
     before_action :authenticate_credential!, only: [:new, :create]
     def index
@@ -38,6 +38,11 @@ class RequestsController < ApplicationController
         redirect_to action: 'show', id: @request.id, notice: "Solicitud rechazada"
     end
 
+    def confirm
+        @request.confirm!(current_user)
+        redirect_to action: 'show', id: @request.id, notice: "Confirmación registrada"
+    end
+
     private
     def request_params
         params.require(:request).permit(:mensaje)
@@ -45,7 +50,9 @@ class RequestsController < ApplicationController
 
     def set_request
         @request = Request.find(params[:id])
-        redirect_to root_path, alert: "No autorizado" unless @request.solicitado == current_user
+        unless [@request.solicitante, @request.solicitado].include?(current_user)
+            redirect_to root_path, alert: "No autorizado"
+        end
     end
     
 end
