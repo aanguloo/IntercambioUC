@@ -51,7 +51,8 @@ class RequestsController < ApplicationController
     def set_request
         @request = Request.find(params[:id])
         unless [@request.solicitante, @request.solicitado].include?(current_user)
-        redirect_to root_path, alert: "No autorizado"
+            redirect_to root_path, alert: "No autorizado"
+        end
     end
     
 end
