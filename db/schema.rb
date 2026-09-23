@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_23_213625) do
+ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -67,6 +67,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_213625) do
     t.datetime "created_at", null: false
     t.string "descripcion"
     t.string "estado"
+    t.date "fecha"
     t.string "modalidad"
     t.string "titulo"
     t.datetime "updated_at", null: false
@@ -79,7 +80,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_213625) do
     t.boolean "confirmed_by_solicitante"
     t.datetime "created_at", null: false
     t.string "estado"
+    t.integer "id_publicacion"
     t.integer "id_requester"
+    t.integer "id_solicitado"
+    t.integer "id_solicitante"
     t.text "mensaje"
     t.bigint "post_id", null: false
     t.datetime "updated_at", null: false

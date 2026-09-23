@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  id_solicitante: 1
+  id_solicitado: 1
+  id_publicacion: 1
+  mensaje: MyText
+  estado: MyString
+
+two:
+  id_solicitante: 1
+  id_solicitado: 1
+  id_publicacion: 1
+  mensaje: MyText
+  estado: MyString
