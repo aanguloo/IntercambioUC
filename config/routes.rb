@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
   devise_for :credentials, controllers: {
-  registrations: 'credentials/registrations'
+  registrations: "credentials/registrations"
 }
-  
-  root to: 'home#index'
+
+  root to: "home#index"
   get "home/index"
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -18,8 +18,8 @@ Rails.application.routes.draw do
   # root "posts#index"
 
 
-  resources :posts, except: [:edit] do
-    resources :requests, only: [:create, :new, :show] do
+  resources :posts, except: [ :edit ] do
+    resources :requests, only: [ :create, :new, :show ] do
       member do
         patch :accept
         patch :reject
@@ -27,14 +27,13 @@ Rails.application.routes.draw do
       end
     end
   end
-  
-  resources :notifications, only: [:index, :show] do
+
+  resources :notifications, only: [ :index, :show ] do
     member do
       patch :mark_as_read
-    end    
+    end
   end
 
   resources :chats
   resources :messages
-
 end

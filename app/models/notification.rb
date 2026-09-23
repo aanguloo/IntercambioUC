@@ -3,7 +3,8 @@ class Notification < ApplicationRecord
   belongs_to :request
 
   def texto
-    "#{request.solicitante.name} te ha enviado una solicitud de intercambio para #{request.post.titulo}. Mensaje: #{request.mensaje}"
+    "#{request.solicitante.name} te ha enviado una solicitud de intercambio " \
+    "para #{request.post.titulo}. Mensaje: #{request.mensaje}"
   end
 
   scope :unread, -> { where(read: false) }
@@ -12,5 +13,4 @@ class Notification < ApplicationRecord
   def mark_as_read!
     update!(read: true)
   end
-  
 end

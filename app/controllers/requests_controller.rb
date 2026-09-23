@@ -1,58 +1,57 @@
 class RequestsController < ApplicationController
-    before_action :set_request, only: [:show, :accept, :reject, :confirm]
-    
-    before_action :authenticate_credential!, only: [:new, :create]
+  before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
+
+    before_action :authenticate_credential!, only: [ :new, :create ]
     def index
-        @request = Request.all
+      @request = Request.all
     end
 
     def show
-        @request = Request.find(params[:id])
+      @request = Request.find(params[:id])
     end
 
     def new
-        @post = Post.find(params[:post_id])
+      @post = Post.find(params[:post_id])
         @request = Request.new(post: @post)
     end
 
     def create
-        @post = Post.find(params[:post_id])
+      @post = Post.find(params[:post_id])
         @request = Request.new(request_params)
         @request.estado = "Pendiente"
         @request.solicitante = current_user
         @request.post = @post
         if @request.save
-            redirect_to action: 'show', id: @request.id
+          redirect_to action: "show", id: @request.id
         else
-            render :new, status: :unprocessable_entity
+          render :new, status: :unprocessable_entity
         end
     end
 
      def accept
-        @request.accept!
-        redirect_to action: 'show', id: @request.id, notice: "Solicitud aceptada"
+       @request.accept!
+        redirect_to action: "show", id: @request.id, notice: "Solicitud aceptada"
     end
 
     def reject
-        @request.reject!
-        redirect_to action: 'show', id: @request.id, notice: "Solicitud rechazada"
+      @request.reject!
+        redirect_to action: "show", id: @request.id, notice: "Solicitud rechazada"
     end
 
     def confirm
-        @request.confirm!(current_user)
-        redirect_to action: 'show', id: @request.id, notice: "Confirmación registrada"
+      @request.confirm!(current_user)
+        redirect_to action: "show", id: @request.id, notice: "Confirmación registrada"
     end
 
     private
-    def request_params
+      def request_params
         params.require(:request).permit(:mensaje)
-    end
+      end
 
     def set_request
-        @request = Request.find(params[:id])
-        unless [@request.solicitante, @request.solicitado].include?(current_user)
-            redirect_to root_path, alert: "No autorizado"
+      @request = Request.find(params[:id])
+        unless [ @request.solicitante, @request.solicitado ].include?(current_user)
+          redirect_to root_path, alert: "No autorizado"
         end
     end
-    
 end
