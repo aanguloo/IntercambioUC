@@ -1,0 +1,20 @@
+<div class="catalogo-header">
+    <h1>Catálogo de publicaciones</h1>
+    <%= link_to "New Post", new_post_path, class: 'btn primary' %>
+</div>
+
+<div class="catalogo-grid">
+  <% @posts.each do |post| %>
+    <div class="catalogo-item">
+      <h2><%= post.titulo %></h2>
+      <p><%= truncate(post.descripcion, length: 100) %></p>
+      <%= link_to "Ver más", post_path(post), class: 'btn secondary' %>
+    </div>
+  <% end %>
+</div>
+
+<% if @posts.empty? %>
+  <div class="catalogo-vacio">
+    <p>Todavía no hay publicaciones disponibles.</p>
+  </div>
+<% end %>

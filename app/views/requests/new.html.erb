@@ -1,0 +1,18 @@
+<h1>Solicitud de Artículo</h1>
+<%= form_with model: [@post, @request] do |request_form| %>
+
+<div>
+    <p>Complete el siguiente formulario para solicitar un artículo </p>
+    <p>Articulo solicitado: Completar</p>
+    <%= request_form.label :mensaje %><br>
+    <%= request_form.text_area :mensaje %>
+    <% @request.errors.full_messages_for(:mensaje).each do |message| %>
+        <div><%= message %></div>
+    <% end %>
+</div>
+<div>
+    <%= request_form.submit %>
+</div>
+<% end %>
+
+<%= link_to "Cancelar", root_path %>

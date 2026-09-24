@@ -1,0 +1,14 @@
+<h1>Notificación</h1>
+<p><strong>Solicitante:</strong> <%= @notification.request.id_solicitante %></p>
+<p><strong>Solicitado:</strong> <%= @notification.request.id_solicitado %></p>
+<p><strong>Articulo solicitado:</strong> <%= @notification.request.id_publicacion %></p>
+<p><strong>Mensaje:</strong> <%= @notification.texto %></p>
+<p><strong>Fecha de publicación:</strong> <%= @notification.request.created_at.strftime("%d/%m/%Y") %></p>
+<p><strong>¿Leido?:</strong> <%= @notification.read %></p>
+
+
+
+
+
+<%= link_to "Volver", root_path, class: 'btn primary' %>
+<%= link_to "New Request", new_request_path, class: 'btn primary' %>
