@@ -12,7 +12,7 @@ class Credentials::RegistrationsController < Devise::RegistrationsController
   # POST /resource
   def create
     @user = User.new(name: params[:credential][:name])
-    
+
     if @user.save
       build_resource(sign_up_params)
       resource.user = @user
@@ -31,7 +31,6 @@ class Credentials::RegistrationsController < Devise::RegistrationsController
       clean_up_passwords(resource)
       render :new, status: :unprocessable_entity
     end
-
   end
 
   # GET /resource/edit

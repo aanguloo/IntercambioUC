@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-    has_one :credential, dependent: :destroy
+  has_one :credential, dependent: :destroy
     validates :name, :status, :average_rating, presence: true
     validates :status, inclusion: { in: %w[activo suspendido] }
     validates :average_rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }
@@ -10,5 +10,4 @@ class User < ApplicationRecord
     has_many :chats_as_user_two, class_name: "Chat", foreign_key: "user_two_id", dependent: :destroy
     has_many :messages_sent, class_name: "Message", foreign_key: "sender_id", dependent: :destroy
     has_many :messages_received, class_name: "Message", foreign_key: "reciever_id", dependent: :destroy
-    
 end
