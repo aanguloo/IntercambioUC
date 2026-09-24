@@ -11,6 +11,7 @@ Link del proyecto: [IntercambiosUC](https://intercambiosuc.onrender.com/)
 
 ## Registro De IA
 
+André Angulo
 
 **Herramienta:** Claude (Anthropic)  
 
@@ -50,6 +51,7 @@ La IA sigue teniendo limitaciones en cuanto a la comprensión completa del conte
 En general todo que tiene que ver con la idea en si de las validaciones, la logica de los controladores y modelos de usuario y credenciales (aprendido en el curso de seguridad computacional) ya que me fui ayudando junto a la capsula de device del curso. Y lo que es en general, el codigo, menos la parte de modificar el controlador de registro/autenticación de usuarios con la gema Devise, debido a la separación de privilegios y ayuda a la localización de errores puntuales a medida que se iba probando.
 
 ---
+Fernanda Miranda
 
 **Herramienta:** Gemini  
 **Modelo:** Gemini 2.5 Pro   
@@ -86,6 +88,41 @@ La herramienta dependió completamente del nivel de detalle contextual que se le
 
 La concepción original de la plataforma, la definición de su modelo de interacción (sistema de préstamos e intercambios entre pares con roles diferenciados), el levantamiento de requerimientos y la implementación práctica tanto del diseño frontend como de la arquitectura del software.
 
+---
+Catalina Reyes
+
+*Herramienta:* Claude  
+*Modelo:* Claude Sonnet 5
+*Parte de la actividad en la que se usó:*  Diseño e implementación de modelo Notificación 
+*Prompt:* 
+
+ text
+Estoy haciendo un proyecto en ruby on rails. Consiste en un modelo de Usuario que envia solicitudes a travéz de un modelo Request. Cuando un usuario 1 manda una solicitud a usuario 2 quiero que le aparezca la solicitud en el perfil de usuario 2. Estaba pensando en crear un modelo Notification para eso.  ¿Como crearía ese modelo y como lo implementaría dentro de los otros modelos? Indicame únicamente lo que debería hacer con Notification
+
+
+*Evaluación de la respuesta:* Buena.
+
+*Justificación:*
+
+Al momento de crear el modelo no estaba segura de cual era la mejor forma de realizar la conexión entre usuarios al enviar una notificación. Al preguntar me permitió visualizar una posible opción junto con una serie de pasos para lograrlo
+
+*¿Requirió trabajo adicional?:* Sí
+
+*Trabajo adicional realizado:* Analizar la respuesta y evaluar que sugerencias podrían ser útiles para la base del modelo. Además, se realizó la implementación de Notifications de manera independiente.
+
+### Reflexión final sobre el uso de IA
+
+*¿Cómo aportó la herramienta de IA al desarrollo de esta actividad?*
+
+Ayudó a crear el modelo Notification al entregar otra manera de realizarlo, de la cual se . Además, al sugerir un orden para realizar el modelo, facilitó la organización del trabajo.
+
+*¿Cuáles fueron las principales limitaciones de la herramienta en este caso?*
+
+La IA a pesar de entregar soluciones que cumplían con los prompts entregados, estas no siempre eran capaces de agregarse al código existente, no correspondían a las necesidades de la plataforma o diresctamente no funcionaba.
+
+*¿Qué parte del trabajo final consideras que corresponde principalmente a tu propio aporte intelectual?*
+
+El flujo de la plataforma y la implementación en general. Al necesitar una plataforma con características específicas que la IA no era capaz de conocer completamente, solo se podía solicitar una estructura general que no cumplía con las necesidades establecidas.
 ## Referencias
 
 Ruby on Rails. (s. f.). Comenzando con Rails. Ruby on Rails Guides. https://railsguides.es/getting_started.html
@@ -93,5 +130,3 @@ Ruby on Rails. (s. f.). Comenzando con Rails. Ruby on Rails Guides. https://rail
 Anthropic. (s. f.). Claude [modelo de lenguaje grande]. https://claude.ai/new
 
 YouTube. (s. f.). Capsulas Ingeniería de Software [IIC2143]. https://www.youtube.com/playlist?list=PL_MEqDaq0SZXyyDoAsgV9HUEF6w6f1l0s
-
-
