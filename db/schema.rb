@@ -10,9 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_11_183728) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "categories", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "name"
+    t.datetime "updated_at", null: false
+  end
 
   create_table "chats", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -63,7 +69,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
   end
 
   create_table "posts", force: :cascade do |t|
-    t.string "categoria"
+    t.bigint "category_id", null: false
     t.datetime "created_at", null: false
     t.string "descripcion"
     t.string "estado"
@@ -72,6 +78,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
     t.string "titulo"
     t.datetime "updated_at", null: false
     t.bigint "user_id"
+    t.index ["category_id"], name: "index_posts_on_category_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
@@ -108,6 +115,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
   add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "notifications", "requests"
   add_foreign_key "notifications", "users"
+  add_foreign_key "posts", "categories"
   add_foreign_key "posts", "users"
   add_foreign_key "requests", "posts"
 end
