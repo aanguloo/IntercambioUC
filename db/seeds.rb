@@ -7,3 +7,7 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+["Apuntes", "Libros", "Herramientas", "Laboratorio", "Servicios", "Otros"].each do |nombre|
+    Category.find_or_create_by!(name: nombre)
+end
