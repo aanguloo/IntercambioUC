@@ -1,0 +1,31 @@
+<div class="perfiles-header">
+    <h1>Perfiles</h1>
+</div>
+
+<%= search_form_for @q, url: users_path, method: :get do |f| %>
+  <%= f.label :name_i_cont, "Nombre" %>
+  <%= f.search_field :name_i_cont, placeholder: "Buscar por nombre" %>
+  <%= f.submit "Buscar" %>
+<% end %>
+
+<div class="perfiles-grid">
+  <% @users.each do |user| %>
+    <div class="perfiles">
+      <h2><%= user.name %></h2>
+      <p>
+        Calificación promedio:
+        <%= number_with_precision(user.average_rating, precision: 1) %> / 5
+      </p>
+      <%= link_to "Ver perfil", user_path(user), class: "btn secondary" %>
+    </div>
+  <% end %>
+</div>
+
+<% if @users.empty? %>
+  <div class="usuarios-vacio">
+    <p>No se encontraron perfiles.</p>
+  </div>
+<% end %>
+
+
+<%= link_to "Volver al inicio", root_path, class: 'btn primary' %>

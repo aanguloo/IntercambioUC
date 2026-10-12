@@ -36,4 +36,6 @@ Rails.application.routes.draw do
 
   resources :chats
   resources :messages
+  resources :users, only: [:index, :show]
+  get "/mi_perfil", to: "users#profile"
 end
