@@ -2,7 +2,8 @@ class PostsController < ApplicationController
   before_action :authenticate_credential!, only: [ :new, :create ]
 
   def index
-    @posts = Post.all.order(created_at: :desc)
+    @q = Post.ransack(params[:q])
+    @posts = @q.result.includes(:category).order(created_at: :desc)
   end
 
   def create
@@ -27,9 +28,9 @@ class PostsController < ApplicationController
   def edit
     @post = Post.find(params[:id])
   end
-
+  
   private
     def post_params
-      params.require(:post).permit(:titulo, :descripcion, :modalidad, :categoria) # agregar fecha
+      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id) # agregar fecha
     end
 end

@@ -14,9 +14,12 @@
         <% @post.errors.full_messages_for(:modalidad).each do |message| %>
             <div><%= message %></div>
         <% end %>
+    </div>
+    <div>
         <%= form.label :Categoría %><br>
-        <%= form.text_field :categoria %>
-        <% @post.errors.full_messages_for(:categoria).each do |message| %>
+        <%= form.collection_select :category_id, Category.all, :id, :name,
+            { include_blank: "Selecciona una categoria" } %>
+        <% @post.errors.full_messages_for(:category_id).each do |message| %>
             <div><%= message %></div>
         <% end %>
     </div>
