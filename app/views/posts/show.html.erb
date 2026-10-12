@@ -9,5 +9,10 @@
 
 <%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
 
+<% if @post.user == current_user %>
+    <p>
+    <%= button_to "Eliminar", post_path(@post), method: :delete, data: { confirm: "¿Estás seguro de que deseas eliminar esta publicación?" }, class: "btn btn-danger" %>
+    </p>
+<% end %>
 
 <%= link_to "Volver al catalogo", posts_path, class: 'btn primary' %>

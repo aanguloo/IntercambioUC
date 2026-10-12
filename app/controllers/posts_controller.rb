@@ -28,9 +28,15 @@ class PostsController < ApplicationController
   def edit
     @post = Post.find(params[:id])
   end
-  
+
+  def destroy
+    @post = Post.find(params[:id])
+    @post.destroy
+    redirect_to posts_path, notice: "Se eliminó la publicación exitosamente"
+  end
+
   private
     def post_params
-      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id) # agregar fecha
+      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id)
     end
 end
