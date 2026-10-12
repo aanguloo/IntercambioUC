@@ -3,7 +3,7 @@
 <p><strong>Creado por:</strong> <%= @post.user.name %></p>
 <p><strong>Descripción:</strong> <%= @post.descripcion %></p>
 <p><strong>Modalidad:</strong> <%= @post.modalidad %></p>
-<p><strong>Categoría:</strong> <%= @post.categoria %></p>
+<p><strong>Categoría:</strong> <%= @post.category.name %></p>
 <p><strong>Fecha de publicación:</strong> <%= @post.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @post.estado %></p>
 

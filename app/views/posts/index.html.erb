@@ -3,6 +3,14 @@
     <%= link_to "New Post", new_post_path, class: 'btn primary' %>
 </div>
 
+<%= search_form_for @q, url: posts_path, method: :get do |f| %>
+  <%= f.label :titulo_i_cont, "Nombre" %>
+  <%= f.text_field :titulo_i_cont %>
+  <%= f.label :descripcion_i_cont, "Descripción" %>
+  <%= f.text_field :descripcion_i_cont %>
+  <%= f.submit "Search" %>
+<% end %>
+
 <div class="catalogo-grid">
   <% @posts.each do |post| %>
     <div class="catalogo-item">
