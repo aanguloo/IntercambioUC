@@ -30,6 +30,6 @@ class PostsController < ApplicationController
 
   private
     def post_params
-      params.require(:post).permit(:titulo, :descripcion, :modalidad, :categoria) # agregar fecha
+      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id) # agregar fecha
     end
 end
