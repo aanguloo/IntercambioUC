@@ -12,10 +12,11 @@ class Post < ApplicationRecord
   has_many :notifications, through: :requests
 
   def self.ransackable_attributes(_auth_object = nil)
-    %w[titulo descripcion]
+    %w[titulo descripcion category_id modalidad]
   end
 
   def self.ransackable_associations(_auth_object = nil)
+    
     []
   end
 end

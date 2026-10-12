@@ -3,7 +3,7 @@ class PostsController < ApplicationController
 
   def index
     @q = Post.ransack(params[:q])
-    @posts = @q.result.order(created_at: :desc)
+    @posts = @q.result.includes(:category).order(created_at: :desc)
   end
 
   def create

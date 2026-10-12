@@ -8,6 +8,20 @@
   <%= f.text_field :titulo_i_cont %>
   <%= f.label :descripcion_i_cont, "Descripción" %>
   <%= f.text_field :descripcion_i_cont %>
+  <%= f.label :modalidad_eq, "Modalidad" %>
+  <%= f.select(
+        :modalidad_eq,
+        [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]],
+        { include_blank: "Todas las modalidades" }
+      ) %>
+  <%= f.label :category_id_eq, "Categoria" %>
+  <%= f.collection_select(
+    :category_id_eq,
+    Category.order(:name),
+    :id,
+    :name,
+    { include_blank: "Cualquier Categoria"}
+  ) %>
   <%= f.submit "Search" %>
 <% end %>
 
