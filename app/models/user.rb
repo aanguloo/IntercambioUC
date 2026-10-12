@@ -10,4 +10,11 @@ class User < ApplicationRecord
     has_many :chats_as_user_two, class_name: "Chat", foreign_key: "user_two_id", dependent: :destroy
     has_many :messages_sent, class_name: "Message", foreign_key: "sender_id", dependent: :destroy
     has_many :messages_received, class_name: "Message", foreign_key: "reciever_id", dependent: :destroy
+    
+    def self.ransackable_attributes(_auth_object = nil)
+    %w[name]
+    end
+    def self.ransackable_associations(_auth_object = nil)
+    []
+    end
 end

@@ -3,7 +3,7 @@ class UsersController < ApplicationController
 
     def index
         @q = User.ransack(params[:q])
-        @users = @q.result.order(created_at: :desc)
+        @users = @q.result.where.not(id: current_user.id).order(created_at: :desc)
     end
 
     def show
