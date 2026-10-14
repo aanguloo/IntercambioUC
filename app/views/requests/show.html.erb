@@ -26,7 +26,19 @@
 <% end %>
 
 <% if @request.completed? %>
-  <p class="badge-estado badge-no-disponible">Intercambio completado</p>
+  <p class="badge-estado badge-no-disponible">
+    Intercambio completado
+  </p>
+
+  <% if @request.ratings.exists?(rater: current_user) %>
+    <button class="btn primary" disabled>
+      Usuario ya calificado
+    </button>
+  <% else %>
+    <%= link_to "Calificar usuario",
+                new_request_rating_path(@request),
+                class: "btn primary" %>
+  <% end %>
 <% end %>
 
 <%= link_to "Volver", notifications_path, class: 'btn primary' %>

@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "ratings/new"
+  get "ratings/create"
   devise_for :credentials, controllers: {
   registrations: "credentials/registrations"
 }
@@ -26,6 +28,10 @@ Rails.application.routes.draw do
         patch :confirm
       end
     end
+  end
+
+  resources :requests, only: [] do
+    resources :ratings, only: [:new, :create]
   end
 
   resources :notifications, only: [ :index, :show ] do

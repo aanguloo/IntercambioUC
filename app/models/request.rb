@@ -1,10 +1,10 @@
 class Request < ApplicationRecord
-  belongs_to :solicitante, class_name: "User", foreign_key: "id_requester"
+    belongs_to :solicitante, class_name: "User", foreign_key: "id_requester"
     belongs_to :post
     validates :mensaje, presence: true
     has_many :notifications, dependent: :destroy
     has_one :chat, dependent: :destroy
-
+    has_many :ratings, dependent: :destroy
     enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada", completed: "Completada" }
 
     def solicitado
