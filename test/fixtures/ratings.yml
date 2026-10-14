@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  request: one
+  rater: one
+  rated: one
+  score: 1
+  comment: MyText
+
+two:
+  request: two
+  rater: two
+  rated: two
+  score: 1
+  comment: MyText

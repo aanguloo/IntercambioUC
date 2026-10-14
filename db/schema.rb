@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_11_183728) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_14_201939) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -82,6 +82,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_11_183728) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "ratings", force: :cascade do |t|
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.bigint "rated_id", null: false
+    t.bigint "rater_id", null: false
+    t.bigint "request_id", null: false
+    t.integer "score"
+    t.datetime "updated_at", null: false
+    t.index ["rated_id"], name: "index_ratings_on_rated_id"
+    t.index ["rater_id"], name: "index_ratings_on_rater_id"
+    t.index ["request_id"], name: "index_ratings_on_request_id"
+  end
+
   create_table "requests", force: :cascade do |t|
     t.boolean "confirmed_by_solicitado"
     t.boolean "confirmed_by_solicitante"
@@ -117,5 +130,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_11_183728) do
   add_foreign_key "notifications", "users"
   add_foreign_key "posts", "categories"
   add_foreign_key "posts", "users"
+  add_foreign_key "ratings", "requests"
+  add_foreign_key "ratings", "users", column: "rated_id"
+  add_foreign_key "ratings", "users", column: "rater_id"
   add_foreign_key "requests", "posts"
 end
