@@ -4,7 +4,7 @@ class Request < ApplicationRecord
     validates :mensaje, presence: true
     has_many :notifications, dependent: :destroy
     has_one :chat, dependent: :destroy
-    has_many :rating, dependent: :destroy
+    has_many :ratings, dependent: :destroy
     enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada", completed: "Completada" }
 
     def solicitado

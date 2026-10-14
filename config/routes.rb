@@ -30,6 +30,10 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :requests, only: [] do
+    resources :ratings, only: [:new, :create]
+  end
+
   resources :notifications, only: [ :index, :show ] do
     member do
       patch :mark_as_read
