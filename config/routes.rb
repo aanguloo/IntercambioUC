@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "ratings/new"
+  get "ratings/create"
   devise_for :credentials, controllers: {
   registrations: "credentials/registrations"
 }
