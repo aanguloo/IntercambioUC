@@ -8,6 +8,7 @@ class Post < ApplicationRecord
   validates :category_id, presence: true
   has_many :requests, dependent: :destroy
   has_many :notifications, through: :requests
+  has_many :images, dependent: :destroy
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[titulo descripcion category_id modalidad]
