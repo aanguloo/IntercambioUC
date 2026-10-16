@@ -10,6 +10,7 @@ class User < ApplicationRecord
     has_many :ratings_given, class_name: "Rating", foreign_key: :rater_id, dependent: :destroy
     has_many :ratings_received, class_name: "Rating", foreign_key: :rated_id, dependent: :destroy
     
+    
     validates :average_rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }
     validates :status, inclusion: { in: %w[activo suspendido] }
     validates :name, :status, :average_rating, presence: true

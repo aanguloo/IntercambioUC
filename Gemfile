@@ -68,3 +68,4 @@ end
 
 gem "devise"
 gem "ransack"
+gem "active_storage_validations"

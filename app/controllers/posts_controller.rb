@@ -23,6 +23,7 @@ class PostsController < ApplicationController
 
   def new
     @post = Post.new
+    @post.images.build
   end
 
   def edit
@@ -37,6 +38,6 @@ class PostsController < ApplicationController
 
   private
     def post_params
-      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id)
+      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id, images_attributes: [:file])
     end
 end
