@@ -15,6 +15,7 @@ class PostsController < ApplicationController
     if @post.save
       redirect_to action: "show", id: @post.id, notice: "Se creó la publicación exitosamente"
     else
+      @post.images.build if @post.images.none?(&:new_record?)
       render :new, status: :unprocessable_entity
     end
   end
@@ -45,6 +46,7 @@ class PostsController < ApplicationController
     if @post.update(post_params)
       redirect_to @post, notice: "Se actualizó la publicación exitosamente"
     else
+      @post.images.build if @post.images.none?(&:new_record?)
       render :edit, status: :unprocessable_entity
     end
   end
