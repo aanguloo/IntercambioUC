@@ -36,6 +36,19 @@ class PostsController < ApplicationController
     redirect_to posts_path, notice: "Se eliminó la publicación exitosamente"
   end
 
+  def edit
+    @post = Post.find(params[:id])
+  end
+
+  def update
+    @post = Post.find(params[:id])
+    if @post.update(post_params)
+      redirect_to @post, notice: "Se actualizó la publicación exitosamente"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
     def post_params
       params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id, images_attributes: [:file])

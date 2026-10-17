@@ -20,7 +20,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
 
-  resources :posts, except: [ :edit ] do
+  resources :posts do
     resources :requests, only: [ :create, :new, :show ] do
       member do
         patch :accept

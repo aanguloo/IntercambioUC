@@ -26,6 +26,7 @@
 <% if @post.user == current_user %>
     <p>
     <%= link_to "Agregar Imagen", new_post_image_path(@post), class: "btn btn-primary" %>
+    <%= link_to "Editar", edit_post_path(@post), class: "btn btn-primary" %>
     <%= button_to "Eliminar", post_path(@post), method: :delete, data: { confirm: "¿Estás seguro de que deseas eliminar esta publicación?" }, class: "btn btn-danger" %>
     </p>
 <% end %>
