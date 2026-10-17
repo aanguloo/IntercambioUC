@@ -15,30 +15,6 @@
       <p>
         <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
       </p>
-      
-        <% @notifications.each do |notification| %>
-          <div class="notification">
-            <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
-            <p><%= notification.texto %></p>
-            <p><%= notification.request.estado %></p>
-            <p><%= notification.read ? "Leído" : "No leído" %></p>
-            <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
-            <% unless notification.read? %>
-              <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
-            <% end %>
-            <p>
-              <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
-            </p>
-
-            <% if notification.request.pending? && notification.request.solicitado == current_user %>
-              <div>
-                <%= button_to "Aceptar", accept_post_request_path(notification.request.post, notification.request), method: :patch %>
-                <%= button_to "Rechazar", reject_post_request_path(notification.request.post, notification.request), method: :patch %>
-              </div>
-            <% end %>
-          </div>
-        <% end %>
-      
     </div>
   <% end %>
 
