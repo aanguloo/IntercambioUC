@@ -18,6 +18,10 @@
 <% end %>
 
 <% if @request.accepted? %>
+  <% if @request.chat.present? %>
+    <p><%= link_to "Ir al chat", chat_path(@request.chat), class: "btn secondary" %></p>
+  <% end %>
+
   <div class="confirmacion-intercambio">
     <p>
       <strong>Confirmación solicitante:</strong>
@@ -37,18 +41,12 @@
 <% end %>
 
 <% if @request.completed? %>
-  <p class="badge-estado badge-no-disponible">
-    Intercambio completado
-  </p>
+  <p class="badge-estado badge-no-disponible">Intercambio completado</p>
 
   <% if @request.ratings.exists?(rater: current_user) %>
-    <button class="btn primary" disabled>
-      Usuario ya calificado
-    </button>
+    <button class="btn primary" disabled>Usuario ya calificado</button>
   <% else %>
-    <%= link_to "Calificar usuario",
-                new_request_rating_path(@request),
-                class: "btn primary" %>
+    <%= link_to "Calificar usuario", new_request_rating_path(@request), class: "btn primary" %>
   <% end %>
 <% end %>
 
