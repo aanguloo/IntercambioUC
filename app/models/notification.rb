@@ -7,6 +7,7 @@ class Notification < ApplicationRecord
     "para #{request.post.titulo}. Mensaje: #{request.mensaje}"
   end
 
+
   scope :unread, -> { where(read: false) }
   scope :recent, -> { order(created_at: :desc) }
 

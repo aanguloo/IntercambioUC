@@ -3,11 +3,18 @@
 one:
   chat: one
   sender: one
-  reciever: one
+  reciever: two
   mensaje: MyText
 
 two:
   chat: two
-  sender: two
+  sender: one
   reciever: two
   mensaje: MyText
+
+three:
+  chat: one
+  sender: two
+  reciever: one
+  mensaje: ""
+

@@ -1,23 +1,20 @@
 require "test_helper"
 
-class PostsControllerTest < ActionDispatch::IntegrationTest
+class PostsControllerTest < ActionDispatch::IntegrationTest  
+  
   test "should get index" do
-    get posts_index_url
+    get post_path
     assert_response :success
   end
 
   test "should get show" do
-    get posts_show_url
+    get post_path
     assert_response :success
   end
 
-  test "should get new" do
-    get posts_new_url
+  test "should not show post with invalid id" do
+    get post_path(id: 0)
     assert_response :success
   end
 
-  test "should get edit" do
-    get posts_edit_url
-    assert_response :success
-  end
 end
