@@ -35,10 +35,12 @@
 
     <div>
         <%= form.fields_for :images do |image_fields| %>
-            <%= image_fields.label :file, "Imagen (opcional)" %>
-            <%= image_fields.file_field :file %>
-            <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
-                <div><%= message %></div>
+            <% if image_fields.object.new_record? %>
+                <%= image_fields.label :file, "Imagen (opcional)" %>
+                <%= image_fields.file_field :file %>
+                <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
+                    <div><%= message %></div>
+                <% end %>
             <% end %>
         <% end %>
     </div>
