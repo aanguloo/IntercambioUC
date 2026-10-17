@@ -1,0 +1,7 @@
+<%= form_with model: [ chat, message ], id: "message_form" do |form| %>
+  <% message.errors.full_messages.each do |error| %>
+    <div><%= error %></div>
+  <% end %>
+  <%= form.text_area :mensaje, rows: 2, placeholder: "Escribe un mensaje..." %>
+  <%= form.submit "Enviar" %>
+<% end %>

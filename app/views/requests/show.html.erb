@@ -18,8 +18,8 @@
 <% end %>
 
 <% if @request.accepted? %>
-  <% if @request.chat.present? %>
-    <p><%= link_to "Ir al chat", chat_path(@request.chat), class: "btn secondary" %></p>
+  <% if @request.conversation.present? %>
+    <p><%= link_to "Ir al chat", chat_path(@request.conversation), class: 'btn secondary' %></p>
   <% end %>
 
   <div class="confirmacion-intercambio">

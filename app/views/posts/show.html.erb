@@ -25,6 +25,11 @@
   <p>No puedes solicitar tu propia publicación.</p>
 <% elsif @post.estado == "Disponible" %>
   <%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
+  
+  <% if credential_signed_in? && @post.user != current_user %>
+    <%= button_to "Contactar", chats_path(user_id: @post.user_id), method: :post, class: "btn secondary" %>
+  <% end %>
+  
 <% else %>
   <p>Esta publicación ya no está disponible para nuevas solicitudes.</p>
 <% end %>
