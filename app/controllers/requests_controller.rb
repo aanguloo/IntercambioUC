@@ -1,6 +1,6 @@
 class RequestsController < ApplicationController
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
-  before_action :authenticate_credential!, only: [ :new, :create, :index ]
+  before_action :authenticate_credential!, only: [ :new, :create, :index, :accept, :reject ]
 
     def index
       @requests = Request.active
@@ -32,14 +32,22 @@ class RequestsController < ApplicationController
         end
     end
 
-     def accept
-       @request.accept!
+    def accept
+      if @request.solicitado == current_user && @request.pending?
+        @request.accept!
         redirect_to action: "show", id: @request.id, notice: "Solicitud aceptada"
+      else
+        redirect_to root_path, alert: "No autorizado"
+      end
     end
 
     def reject
-      @request.reject!
-      redirect_to notifications_path, notice: "Solicitud rechazada"
+      if @request.solicitado == current_user
+        @request.reject!
+        redirect_to notifications_path, notice: "Solicitud rechazada"
+      else
+        redirect_to root_path, alert: "No autorizado"
+      end
     end
 
     def confirm
