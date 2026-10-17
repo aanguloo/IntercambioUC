@@ -24,8 +24,8 @@ class RatingsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-  
-  
+
+
   private
     def rating_params
       params.require(:rating).permit(:score, :comment)

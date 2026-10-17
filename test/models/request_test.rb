@@ -1,7 +1,6 @@
 require "test_helper"
 
 class RequestTest < ActiveSupport::TestCase
-
   test "should save valid request" do
     request = requests(:one)
     result = request.save
@@ -46,4 +45,3 @@ class RequestTest < ActiveSupport::TestCase
     assert_not result, "Saved request for an unavailable post"
   end
 end
-

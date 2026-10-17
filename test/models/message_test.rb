@@ -26,5 +26,4 @@ class MessageTest < ActiveSupport::TestCase
     result = message.save
     assert_not result, "Saved the message without a reciever"
   end
-  
 end

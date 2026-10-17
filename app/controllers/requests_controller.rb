@@ -5,10 +5,10 @@ class RequestsController < ApplicationController
 
   def index
     @requests = Request.active
-      .left_joins(:post)
-      .where("requests.id_requester = :user_id OR posts.user_id = :user_id", user_id: current_user.id)
-      .includes(:post, :solicitante)
-      .order(created_at: :desc)
+                       .left_joins(:post)
+                       .where("requests.id_requester = :user_id OR posts.user_id = :user_id", user_id: current_user.id)
+                       .includes(:post, :solicitante)
+                       .order(created_at: :desc)
   end
 
   def show
@@ -60,18 +60,23 @@ class RequestsController < ApplicationController
     @request.confirm!(current_user)
 
     if @request.completed?
-      mensaje = @request.prestamo? ? "Devolución confirmada. El artículo vuelve a estar disponible" : "Intercambio completado con éxito"
+      mensaje = if @request.prestamo?
+        "Devolución confirmada. El artículo vuelve a estar disponible"
+      else
+        "Intercambio completado con éxito"
+      end
       redirect_to action: "show", id: @request.id, notice: mensaje
     else
-      redirect_to action: "show", id: @request.id, notice: "Confirmación registrada. Esperando confirmación del otro usuario."
+      redirect_to action: "show", id: @request.id,
+                  notice: "Confirmación registrada. Esperando confirmación del otro usuario."
     end
   end
 
   private
 
-  def request_params
-    params.require(:request).permit(:mensaje)
-  end
+    def request_params
+      params.require(:request).permit(:mensaje)
+    end
 
   def set_request
     @request = Request.find(params[:id])

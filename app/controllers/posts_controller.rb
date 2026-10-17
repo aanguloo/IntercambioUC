@@ -1,7 +1,7 @@
 class PostsController < ApplicationController
   before_action :authenticate_credential!, only: [ :new, :create ]
-  before_action :set_post, only: [:edit, :update, :destroy]
-  before_action :authorize_owner!, only: [:edit, :update, :destroy]
+  before_action :set_post, only: [ :edit, :update, :destroy ]
+  before_action :authorize_owner!, only: [ :edit, :update, :destroy ]
 
   def index
     @q = Post.ransack(params[:q])
@@ -53,7 +53,7 @@ class PostsController < ApplicationController
 
   private
     def post_params
-      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id, images_attributes: [:file])
+      params.require(:post).permit(:titulo, :descripcion, :modalidad, :category_id, images_attributes: [ :file ])
     end
 
     def set_post
@@ -61,9 +61,8 @@ class PostsController < ApplicationController
     end
 
      def authorize_owner!
-      unless @post.user == current_user
-        redirect_to posts_path, alert: "No autorizado"
-      end
+       unless @post.user == current_user
+         redirect_to posts_path, alert: "No autorizado"
+       end
     end
-
 end

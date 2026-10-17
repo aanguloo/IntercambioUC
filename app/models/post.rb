@@ -10,14 +10,14 @@ class Post < ApplicationRecord
   has_many :notifications, through: :requests
   has_many :images, dependent: :destroy
 
-  accepts_nested_attributes_for :images, allow_destroy: true, reject_if: proc { |attrs| attrs["file"].blank? && attrs["id"].blank? }
+  accepts_nested_attributes_for :images, allow_destroy: true, reject_if: proc { |attrs|
+ attrs["file"].blank? && attrs["id"].blank? }
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[titulo descripcion category_id modalidad]
   end
 
   def self.ransackable_associations(_auth_object = nil)
-    
     []
   end
 end

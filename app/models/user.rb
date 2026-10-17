@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-    has_one :credential, dependent: :destroy
+  has_one :credential, dependent: :destroy
     has_many :posts, dependent: :destroy
     has_many :requests_solicitante, class_name: "Request", foreign_key: "id_solicitante", dependent: :destroy
     has_many :notifications, dependent: :destroy
@@ -9,20 +9,20 @@ class User < ApplicationRecord
     has_many :messages_received, class_name: "Message", foreign_key: "reciever_id", dependent: :destroy
     has_many :ratings_given, class_name: "Rating", foreign_key: :rater_id, dependent: :destroy
     has_many :ratings_received, class_name: "Rating", foreign_key: :rated_id, dependent: :destroy
-    
-    
+
+
     validates :average_rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }
     validates :status, inclusion: { in: %w[activo suspendido] }
     validates :name, :status, :average_rating, presence: true
-    
+
     def self.ransackable_attributes(_auth_object = nil)
-    %w[name]
+      %w[name]
     end
     def self.ransackable_associations(_auth_object = nil)
-    []
+      []
     end
 
     def unread_messages_count
-        messages_received.where(read_at: nil).count
+      messages_received.where(read_at: nil).count
     end
 end

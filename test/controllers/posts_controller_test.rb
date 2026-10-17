@@ -1,7 +1,6 @@
 require "test_helper"
 
-class PostsControllerTest < ActionDispatch::IntegrationTest  
-  
+class PostsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get post_path
     assert_response :success
@@ -16,5 +15,4 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     get post_path(id: 0)
     assert_response :success
   end
-
 end

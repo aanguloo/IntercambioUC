@@ -1,8 +1,6 @@
 require "test_helper"
 
 class PostTest < ActiveSupport::TestCase
-  
-
   test "should save valid post" do
     post = posts(:one)
     result = post.save
@@ -15,7 +13,7 @@ class PostTest < ActiveSupport::TestCase
     assert_not result, "Saved post with blank title"
   end
 
-  test "should not save post with blank description" do 
+  test "should not save post with blank description" do
     post = posts(:three)
     result = post.save
     assert_not result, "Saved post with blank description"

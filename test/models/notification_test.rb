@@ -1,7 +1,6 @@
 require "test_helper"
 
 class NotificationTest < ActiveSupport::TestCase
-  
   test "should save valid notification" do
     notification = notifications(:one)
     result = notification.save
