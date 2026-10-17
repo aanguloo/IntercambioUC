@@ -1,69 +1,81 @@
 class RequestsController < ApplicationController
+  before_action :authenticate_credential!, only: [ :new, :create, :index, :show, :accept, :reject, :confirm ]
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
-  before_action :authenticate_credential!, only: [ :new, :create, :index, :accept, :reject ]
 
-    def index
-      @requests = Request.active
-        .left_joins(:post)
-        .where("requests.id_requester = :user_id OR posts.user_id = :user_id", user_id: current_user.id)
-        .includes(:post, :solicitante)
-        .order(created_at: :desc)
+  def index
+    @requests = Request.active
+      .left_joins(:post)
+      .where("requests.id_requester = :user_id OR posts.user_id = :user_id", user_id: current_user.id)
+      .includes(:post, :solicitante)
+      .order(created_at: :desc)
+  end
+
+  def show
+  end
+
+  def new
+    @post = Post.find(params[:post_id])
+    @request = Request.new(post: @post)
+  end
+
+  def create
+    @post = Post.find(params[:post_id])
+    @request = Request.new(request_params)
+    @request.estado = "Pendiente"
+    @request.solicitante = current_user
+    @request.post = @post
+
+    if @request.save
+      redirect_to action: "show", id: @request.id
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def accept
+    if @request.solicitado == current_user && @request.pending?
+      @request.accept!
+      redirect_to action: "show", id: @request.id, notice: "Solicitud aceptada"
+    else
+      redirect_to root_path, alert: "No autorizado"
+    end
+  end
+
+  def reject
+    if @request.solicitado == current_user && @request.pending?
+      @request.reject!
+      redirect_to notifications_path, notice: "Solicitud rechazada"
+    else
+      redirect_to root_path, alert: "No autorizado"
+    end
+  end
+
+  def confirm
+    if @request.confirmed_by?(current_user)
+      redirect_to action: "show", id: @request.id, notice: "Confirmación registrada"
+      return
     end
 
-    def show
-      @request = Request.find(params[:id])
-    end
+    @request.confirm!(current_user)
 
-    def new
-      @post = Post.find(params[:post_id])
-        @request = Request.new(post: @post)
+    notice = if @request.completed?
+      "Intercambio completado con éxito"
+    else
+      "Confirmación registrada. Esperando confirmación del otro usuario."
     end
+    redirect_to action: "show", id: @request.id, notice: notice
+  end
 
-    def create
-      @post = Post.find(params[:post_id])
-        @request = Request.new(request_params)
-        @request.estado = "Pendiente"
-        @request.solicitante = current_user
-        @request.post = @post
-        if @request.save
-          redirect_to action: "show", id: @request.id
-        else
-          render :new, status: :unprocessable_entity
-        end
-    end
+  private
 
-    def accept
-      if @request.solicitado == current_user && @request.pending?
-        @request.accept!
-        redirect_to action: "show", id: @request.id, notice: "Solicitud aceptada"
-      else
-        redirect_to root_path, alert: "No autorizado"
-      end
-    end
+  def request_params
+    params.require(:request).permit(:mensaje)
+  end
 
-    def reject
-      if @request.solicitado == current_user
-        @request.reject!
-        redirect_to notifications_path, notice: "Solicitud rechazada"
-      else
-        redirect_to root_path, alert: "No autorizado"
-      end
-    end
+  def set_request
+    @request = Request.find(params[:id])
+    return if [ @request.solicitante, @request.solicitado ].include?(current_user)
 
-    def confirm
-      @request.confirm!(current_user)
-        redirect_to action: "show", id: @request.id, notice: "Confirmación registrada"
-    end
-
-    private
-      def request_params
-        params.require(:request).permit(:mensaje)
-      end
-
-    def set_request
-      @request = Request.find(params[:id])
-        unless [ @request.solicitante, @request.solicitado ].include?(current_user)
-          redirect_to root_path, alert: "No autorizado"
-        end
-    end
+    redirect_to root_path, alert: "No autorizado"
+  end
 end
