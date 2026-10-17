@@ -6,6 +6,11 @@
 <p><strong>Fecha de publicación:</strong> <%= @request.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @request.estado %></p>
 
+<% if @request.pending? && current_user == @request.solicitado %>
+  <%= button_to "Aceptar solicitud", accept_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+  <%= button_to "Rechazar solicitud", reject_post_request_path(@request.post, @request), method: :patch, class: 'btn secondary' %>
+<% end %>
+
 <% if @request.accepted? %>
   <div class="confirmacion-intercambio">
     <p>

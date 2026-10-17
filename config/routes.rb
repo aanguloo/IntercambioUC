@@ -31,7 +31,7 @@ Rails.application.routes.draw do
     resources :images
   end
 
-  resources :requests, only: [] do
+  resources :requests, only: [ :index ] do
     resources :ratings, only: [:new, :create]
   end
 

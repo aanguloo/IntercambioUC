@@ -15,10 +15,6 @@
       <p>
         <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
       </p>
-      <div>
-        <%= button_to "Aceptar", accept_post_request_path(notification.request.post, notification.request), method: :patch %>
-        <%= button_to "Rechazar", reject_post_request_path(notification.request.post, notification.request), method: :patch %>
-      </div>
     </div>
   <% end %>
 

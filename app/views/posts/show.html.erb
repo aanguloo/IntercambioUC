@@ -21,7 +21,13 @@
   <% end %>
 </div>
 
-<%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
+<% if @post.user == current_user %>
+  <p>No puedes solicitar tu propia publicación.</p>
+<% elsif @post.estado == "Disponible" %>
+  <%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
+<% else %>
+  <p>Esta publicación ya no está disponible para nuevas solicitudes.</p>
+<% end %>
 
 <% if @post.user == current_user %>
     <p>
