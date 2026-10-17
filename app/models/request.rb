@@ -1,91 +1,65 @@
 class Request < ApplicationRecord
   belongs_to :solicitante, class_name: "User", foreign_key: "id_requester"
-  belongs_to :post
+    belongs_to :post
+    validates :mensaje, presence: true
+    has_many :notifications, dependent: :destroy
+    has_one :chat, dependent: :destroy
+    has_many :ratings, dependent: :destroy
+    enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada", completed: "Completada" }
+    scope :active, -> { where(estado: [ estados[:pending], estados[:accepted] ]) }
 
-  has_many :notifications, dependent: :destroy
-  has_one :chat, dependent: :destroy
-  has_many :ratings, dependent: :destroy
+    validate :requester_is_not_post_owner
+    validate :post_is_available, on: :create
 
-  validates :mensaje, presence: true
+    def solicitado
+      post.user
+    end
 
-  enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada", completed: "Completada" }
-
-  after_create_commit :notificacion
-
-  def solicitado
-    post.user
-  end
-
-  def prestamo?
-    post.modalidad == "prestamo"
-  end
-
-  def intercambio?
-    post.modalidad == "intercambio"
-  end
-
-  def confirmed_by?(user)
-    return !!confirmed_by_solicitante if user == solicitante
-    return !!confirmed_by_solicitado if user == solicitado
-    false
-  end
-
-  def accept!
-    return unless pending?
-
-    transaction do
+    def accept!
       update!(estado: :accepted)
-      post.update!(estado: prestamo? ? "Prestado" : "En proceso de intercambio")
-      create_chat!(user_one: solicitante, user_two: solicitado)
+        post.update!(estado: "En proceso de intercambio")
+        create_chat!(user_one: solicitante, user_two: solicitado)
     end
-  end
 
-  def reject!
-    return unless pending?
-
-    transaction do
+    def reject!
       update!(estado: :rejected)
-      post.update!(estado: "Disponible")
-      notifications.destroy_all
+        post.update!(estado: "Disponible") unless post.requests.active.exists?
+        notifications.destroy_all
     end
-  end
 
-  def confirm!(user)
-    raise ArgumentError, "No tienes permiso para confirmar esta solicitud" unless [solicitante, solicitado].include?(user)
-    return unless accepted?
-
-    transaction do
+    def confirm!(user)
       if user == solicitante
         update!(confirmed_by_solicitante: true)
       elsif user == solicitado
         update!(confirmed_by_solicitado: true)
       end
-
-      if confirmed_by_solicitante? && confirmed_by_solicitado?
-        intercambio? ? complete_intercambio! : complete_prestamo!
-      else
-        notify_pending_confirmation_to_counterpart(user)
-      end
+        complete_exchange! if confirmed_by_solicitante? && confirmed_by_solicitado?
     end
-  end
 
-  private
+    after_create_commit :notificacion
 
-  def complete_intercambio!
-    update!(estado: :completed)
-    post.update!(estado: "No Disponible")
 
-    notifications.create!(user: solicitante, read: false)
-    notifications.create!(user: solicitado, read: false)
-  end
+    private
 
-  def notify_pending_confirmation_to_counterpart(user)
-    counterpart = (user == solicitante ? solicitado : solicitante)
-    notifications.create!(user: counterpart, read: false)
-  end
+      def requester_is_not_post_owner
+        return unless solicitante && post && solicitante == post.user
 
-  def notificacion
-    notifications.create!(user: solicitado, read: false)
-    post.update!(estado: "Solicitado")
-  end
+        errors.add(:base, "No puedes solicitar tu propia publicación")
+      end
+
+      def post_is_available
+        return unless post && post.estado != "Disponible"
+
+        errors.add(:base, "Esta publicación ya no está disponible")
+      end
+
+      def complete_exchange!
+        update!(estado: :completed)
+          post.update!(estado: "No Disponible")
+      end
+
+    def notificacion
+      notifications.create!(user: solicitado, read: false)
+        post.update!(estado: "Solicitado")
+    end
 end
