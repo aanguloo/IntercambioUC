@@ -69,4 +69,4 @@ end
 gem "devise"
 gem "ransack"
 gem "active_storage_validations"
-gem 'simplecov', require: false, group: :test
+gem "simplecov", require: false, group: :test

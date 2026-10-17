@@ -9,7 +9,7 @@ class Message < ApplicationRecord
 
   private
 
-  def broadcast_to_chat
-    broadcast_append_to chat, target: "messages", partial: "messages/message", locals: { message: self }
-  end
+    def broadcast_to_chat
+      broadcast_append_to chat, target: "messages", partial: "messages/message", locals: { message: self }
+    end
 end

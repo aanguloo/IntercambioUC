@@ -1,7 +1,6 @@
 require "test_helper"
 
 class CategoryTest < ActiveSupport::TestCase
-  
   test "should save valid category" do
     category = categories(:one)
     result = category.save
@@ -21,5 +20,4 @@ class CategoryTest < ActiveSupport::TestCase
     result = category2.save
     assert_not result, "Saved the category with a duplicate name"
   end
-
 end

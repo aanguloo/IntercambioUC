@@ -1,7 +1,6 @@
 require "test_helper"
 
 class RatingTest < ActiveSupport::TestCase
-  
   test "should save valid rating" do
     rating = ratings(:one)
     result = rating.save

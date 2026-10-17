@@ -1,7 +1,6 @@
 require "test_helper"
 
 class ChatTest < ActiveSupport::TestCase
-  
   test "should save valid chat" do
     chat = chats(:one)
     result = chat.save
@@ -28,5 +27,4 @@ class ChatTest < ActiveSupport::TestCase
     result = chat.save
     assert_not result, "Saved chat with blank request_id"
   end
-
 end

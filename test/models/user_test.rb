@@ -36,5 +36,4 @@ class UserTest < ActiveSupport::TestCase
     result = user.save
     assert_not result, "Saved the user without an average_rating"
   end
-
 end

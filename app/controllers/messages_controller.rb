@@ -22,10 +22,10 @@ class MessagesController < ApplicationController
 
   private
 
-  def set_chat
-    @chat = Chat.find(params[:chat_id])
-    redirect_to chats_path, alert: "No autorizado" unless @chat.participant?(current_user)
-  end
+    def set_chat
+      @chat = Chat.find(params[:chat_id])
+      redirect_to chats_path, alert: "No autorizado" unless @chat.participant?(current_user)
+    end
 
   def message_params
     params.require(:message).permit(:mensaje)

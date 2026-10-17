@@ -59,7 +59,8 @@ class Request < ApplicationRecord
   end
 
   def confirm!(user)
-    raise ArgumentError, "No tienes permiso para confirmar esta solicitud" unless [ solicitante, solicitado ].include?(user)
+    raise ArgumentError, "No tienes permiso para confirmar esta solicitud" unless [ solicitante,
+                                                                                    solicitado ].include?(user)
     return unless accepted?
 
     transaction do
@@ -79,11 +80,11 @@ class Request < ApplicationRecord
 
   private
 
-  def requester_is_not_post_owner
-    return unless solicitante && post && solicitante == post.user
+    def requester_is_not_post_owner
+      return unless solicitante && post && solicitante == post.user
 
-    errors.add(:base, "No puedes solicitar tu propia publicación")
-  end
+      errors.add(:base, "No puedes solicitar tu propia publicación")
+    end
 
   def post_is_available
     return unless post && post.estado != "Disponible"

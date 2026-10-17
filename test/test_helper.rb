@@ -14,5 +14,5 @@ module ActiveSupport
   end
 end
 
-require 'simplecov'
-SimpleCov.start 
+require "simplecov"
+SimpleCov.start

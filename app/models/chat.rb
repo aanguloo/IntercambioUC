@@ -27,6 +27,6 @@ class Chat < ApplicationRecord
   end
 
   def unread_count_for(user)
-    messages.count { |m| m.reciever_id == user.id && m.read_at.nil? }
+    messages.count { |message| message.reciever_id == user.id && message.read_at.nil? }
   end
 end
