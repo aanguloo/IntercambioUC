@@ -1,0 +1,2242 @@
+{
+  "simplecov_history": {
+    "format_version": 1,
+    "entries": [
+      {
+        "created_at": "2026-10-17T19:49:16Z",
+        "branch": "feat/modificar_publicación",
+        "commit": "6d11542147a668937fceee0caa9bec72112ea04c",
+        "totals": {
+          "line": 80.18
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 51.61
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T19:55:36Z",
+        "branch": "feat/modificar_publicación",
+        "commit": "6d11542147a668937fceee0caa9bec72112ea04c",
+        "totals": {
+          "line": 80.18
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 51.61
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:15:37Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:21:24Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:21:47Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:23:13Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:37:02Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:37:22Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:38:43Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:39:57Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:44:39Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 100.0
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:45:44Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 100.0
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T20:55:37Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:00:43Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:05:48Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:07:55Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:08:20Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:12:26Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:18:12Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:20:46Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:23:16Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:24:41Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:26:40Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:28:15Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:30:40Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:31:21Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 68.02
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 40.29
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:32:12Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 68.02
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 40.29
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:35:25Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 68.02
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 40.29
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:39:06Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:39:29Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:40:44Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:42:44Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:42:51Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:47:03Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T21:47:55Z",
+        "branch": "feat/tests",
+        "commit": "4a9f34db3b97faff5115762dc12e041cb20fa36d",
+        "totals": {
+          "line": 67.34
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 100.0
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 100.0
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 38.8
+          },
+          "app/models/user.rb": {
+            "line": 88.88
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:01:25Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:07:39Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:11:19Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:12:19Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:18:30Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:26:54Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 67.74
+        },
+        "groups": {},
+        "files": {
+          "app/controllers/application_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/posts_controller.rb": {
+            "line": 43.9
+          },
+          "app/helpers/application_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/chats_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/home_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/images_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/messages_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/notifications_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/posts_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/ratings_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/requests_helper.rb": {
+            "line": 100.0
+          },
+          "app/helpers/users_helper.rb": {
+            "line": 100.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          },
+          "config/routes.rb": {
+            "line": 100.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:50:22Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:52:38Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:53:29Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:56:10Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:57:05Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T22:59:02Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T23:00:19Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 66.07
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 39.13
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T23:00:59Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 67.85
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 43.47
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T23:03:19Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 67.85
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 43.47
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      },
+      {
+        "created_at": "2026-10-17T23:05:14Z",
+        "branch": "feat/tests",
+        "commit": "1fb476ee8882125df6c18f3432ed59b492afe6ad",
+        "totals": {
+          "line": 68.45
+        },
+        "groups": {},
+        "files": {
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/category.rb": {
+            "line": 100.0
+          },
+          "app/models/chat.rb": {
+            "line": 64.7
+          },
+          "app/models/credential.rb": {
+            "line": 100.0
+          },
+          "app/models/image.rb": {
+            "line": 100.0
+          },
+          "app/models/message.rb": {
+            "line": 88.88
+          },
+          "app/models/notification.rb": {
+            "line": 77.77
+          },
+          "app/models/post.rb": {
+            "line": 87.5
+          },
+          "app/models/rating.rb": {
+            "line": 88.88
+          },
+          "app/models/request.rb": {
+            "line": 44.92
+          },
+          "app/models/user.rb": {
+            "line": 85.0
+          }
+        }
+      }
+    ]
+  }
+}

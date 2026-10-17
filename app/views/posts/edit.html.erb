@@ -1,2 +1,69 @@
-<h1>Posts#edit</h1>
-<p>Find me in app/views/posts/edit.html.erb</p>
+<h1> Editar Publicación </h1>
+<%= form_with model: @post do |form| %>
+<div>
+    <div>
+        <%= form.label :Titulo %><br>
+        <%= form.text_field :titulo %>
+        <% @post.errors.full_messages_for(:titulo).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    <div>
+        <%= form.label :Modalidad %><br>
+        <%= form.select :modalidad, [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]], { include_blank: "Selecciona" } %>
+        <% @post.errors.full_messages_for(:modalidad).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    <div>
+        <%= form.label :Categoría %><br>
+        <%= form.collection_select :category_id, Category.all, :id, :name,
+            { include_blank: "Selecciona una categoria" } %>
+        <% @post.errors.full_messages_for(:category_id).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    
+    <div>
+        <%= form.label :Descripcion %><br>
+        <%= form.text_area :descripcion %>
+        <% @post.errors.full_messages_for(:descripcion).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+
+    <div>
+        <%= form.fields_for :images, @new_image do |image_fields| %>
+            <%= image_fields.label :file, "Agregar una imagen" %>
+            <%= image_fields.file_field :file %>
+            <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
+                <div><%= message %></div>            
+            <% end %>
+        <% end %>
+    </div>
+
+    <%= form.submit%>
+    </div>
+
+    
+</div>
+<% end %>
+
+<%= link_to "Cancelar", post_path(@post) %>
+
+
+<div>
+    <% if @post.images.any? %>
+        <p>Imágenes:</p>
+        <% @post.images.select(&:persisted?).each do |image| %>
+            <div>
+            <% if image.file.attached? %>
+            <%= image_tag url_for(image.file) %>
+            <% else %>
+                <span>Sin imagen</span>
+            <% end %>
+            <%= button_to "Eliminar", post_image_path(@post, image), method: :delete, data: { turbo_confirm: "¿Quieres eliminar esta imagen?" }, class: "btn btn-danger" %>
+            </div>
+        <% end %>
+    <% end %>
+</div>

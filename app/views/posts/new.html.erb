@@ -14,9 +14,12 @@
         <% @post.errors.full_messages_for(:modalidad).each do |message| %>
             <div><%= message %></div>
         <% end %>
+    </div>
+    <div>
         <%= form.label :Categoría %><br>
-        <%= form.text_field :categoria %>
-        <% @post.errors.full_messages_for(:categoria).each do |message| %>
+        <%= form.collection_select :category_id, Category.all, :id, :name,
+            { include_blank: "Selecciona una categoria" } %>
+        <% @post.errors.full_messages_for(:category_id).each do |message| %>
             <div><%= message %></div>
         <% end %>
     </div>
@@ -29,6 +32,19 @@
             <div><%= message %></div>
         <% end %>
     </div>
+
+    <div>
+        <%= form.fields_for :images do |image_fields| %>
+            <% if image_fields.object.new_record? %>
+                <%= image_fields.label :file, "Imagen (opcional)" %>
+                <%= image_fields.file_field :file %>
+                <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
+                    <div><%= message %></div>
+                <% end %>
+            <% end %>
+        <% end %>
+    </div>
+
     <div>
     <%= form.submit%>
     </div>

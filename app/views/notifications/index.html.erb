@@ -1,7 +1,6 @@
 <h1>Tus Notificaciones</h1>
 
 <% if @notifications.any? %>
-
   <% @notifications.each do |notification| %>
     <div class="notification">
       <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
@@ -15,15 +14,11 @@
       <p>
         <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
       </p>
-      <div>
-        <%= button_to "Aceptar", accept_post_request_path(notification.request.post, notification.request), method: :patch %>
-        <%= button_to "Rechazar", reject_post_request_path(notification.request.post, notification.request), method: :patch %>
-      </div>
+
     </div>
   <% end %>
-
-  <% else %>
+<% else %>
   <p>No tienes notificaciones.</p>
 <% end %>
 
-<%= link_to "Volver", root_path, class: 'btn primary' %>
+<%= link_to "Volver", root_path, class: "btn primary" %>

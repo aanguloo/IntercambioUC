@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "ratings/new"
+  get "ratings/create"
   devise_for :credentials, controllers: {
   registrations: "credentials/registrations"
 }
@@ -18,7 +20,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
 
-  resources :posts, except: [ :edit ] do
+  resources :posts do
     resources :requests, only: [ :create, :new, :show ] do
       member do
         patch :accept
@@ -26,6 +28,11 @@ Rails.application.routes.draw do
         patch :confirm
       end
     end
+    resources :images
+  end
+
+  resources :requests, only: [ :index ] do
+    resources :ratings, only: [ :new, :create ]
   end
 
   resources :notifications, only: [ :index, :show ] do
@@ -34,6 +41,10 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :chats
-  resources :messages
+  resources :chats, only: [ :index, :show, :create ] do
+    resources :messages, only: [ :create ]
+  end
+
+  resources :users, only: [ :index, :show ]
+  get "/mi_perfil", to: "users#profile"
 end

@@ -10,13 +10,47 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.bigint "record_id", null: false
+    t.string "record_type", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.string "content_type"
+    t.datetime "created_at", null: false
+    t.string "filename", null: false
+    t.string "key", null: false
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "categories", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.text "name"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "chats", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "request_id", null: false
+    t.bigint "request_id"
     t.datetime "updated_at", null: false
     t.bigint "user_one_id", null: false
     t.bigint "user_two_id", null: false
@@ -40,14 +74,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
     t.index ["user_id"], name: "index_credentials_on_user_id"
   end
 
+  create_table "images", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "post_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["post_id"], name: "index_images_on_post_id"
+  end
+
   create_table "messages", force: :cascade do |t|
     t.bigint "chat_id", null: false
     t.datetime "created_at", null: false
     t.text "mensaje"
+    t.datetime "read_at"
     t.bigint "reciever_id", null: false
     t.bigint "sender_id", null: false
     t.datetime "updated_at", null: false
     t.index ["chat_id"], name: "index_messages_on_chat_id"
+    t.index ["reciever_id", "read_at"], name: "index_messages_on_reciever_id_and_read_at"
     t.index ["reciever_id"], name: "index_messages_on_reciever_id"
     t.index ["sender_id"], name: "index_messages_on_sender_id"
   end
@@ -63,7 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
   end
 
   create_table "posts", force: :cascade do |t|
-    t.string "categoria"
+    t.bigint "category_id", null: false
     t.datetime "created_at", null: false
     t.string "descripcion"
     t.string "estado"
@@ -72,7 +115,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
     t.string "titulo"
     t.datetime "updated_at", null: false
     t.bigint "user_id"
+    t.index ["category_id"], name: "index_posts_on_category_id"
     t.index ["user_id"], name: "index_posts_on_user_id"
+  end
+
+  create_table "ratings", force: :cascade do |t|
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.bigint "rated_id", null: false
+    t.bigint "rater_id", null: false
+    t.bigint "request_id", null: false
+    t.integer "score"
+    t.datetime "updated_at", null: false
+    t.index ["rated_id"], name: "index_ratings_on_rated_id"
+    t.index ["rater_id"], name: "index_ratings_on_rater_id"
+    t.index ["request_id", "rater_id"], name: "index_ratings_on_request_id_and_rater_id", unique: true
+    t.index ["request_id"], name: "index_ratings_on_request_id"
   end
 
   create_table "requests", force: :cascade do |t|
@@ -99,15 +157,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_23_035922) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "chats", "requests"
   add_foreign_key "chats", "users", column: "user_one_id"
   add_foreign_key "chats", "users", column: "user_two_id"
   add_foreign_key "credentials", "users"
+  add_foreign_key "images", "posts"
   add_foreign_key "messages", "chats"
   add_foreign_key "messages", "users", column: "reciever_id"
   add_foreign_key "messages", "users", column: "sender_id"
   add_foreign_key "notifications", "requests"
   add_foreign_key "notifications", "users"
+  add_foreign_key "posts", "categories"
   add_foreign_key "posts", "users"
+  add_foreign_key "ratings", "requests"
+  add_foreign_key "ratings", "users", column: "rated_id"
+  add_foreign_key "ratings", "users", column: "rater_id"
   add_foreign_key "requests", "posts"
 end

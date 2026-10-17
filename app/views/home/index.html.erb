@@ -6,6 +6,10 @@
 
 <%= link_to "Notificaciones", notifications_path %>
 <%= link_to "Chats", chats_path %>
+<%= link_to "Solicitudes", requests_path, class: "btn primary" if credential_signed_in? %>
+
+<%= link_to "Mi perfil", mi_perfil_path %>
+<%= link_to "Buscar Perfil", users_path %>
 
 <h1>IntercambiosUC</h1>
 

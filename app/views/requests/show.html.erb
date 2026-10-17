@@ -6,27 +6,62 @@
 <p><strong>Fecha de publicación:</strong> <%= @request.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @request.estado %></p>
 
-<% if @request.accepted? %>
-  <div class="confirmacion-intercambio">
+<% if @request.pending? %>
+  <% if current_user == @request.solicitado %>
     <p>
-      <strong>Confirmación solicitante:</strong>
-      <%= @request.confirmed_by_solicitante? ? "Confirmado" : "Pendiente" %>
+      <%= button_to "Aceptar solicitud", accept_post_request_path(@request.post, @request), method: :patch, class: "btn primary" %>
+      <%= button_to "Rechazar solicitud", reject_post_request_path(@request.post, @request), method: :patch, class: "btn secondary", data: { turbo_confirm: "¿Estás seguro de que deseas rechazar esta solicitud?" } %>
     </p>
-    <p>
-      <strong>Confirmación solicitado:</strong>
-      <%= @request.confirmed_by_solicitado? ? "Confirmado" : "Pendiente" %>
-    </p>
+  <% else %>
+    <p>Tu solicitud está en espera de la respuesta de <%= @request.solicitado.name %>.</p>
+  <% end %>
+<% end %>
 
-    <% if current_user == @request.solicitante && !@request.confirmed_by_solicitante? %>
-      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
-    <% elsif current_user == @request.solicitado && !@request.confirmed_by_solicitado? %>
-      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
-    <% end %>
-  </div>
+<% if @request.accepted? %>
+  <% if @request.conversation.present? %>
+    <p><%= link_to "Ir al chat", chat_path(@request.conversation), class: 'btn secondary' %></p>
+  <% end %>
+
+  <% if @request.intercambio? %>
+  
+    <div class="confirmacion-intercambio">
+      <p>Coordinen el intercambio por el chat. Cuando ambos lo hayan realizado, confírmenlo aquí.</p>
+      <p><strong>Confirmación solicitante:</strong> <%= @request.confirmed_by_solicitante? ? "Confirmado" : "Pendiente" %></p>
+      <p><strong>Confirmación solicitado:</strong> <%= @request.confirmed_by_solicitado? ? "Confirmado" : "Pendiente" %></p>
+
+      <% unless @request.confirmed_by?(current_user) %>
+        <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+      <% end %>
+    </div>
+
+  <% else %>
+
+    <div class="confirmacion-prestamo">
+      <p>Préstamo en curso. Cuando el artículo sea devuelto, ambos deben confirmar la devolución.</p>
+      <p><strong>Devolución confirmada por solicitante:</strong> <%= @request.confirmed_by_solicitante? ? "Sí" : "Pendiente" %></p>
+      <p><strong>Devolución confirmada por solicitado:</strong> <%= @request.confirmed_by_solicitado? ? "Sí" : "Pendiente" %></p>
+
+      <% unless @request.confirmed_by?(current_user) %>
+        <%= button_to "Confirmar devolución del préstamo", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>
 
 <% if @request.completed? %>
-  <p class="badge-estado badge-no-disponible">Intercambio completado</p>
+  <p class="badge-estado badge-no-disponible">
+    <%= @request.prestamo? ? "Préstamo finalizado (artículo devuelto)" : "Intercambio completado" %>
+  </p>
+
+  <% if @request.ratings.exists?(rater: current_user) %>
+    <button class="btn primary" disabled>Usuario ya calificado</button>
+  <% else %>
+    <%= link_to "Calificar usuario", new_request_rating_path(@request), class: "btn primary" %>
+  <% end %>
 <% end %>
 
-<%= link_to "Volver", root_path, class: 'btn primary' %>
+<% if @request.rejected? %>
+  <p>Esta solicitud fue rechazada.</p>
+<% end %>
+
+<%= link_to "Volver", notifications_path, class: "btn primary" %>

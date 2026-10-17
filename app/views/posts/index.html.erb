@@ -3,11 +3,40 @@
     <%= link_to "New Post", new_post_path, class: 'btn primary' %>
 </div>
 
+<%= search_form_for @q, url: posts_path, method: :get do |f| %>
+  <%= f.label :titulo_i_cont, "Nombre" %>
+  <%= f.text_field :titulo_i_cont %>
+  <%= f.label :descripcion_i_cont, "Descripción" %>
+  <%= f.text_field :descripcion_i_cont %>
+  <%= f.label :modalidad_eq, "Modalidad" %>
+  <%= f.select(
+        :modalidad_eq,
+        [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]],
+        { include_blank: "Todas las modalidades" }
+      ) %>
+  <%= f.label :category_id_eq, "Categoria" %>
+  <%= f.collection_select(
+    :category_id_eq,
+    Category.order(:name),
+    :id,
+    :name,
+    { include_blank: "Cualquier Categoria"}
+  ) %>
+  <%= f.submit "Search" %>
+<% end %>
+
 <div class="catalogo-grid">
   <% @posts.each do |post| %>
     <div class="catalogo-item">
       <h2><%= post.titulo %></h2>
       <p><%= truncate(post.descripcion, length: 100) %></p>
+      <% if post.images.any? %>
+        <% post.images.each do |image| %>
+          <% if image.file.attached? %>
+            <%= image_tag image.file, size: "200x200" %>
+          <% end %>
+        <% end %>
+      <% end %>
       <%= link_to "Ver más", post_path(post), class: 'btn secondary' %>
     </div>
   <% end %>
@@ -18,3 +47,6 @@
     <p>Todavía no hay publicaciones disponibles.</p>
   </div>
 <% end %>
+
+
+<%= link_to "Volver al inicio", root_path, class: 'btn primary' %>

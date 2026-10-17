@@ -1,3 +1,11 @@
-<h1> Chat </h1>
-<p><strong>Chat con:</strong> <%= @chat.user_one == current_user ? @chat.user_two.name : @chat.user_one.name %></p>
-<p><strong>Solicitud:</strong> <%= @chat.request.id %></p>
+<h1>Chat con <%= @other_user.name %></h1>
+
+<%= turbo_stream_from @chat %>
+
+<div id="messages">
+  <%= render @messages %>
+</div>
+
+<%= render "messages/form", chat: @chat, message: Message.new %>
+
+<%= link_to "Volver a mis chats", chats_path, class: 'btn primary' %>

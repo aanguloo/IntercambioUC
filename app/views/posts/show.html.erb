@@ -1,13 +1,45 @@
 
 <h1><%= @post.titulo %></h1>
-<p><strong>Creado por:</strong> <%= @post.user.name %></p>
+<p>
+<strong>Creado por:</strong>
+<%= link_to @post.user.name, user_path(@post.user) %>
+</p>
 <p><strong>Descripción:</strong> <%= @post.descripcion %></p>
 <p><strong>Modalidad:</strong> <%= @post.modalidad %></p>
-<p><strong>Categoría:</strong> <%= @post.categoria %></p>
+<p><strong>Categoría:</strong> <%= @post.category.name %></p>
 <p><strong>Fecha de publicación:</strong> <%= @post.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @post.estado %></p>
 
-<%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
+<div>
+  <% if @post.images.any? %>
+    <h3>Imágenes:</h3>
+    <% @post.images.each do |image| %>
+      <%= image_tag image.file%>
+    <% end %>
+  <% else %>
+    <p>No hay imágenes disponibles para esta publicación.</p>
+  <% end %>
+</div>
 
+<% if @post.user == current_user %>
+  <p>No puedes solicitar tu propia publicación.</p>
+<% elsif @post.estado == "Disponible" %>
+  <%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
+  
+  <% if credential_signed_in? && @post.user != current_user %>
+    <%= button_to "Contactar", chats_path(user_id: @post.user_id), method: :post, class: "btn secondary" %>
+  <% end %>
+  
+<% else %>
+  <p>Esta publicación ya no está disponible para nuevas solicitudes.</p>
+<% end %>
 
-<%= link_to "Volver", root_path, class: 'btn primary' %>
+<% if @post.user == current_user %>
+    <p>
+    <%= link_to "Agregar Imagen", new_post_image_path(@post), class: "btn btn-primary" %>
+    <%= link_to "Editar", edit_post_path(@post), class: "btn btn-primary" %>
+    <%= button_to "Eliminar", post_path(@post), method: :delete, data: { confirm: "¿Estás seguro de que deseas eliminar esta publicación?" }, class: "btn btn-danger" %>
+    </p>
+<% end %>
+
+<%= link_to "Volver al catalogo", posts_path, class: 'btn primary' %>

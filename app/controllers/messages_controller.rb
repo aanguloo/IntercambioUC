@@ -1,41 +1,37 @@
 class MessagesController < ApplicationController
-  # revisar
-  def index
-    @messages = Message.where("sender_id = ? OR reciever_id = ?", current_user.id, current_user.id)
+  before_action :authenticate_credential!
+  before_action :set_chat
+
+  def create
+    @message = @chat.messages.new(message_params)
+    @message.sender = current_user
+    @message.reciever = @chat.other_user(current_user)
+
+    if @message.save
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: form_stream(Message.new) }
+        format.html { redirect_to chat_path(@chat) }
+      end
+    else
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: form_stream(@message), status: :unprocessable_entity }
+        format.html { redirect_to chat_path(@chat), alert: "El mensaje no puede estar vacío" }
+      end
+    end
   end
 
-    def show
-      @message = Message.find(params[:id])
-        if @message.sender != current_user && @message.reciever != current_user
-          redirect_to messages_path, alert: "No autorizado"
-        end
-    end
+  private
 
-    def new
+    def set_chat
       @chat = Chat.find(params[:chat_id])
-        @message = Message.new(chat: @chat)
+      redirect_to chats_path, alert: "No autorizado" unless @chat.participant?(current_user)
     end
 
-    def create
-      @chat = Chat.find(params[:chat_id])
-        @message = Message.new(message_params)
-        @message.sender = current_user
-        if @chat.user_one == current_user
-          @message.reciever = @chat.user_two
-        else
-          @message.reciever = @chat.user_one
-        end
-        @message.chat = @chat
-        if @message.save
-          redirect_to chat_path(@chat), notice: "Mensaje enviado"
-        else
-          render :new, status: :unprocessable_entity
-        end
-    end
+  def message_params
+    params.require(:message).permit(:mensaje)
+  end
 
-    private
-
-      def message_params
-        params.require(:message).permit(:content)
-      end
+  def form_stream(message)
+    turbo_stream.replace("message_form", partial: "messages/form", locals: { chat: @chat, message: message })
+  end
 end

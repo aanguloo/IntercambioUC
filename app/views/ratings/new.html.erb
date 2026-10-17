@@ -1,0 +1,16 @@
+<h1>Formulario de rating</h1>
+<%= form_with model: @rating, url: request_ratings_path(@request), method: :post do |form| %>
+<div>
+    <div>
+        <%= form.label :score, "Puntuación" %>
+        <%= form.number_field :score, min: 1, max: 5, required: true %>
+    </div>
+
+    <div>
+        <%= form.label :comment, "Comentario" %>
+        <%= form.text_area :comment %>
+    </div>
+
+    <%= form.submit "Calificar" %>
+</div>
+<% end %>

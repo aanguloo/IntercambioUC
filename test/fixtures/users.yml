@@ -1,13 +1,41 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  average_rating: 1.5
-  status: MyString
-  registration_date: 2026-09-17 21:18:07
+  name: "Valid Name"
+  average_rating: 4.5
+  status: "activo"
 
 two:
-  name: MyString
-  average_rating: 1.5
-  status: MyString
-  registration_date: 2026-09-17 21:18:07
+  name: "Another User"
+  average_rating: 3.8
+  status: "inactivo"
+
+three:
+  name: "Third User"
+  average_rating: 4.2
+  status: "activo"
+
+four:
+  name: ""
+  average_rating: 4.0
+  status: "inactivo"
+
+five:
+  name: "Fifth User"
+  average_rating: 5.7
+  status: "activo"
+
+six:
+  name: "Sixth User"
+  average_rating: -2.3
+  status: "inactivo"
+
+seven:
+  name: "Seventh User"
+  average_rating: 3.5
+  status: ""
+
+eight:
+  name: "Eighth User"
+  average_rating: 
+  status: "activo"
