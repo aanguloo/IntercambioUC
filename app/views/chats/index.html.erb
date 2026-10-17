@@ -1,24 +1,38 @@
-<h1> Tus Chats </h1>
+<h1>Bandeja de entrada</h1>
 
 <% if @chats.any? %>
-
   <% @chats.each do |chat| %>
+    <% otro = chat.other_user(current_user) %>
+    <% ultimo = chat.last_message %>
+    <% no_leidos = chat.unread_count_for(current_user) %>
+
     <div class="chat">
-      <p><strong>Chat con:</strong> <%= chat.user_one == current_user ? chat.user_two.name : chat.user_one.name %></p>
-      <p><strong>Último mensaje:</strong> <%= chat.messages.last&.content || "No hay mensajes aún" %></p>
-      <small><%= time_ago_in_words(chat.updated_at) %> atrás</small>
       <p>
-        <%= link_to "Ver Chat", chat_path(chat) %>
+        <strong><%= otro.name %></strong>
+        <% if no_leidos > 0 %>
+          <span class="badge-no-leidos">(<%= no_leidos %> sin leer)</span>
+        <% end %>
       </p>
+
       <p>
-        <%= link_to "Ver solicitud", post_request_path(chat.request.post, chat.request) %>
+        <% if ultimo %>
+          <%= ultimo.sender_id == current_user.id ? "Tú: " : "" %><%= truncate(ultimo.mensaje, length: 80) %>
+        <% else %>
+          Aún no hay mensajes
+        <% end %>
       </p>
+
+      <small>Última actividad: hace <%= time_ago_in_words(ultimo&.created_at || chat.created_at) %></small>
+
+      <p><%= link_to "Abrir chat", chat_path(chat), class: "btn primary" %></p>
+
+      <% if chat.request %>
+        <p><%= link_to "Ver solicitud", post_request_path(chat.request.post, chat.request) %></p>
+      <% end %>
     </div>
   <% end %>
-
-  <% else %>
-    <p> No tienes chats aún </p>
-
+<% else %>
+  <p>Tu bandeja está vacía. Cuando contactes a alguien o te acepten una solicitud, la conversación aparecerá aquí.</p>
 <% end %>
 
-<%= link_to "Volver", root_path, class: 'btn primary' %>
+<%= link_to "Volver", root_path, class: "btn primary" %>

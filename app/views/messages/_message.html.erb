@@ -1,0 +1,5 @@
+<div id="<%= dom_id(message) %>" class="message">
+  <strong><%= message.sender.name %>:</strong>
+  <%= message.mensaje %>
+  <small><%= message.created_at.strftime("%d/%m/%Y %H:%M") %></small>
+</div>

@@ -4,7 +4,7 @@ class Request < ApplicationRecord
 
   validates :mensaje, presence: true
   has_many :notifications, dependent: :destroy
-  has_one :chat, dependent: :destroy
+  has_many :chats, dependent: :nullify
   has_many :ratings, dependent: :destroy
 
   enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada", completed: "Completada" }
@@ -17,6 +17,10 @@ class Request < ApplicationRecord
 
   def solicitado
     post.user
+  end
+
+  def conversation
+    Chat.between(solicitante, solicitado)
   end
 
   def prestamo?
@@ -40,7 +44,7 @@ class Request < ApplicationRecord
     transaction do
       update!(estado: :accepted)
       post.update!(estado: prestamo? ? "Prestado" : "En proceso de intercambio")
-      create_chat!(user_one: solicitante, user_two: solicitado)
+      Chat.find_or_create_between!(solicitante, solicitado)
     end
   end
 

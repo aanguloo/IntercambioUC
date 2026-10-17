@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_16_152116) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -50,7 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_16_152116) do
 
   create_table "chats", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "request_id", null: false
+    t.bigint "request_id"
     t.datetime "updated_at", null: false
     t.bigint "user_one_id", null: false
     t.bigint "user_two_id", null: false
@@ -85,10 +85,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_16_152116) do
     t.bigint "chat_id", null: false
     t.datetime "created_at", null: false
     t.text "mensaje"
+    t.datetime "read_at"
     t.bigint "reciever_id", null: false
     t.bigint "sender_id", null: false
     t.datetime "updated_at", null: false
     t.index ["chat_id"], name: "index_messages_on_chat_id"
+    t.index ["reciever_id", "read_at"], name: "index_messages_on_reciever_id_and_read_at"
     t.index ["reciever_id"], name: "index_messages_on_reciever_id"
     t.index ["sender_id"], name: "index_messages_on_sender_id"
   end
