@@ -59,12 +59,12 @@ class RequestsController < ApplicationController
 
     @request.confirm!(current_user)
 
-    notice = if @request.completed?
-      "Intercambio completado con éxito"
+    if @request.completed?
+      mensaje = @request.prestamo? ? "Devolución confirmada. El artículo vuelve a estar disponible" : "Intercambio completado con éxito"
+      redirect_to action: "show", id: @request.id, notice: mensaje
     else
-      "Confirmación registrada. Esperando confirmación del otro usuario."
+      redirect_to action: "show", id: @request.id, notice: "Confirmación registrada. Esperando confirmación del otro usuario."
     end
-    redirect_to action: "show", id: @request.id, notice: notice
   end
 
   private
