@@ -21,4 +21,8 @@ class User < ApplicationRecord
     def self.ransackable_associations(_auth_object = nil)
     []
     end
+
+    def unread_messages_count
+        messages_received.where(read_at: nil).count
+    end
 end
