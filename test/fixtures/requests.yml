@@ -2,14 +2,19 @@
 
 
 one:
-  id_requester: 1
+  id_requester: 2
   post: one
   mensaje: "Valid Message"
   estado: "Pendiente"
 
 two:
-  id_requester: 1
+  id_requester: 2
   post: one
   mensaje: ""
   estado: "Pendiente"
 
+three:
+  id_requester: 1
+  post: one
+  mensaje: "mensaje"
+  estado: "Pendiente"

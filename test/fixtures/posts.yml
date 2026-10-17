@@ -36,3 +36,12 @@ four:
   user: one
   category: one
   fecha: 2026-10-17
+
+five:
+  titulo: "Title"
+  descripcion: "Valid Description"
+  modalidad: "Valid Modality"
+  estado: "Disponible"
+  user: one
+  category: one
+  fecha: 2026-10-17
