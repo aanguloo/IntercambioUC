@@ -1,9 +1,13 @@
 class RequestsController < ApplicationController
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
+  before_action :authenticate_credential!, only: [ :new, :create, :index ]
 
-    before_action :authenticate_credential!, only: [ :new, :create ]
     def index
-      @request = Request.all
+      @requests = Request.active
+        .left_joins(:post)
+        .where("requests.id_requester = :user_id OR posts.user_id = :user_id", user_id: current_user.id)
+        .includes(:post, :solicitante)
+        .order(created_at: :desc)
     end
 
     def show
@@ -35,7 +39,7 @@ class RequestsController < ApplicationController
 
     def reject
       @request.reject!
-        redirect_to action: "show", id: @request.id, notice: "Solicitud rechazada"
+      redirect_to notifications_path, notice: "Solicitud rechazada"
     end
 
     def confirm

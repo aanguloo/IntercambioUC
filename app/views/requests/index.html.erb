@@ -1,0 +1,20 @@
+<h1>Solicitudes activas</h1>
+
+<% if @requests.any? %>
+  <% @requests.each do |request| %>
+    <article>
+      <h2><%= link_to request.post.titulo, post_request_path(request.post, request) %></h2>
+      <p><strong>Estado:</strong> <%= request.estado %></p>
+      <p>
+        <strong><%= request.solicitante == current_user ? "Solicitado a" : "Solicitante" %>:</strong>
+        <%= request.solicitante == current_user ? request.solicitado.name : request.solicitante.name %>
+      </p>
+      <p><strong>Mensaje:</strong> <%= request.mensaje %></p>
+      <%= link_to "Ver solicitud", post_request_path(request.post, request), class: "btn secondary" %>
+    </article>
+  <% end %>
+<% else %>
+  <p>No tienes solicitudes activas.</p>
+<% end %>
+
+<%= link_to "Volver al inicio", root_path, class: "btn primary" %>
