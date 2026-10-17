@@ -1,6 +1,7 @@
 class RequestsController < ApplicationController
+  before_action :authenticate_credential!, only: [ :new, :create, :show, :accept, :reject, :confirm ]
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
-  before_action :authenticate_credential!, only: [ :new, :create, :index, :accept, :reject ]
+  before_action :authorize_solicitado!, only: [ :accept, :reject ]
 
     def index
       @requests = Request.active
@@ -21,15 +22,16 @@ class RequestsController < ApplicationController
 
     def create
       @post = Post.find(params[:post_id])
-        @request = Request.new(request_params)
-        @request.estado = "Pendiente"
-        @request.solicitante = current_user
-        @request.post = @post
-        if @request.save
-          redirect_to action: "show", id: @request.id
-        else
-          render :new, status: :unprocessable_entity
-        end
+      @request = Request.new(request_params)
+      @request.estado = "Pendiente"
+      @request.solicitante = current_user
+      @request.post = @post
+      
+      if @request.save
+        redirect_to action: "show", id: @request.id
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
 
     def accept
@@ -51,8 +53,18 @@ class RequestsController < ApplicationController
     end
 
     def confirm
-      @request.confirm!(current_user)
+      if @request.confirmed_by?(current_user)
         redirect_to action: "show", id: @request.id, notice: "Confirmación registrada"
+        return
+      end
+
+      @request.confirm!(current_user)
+
+      if @request.completed?
+        redirect_to action: "show", id: @request.id, notice: "Intercambio completado con éxito"
+      else
+        redirect_to action: "show", id: @request.id, notice: "Confirmación registrada. Esperando confirmación del otro usuario."
+      end
     end
 
     private
@@ -65,5 +77,11 @@ class RequestsController < ApplicationController
         unless [ @request.solicitante, @request.solicitado ].include?(current_user)
           redirect_to root_path, alert: "No autorizado"
         end
+    end
+
+    def authorize_solicitado!
+      return if current_user == @request.solicitado
+
+      redirect_to post_request_path(@request.post, @request), alert: "Solo el dueño de la publicación puede hacer esto"
     end
 end
