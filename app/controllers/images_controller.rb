@@ -31,7 +31,7 @@ class ImagesController < ApplicationController
         @image = Image.find(params[:id])
         @post = @image.post
         @image.destroy
-        redirect_to post_path(@post), notice: "Imagen eliminada exitosamente"
+        redirect_to edit_post_path(@post), notice: "Imagen eliminada exitosamente"
     end
 
     private
