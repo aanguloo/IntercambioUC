@@ -4,7 +4,11 @@ class RequestsController < ApplicationController
   before_action :authorize_solicitado!, only: [ :accept, :reject ]
 
     def index
-      @request = Request.all
+      @requests = Request.active
+        .left_joins(:post)
+        .where("requests.id_requester = :user_id OR posts.user_id = :user_id", user_id: current_user.id)
+        .includes(:post, :solicitante)
+        .order(created_at: :desc)
     end
 
     def show
@@ -30,14 +34,22 @@ class RequestsController < ApplicationController
       end
     end
 
-     def accept
-       @request.accept!
+    def accept
+      if @request.solicitado == current_user && @request.pending?
+        @request.accept!
         redirect_to action: "show", id: @request.id, notice: "Solicitud aceptada"
+      else
+        redirect_to root_path, alert: "No autorizado"
+      end
     end
 
     def reject
-      @request.reject!
-        redirect_to action: "show", id: @request.id, notice: "Solicitud rechazada"
+      if @request.solicitado == current_user
+        @request.reject!
+        redirect_to notifications_path, notice: "Solicitud rechazada"
+      else
+        redirect_to root_path, alert: "No autorizado"
+      end
     end
 
     def confirm

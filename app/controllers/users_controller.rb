@@ -5,6 +5,7 @@ class UsersController < ApplicationController
         @q = User.ransack(params[:q])
         @users = @q.result.where.not(id: current_user.id).order(created_at: :desc)
     end
+    
 
     def show
         @user = User.find(params[:id])

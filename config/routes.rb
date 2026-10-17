@@ -28,9 +28,10 @@ Rails.application.routes.draw do
         patch :confirm
       end
     end
+    resources :images
   end
 
-  resources :requests, only: [] do
+  resources :requests, only: [ :index ] do
     resources :ratings, only: [:new, :create]
   end
 
