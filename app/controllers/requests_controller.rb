@@ -1,6 +1,7 @@
 class RequestsController < ApplicationController
+  before_action :authenticate_credential!, only: [ :new, :create, :show, :accept, :reject, :confirm ]
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
-  before_action :authenticate_credential!, only: [ :new, :create, :accept, :reject, :confirm ]
+  before_action :authorize_solicitado!, only: [ :accept, :reject ]
 
     def index
       @request = Request.all
@@ -24,7 +25,6 @@ class RequestsController < ApplicationController
       
       if @request.save
         redirect_to action: "show", id: @request.id
-        redirect_to @request, notice: "Solicitud creada exitosamente."
       else
         render :new, status: :unprocessable_entity
       end
@@ -65,5 +65,11 @@ class RequestsController < ApplicationController
         unless [ @request.solicitante, @request.solicitado ].include?(current_user)
           redirect_to root_path, alert: "No autorizado"
         end
+    end
+
+    def authorize_solicitado!
+      return if current_user == @request.solicitado
+
+      redirect_to post_request_path(@request.post, @request), alert: "Solo el dueño de la publicación puede hacer esto"
     end
 end
