@@ -1,7 +1,7 @@
 class RequestsController < ApplicationController
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
+  before_action :authenticate_credential!, only: [ :new, :create, :accept, :reject, :confirm ]
 
-    before_action :authenticate_credential!, only: [ :new, :create ]
     def index
       @request = Request.all
     end
@@ -17,15 +17,17 @@ class RequestsController < ApplicationController
 
     def create
       @post = Post.find(params[:post_id])
-        @request = Request.new(request_params)
-        @request.estado = "Pendiente"
-        @request.solicitante = current_user
-        @request.post = @post
-        if @request.save
-          redirect_to action: "show", id: @request.id
-        else
-          render :new, status: :unprocessable_entity
-        end
+      @request = Request.new(request_params)
+      @request.estado = "Pendiente"
+      @request.solicitante = current_user
+      @request.post = @post
+      
+      if @request.save
+        redirect_to action: "show", id: @request.id
+        redirect_to @request, notice: "Solicitud creada exitosamente."
+      else
+        render :new, status: :unprocessable_entity
+      end
     end
 
      def accept
@@ -39,8 +41,18 @@ class RequestsController < ApplicationController
     end
 
     def confirm
-      @request.confirm!(current_user)
+      if @request.confirmed_by?(current_user)
         redirect_to action: "show", id: @request.id, notice: "Confirmación registrada"
+        return
+      end
+
+      @request.confirm!(current_user)
+
+      if @request.completed?
+        redirect_to action: "show", id: @request.id, notice: "Intercambio completado con éxito"
+      else
+        redirect_to action: "show", id: @request.id, notice: "Confirmación registrada. Esperando confirmación del otro usuario."
+      end
     end
 
     private
