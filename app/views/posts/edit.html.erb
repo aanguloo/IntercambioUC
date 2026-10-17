@@ -31,13 +31,13 @@
             <div><%= message %></div>
         <% end %>
     </div>
-    
+
     <div>
-        <%= form.fields_for :images do |image_fields| %>
+        <%= form.fields_for :images, @new_image do |image_fields| %>
             <%= image_fields.label :file, "Agregar una imagen" %>
             <%= image_fields.file_field :file %>
             <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
-                <div><%= message %></div>
+                <div><%= message %></div>            
             <% end %>
         <% end %>
     </div>
@@ -49,13 +49,13 @@
 </div>
 <% end %>
 
-<%= link_to "Cancelar", root_path %>
+<%= link_to "Cancelar", post_path(@post) %>
 
 
 <div>
     <% if @post.images.any? %>
         <p>Imágenes:</p>
-        <% @post.images.each do |image| %>
+        <% @post.images.select(&:persisted?).each do |image| %>
             <div>
             <% if image.file.attached? %>
             <%= image_tag url_for(image.file) %>
