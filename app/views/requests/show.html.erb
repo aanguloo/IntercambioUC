@@ -6,9 +6,15 @@
 <p><strong>Fecha de publicación:</strong> <%= @request.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @request.estado %></p>
 
-<% if @request.pending? && current_user == @request.solicitado %>
-  <%= button_to "Aceptar solicitud", accept_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
-  <%= button_to "Rechazar solicitud", reject_post_request_path(@request.post, @request), method: :patch, class: 'btn secondary' %>
+<% if @request.pending? %>
+  <% if current_user == @request.solicitado %>
+    <p>
+      <%= button_to "Aceptar solicitud", accept_post_request_path(@request.post, @request), method: :patch, class: "btn primary" %>
+      <%= button_to "Rechazar solicitud", reject_post_request_path(@request.post, @request), method: :patch, class: "btn secondary", data: { turbo_confirm: "¿Estás seguro de que deseas rechazar esta solicitud?" } %>
+    </p>
+  <% else %>
+    <p>Tu solicitud está en espera de la respuesta de <%= @request.solicitado.name %>.</p>
+  <% end %>
 <% end %>
 
 <% if @request.accepted? %>
@@ -23,9 +29,9 @@
     </p>
 
     <% if current_user == @request.solicitante && !@request.confirmed_by_solicitante? %>
-      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: "btn primary" %>
     <% elsif current_user == @request.solicitado && !@request.confirmed_by_solicitado? %>
-      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
+      <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: "btn primary" %>
     <% end %>
   </div>
 <% end %>
@@ -46,4 +52,8 @@
   <% end %>
 <% end %>
 
-<%= link_to "Volver", notifications_path, class: 'btn primary' %>
+<% if @request.rejected? %>
+  <p>Esta solicitud fue rechazada.</p>
+<% end %>
+
+<%= link_to "Volver", notifications_path, class: "btn primary" %>
