@@ -11,10 +11,11 @@
 <p><strong>Estado:</strong> <%= @post.estado %></p>
 
 <div>
-  <% if @post.images.any? %>
+  <% attached_images = @post.images.select { |image| image.file.attached? } %>
+  <% if attached_images.any? %>
     <h3>Imágenes:</h3>
-    <% @post.images.each do |image| %>
-      <%= image_tag image.file%>
+    <% attached_images.each do |image| %>
+      <%= image_tag url_for(image.file), alt: @post.titulo %>
     <% end %>
   <% else %>
     <p>No hay imágenes disponibles para esta publicación.</p>
