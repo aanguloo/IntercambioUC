@@ -106,7 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
   end
 
   create_table "posts", force: :cascade do |t|
-    t.bigint "category_id", null: false
+    t.bigint "category_id", null: "Sin categoría"
     t.datetime "created_at", null: false
     t.string "descripcion"
     t.string "estado"
