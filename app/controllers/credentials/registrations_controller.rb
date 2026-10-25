@@ -44,9 +44,11 @@ class Credentials::RegistrationsController < Devise::RegistrationsController
   # end
 
   # DELETE /resource
-  # def destroy
-  #   super
-  # end
+  def destroy
+    resource.user.destroy!
+    sign_out(resource_name)
+    redirect_to root_path, notice: "La cuenta y sus datos fueron eliminados correctamente."
+  end
 
   # GET /resource/cancel
   # Forces the session data which is usually expired after sign
