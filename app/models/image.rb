@@ -1,6 +1,6 @@
 class Image < ApplicationRecord
   belongs_to :post
-  has_one_attached :file, dependent: :purge_later
+  has_one_attached :file, dependent: :purge
   validates :file, presence: true
 
   tipos_validos = [ "image/jpeg", "image/png" ]
