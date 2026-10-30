@@ -6,7 +6,7 @@
 </p>
 <p><strong>Descripción:</strong> <%= @post.descripcion %></p>
 <p><strong>Modalidad:</strong> <%= @post.modalidad %></p>
-<p><strong>Categoría:</strong> <%= @post.category.name %></p>
+<p><strong>Categoría:</strong> <%= category_name(@post) %></p>
 <p><strong>Fecha de publicación:</strong> <%= @post.created_at.strftime("%d/%m/%Y") %></p>
 <p><strong>Estado:</strong> <%= @post.estado %></p>
 
@@ -39,7 +39,7 @@
     <p>
     <%= link_to "Agregar Imagen", new_post_image_path(@post), class: "btn btn-primary" %>
     <%= link_to "Editar", edit_post_path(@post), class: "btn btn-primary" %>
-    <%= button_to "Eliminar", post_path(@post), method: :delete, data: { confirm: "¿Estás seguro de que deseas eliminar esta publicación?" }, class: "btn btn-danger" %>
+    <%= button_to "Eliminar", post_path(@post), method: :delete, data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta publicación?" }, class: "btn btn-danger" %>
     </p>
 <% end %>
 

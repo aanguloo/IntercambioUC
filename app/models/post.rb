@@ -5,7 +5,6 @@ class Post < ApplicationRecord
   validates :descripcion, presence: true
   validates :user_id, presence: true
   validates :modalidad, presence: true
-  validates :category_id, presence: true
   has_many :requests, dependent: :destroy
   has_many :notifications, through: :requests
   has_many :images, dependent: :destroy

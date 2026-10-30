@@ -1,7 +1,7 @@
 class CategoriesController < ApplicationController
     
     def index
-        @category = Category.all
+        @categories = Category.all.order(:name)
     end
 
     def new
@@ -10,8 +10,8 @@ class CategoriesController < ApplicationController
 
     def create
         @category = Category.new(category_params)
-        if @post.save
-            redirect_to category_path, notice: "Se creó la categoría exitosamente"
+        if @category.save
+            redirect_to action: "show", id: @category.id, notice: "Se creó la categoría exitosamente"
         else
             render :new, status: :unprocessable_entity
         end  
@@ -28,7 +28,7 @@ class CategoriesController < ApplicationController
     def update
         @category = Category.find(params[:id])
         if @category.update(category_params)
-            redirect to category_path, notice:"Se actualizó la categoría exitosamente"
+            redirect_to category_path, notice:"Se actualizó la categoría exitosamente"
         else
             render :edit, status: :unprocessable_entity
         end
@@ -37,7 +37,7 @@ class CategoriesController < ApplicationController
     def destroy
         @category = Category.find(params[:id])
         @category.destroy
-        redirect_to category_path, notice: "Se eliminó la categoría exitosamente"
+        redirect_to categories_path, notice: "Se eliminó la categoría exitosamente"
     end
 
     private
