@@ -43,4 +43,11 @@
     </p>
 <% end %>
 
+<div>
+<% if @post.user != current_user && current_credential.admin? %>
+  <p> Como administrador, puedes eliminar esta publicación si es inapropiada o viola las normas de la plataforma. </p>
+  <%= button_to "Eliminar", post_path(@post), method: :delete, form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." } }, class: "btn btn-danger" %>
+<% end %>
+</div>
+
 <%= link_to "Volver al catalogo", posts_path, class: 'btn primary' %>

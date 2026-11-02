@@ -17,6 +17,8 @@ class User < ApplicationRecord
   validates :status, inclusion: { in: %w[activo suspendido] }
   validates :name, :status, :average_rating, presence: true
 
+  scope :low_average_rating, -> { where("average_rating < ?", 3) }
+
   def self.ransackable_attributes(_auth_object = nil)
     %w[name]
   end
@@ -28,4 +30,16 @@ class User < ApplicationRecord
   def unread_messages_count
     messages_received.where(read_at: nil).count
   end
+
+  def suspended?
+    status == "suspendido"
+  end
+
+  def suspend!
+    transaction do
+      posts.destroy_all
+      update!(status: "suspendido")
+    end
+  end
+      
 end

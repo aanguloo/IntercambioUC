@@ -1,0 +1,11 @@
+<h1>Panel de administración</h1>
+
+<p>Usuarios registrados: <%= @cantidad_usuarios %></p>
+<p>Usuarios con calificación baja: <%= @cantidad_usuarios_baja_calificacion %></p>
+<p>Categorías: <%= @cantidad_categorias %></p>
+<p>Publicaciones: <%= @cantidad_posts %></p>
+
+<ul>
+  <li><%= link_to "Categorias", categories_path %></li>
+  <li><%= link_to "Usuarios con calificación baja", admin_low_rated_path %></li>
+</ul>

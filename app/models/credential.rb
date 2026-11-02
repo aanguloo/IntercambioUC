@@ -17,5 +17,13 @@ class Credential < ApplicationRecord
   def student?
     role == "estudiante"
   end
+
+  def active_for_authentication?
+    super && !user.suspended?
+  end
+
+  def inactive_message
+    !user.suspended? ? super : :suspended
+  end
   
 end

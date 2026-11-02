@@ -46,6 +46,17 @@ Rails.application.routes.draw do
   end
 
   resources :users, only: [ :index, :show ]
+  
+  namespace :admin do
+    root to: "dashboard#index"
+    get "low_rated", to: "users#low_rated"
+    resources :users do
+      member do
+        patch :suspend
+      end
+    end
+  end
+
   get "/mi_perfil", to: "users#profile"
 
   resources :categories
