@@ -4,6 +4,6 @@
 <p><strong>Artículo solicitado:</strong> <%= @notification.request.post.titulo %></p>
 <p><strong>Mensaje:</strong> <%= @notification.texto %></p>
 <p><strong>Fecha de publicación:</strong> <%= @notification.request.created_at.strftime("%d/%m/%Y") %></p>
-<p><strong>¿Leido?:</strong> <%= @notification.read %></p>
+<p><strong>¿Leída?:</strong> <%= @notification.read? ? "Sí" : "No" %></p>
 
 <%= link_to "Volver", notifications_path, class: 'btn primary' %>
