@@ -5,9 +5,9 @@
     <div class="notification">
       <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
       <p><%= notification.texto %></p>
-      <p><%= notification.request.estado %></p>
+      <p><%= notification.request.estado_legible %></p>
       <p><%= notification.read ? "Leído" : "No leído" %></p>
-      <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
+      <small>Hace <%= time_ago_in_words(notification.created_at) %></small>
       <% unless notification.read? %>
         <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
       <% end %>

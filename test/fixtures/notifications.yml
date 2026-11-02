@@ -4,13 +4,16 @@ one:
   user: one
   request: one
   read: false
+  kind: solicitud
 
 two:
   user: one
   request: one
   read: false
+  kind: confirmacion_pendiente
 
 three:
   user: one
   request: one
   read: false
+  kind: completada
