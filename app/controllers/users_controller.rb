@@ -8,7 +8,7 @@ class UsersController < ApplicationController
 
 
     def show
-      @user = User.find(params[:id])
+      @user = User.includes(wishlist: { wishlist_items: :category }).find(params[:id])
         @post_activos = @user.posts.where(estado: "Disponible").order(created_at: :desc)
     end
 
