@@ -19,6 +19,10 @@ class Request < ApplicationRecord
     post.user
   end
 
+  def estado_legible
+    self.class.estados[estado]
+  end
+
   def conversation
     Chat.between(solicitante, solicitado)
   end
@@ -43,7 +47,7 @@ class Request < ApplicationRecord
 
     transaction do
       update!(estado: :accepted)
-      post.update!(estado: prestamo? ? "Prestado" : "En proceso de intercambio")
+      post.update!(estado: prestamo? ? "No Disponible" : "En proceso de intercambio")
       Chat.find_or_create_between!(solicitante, solicitado)
     end
   end
@@ -95,24 +99,28 @@ class Request < ApplicationRecord
   def complete_intercambio!
     update!(estado: :completed)
     post.update!(estado: "No Disponible")
-    notifications.create!(user: solicitante, read: false)
-    notifications.create!(user: solicitado, read: false)
+    notificar(solicitante, :completada)
+    notificar(solicitado, :completada)
   end
 
   def complete_prestamo!
     update!(estado: :completed)
-    post.update!(estado: "Prestado")
-    notifications.create!(user: solicitante, read: false)
-    notifications.create!(user: solicitado, read: false)
+    post.update!(estado: "Disponible")
+    notificar(solicitante, :completada)
+    notificar(solicitado, :completada)
   end
 
   def notify_pending_confirmation_to_counterpart(user)
     counterpart = (user == solicitante ? solicitado : solicitante)
-    notifications.create!(user: counterpart, read: false)
+    notificar(counterpart, :confirmacion_pendiente)
   end
 
   def notificacion
-    notifications.create!(user: solicitado, read: false)
+    notificar(solicitado, :solicitud)
     post.update!(estado: "Solicitado")
+  end
+
+  def notificar(user, kind)
+    notifications.create_with(read: false).find_or_create_by!(user: user, kind: kind)
   end
 end

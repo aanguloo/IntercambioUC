@@ -1,6 +1,6 @@
 <div class="catalogo-header">
     <h1>Catálogo de publicaciones</h1>
-    <%= link_to "New Post", new_post_path, class: 'btn primary' %>
+    <%= link_to "Nueva publicación", new_post_path, class: 'btn primary' %>
 </div>
 
 <%= search_form_for @q, url: posts_path, method: :get do |f| %>
@@ -22,7 +22,7 @@
     :name,
     { include_blank: "Cualquier Categoria"}
   ) %>
-  <%= f.submit "Search" %>
+  <%= f.submit "Buscar" %>
 <% end %>
 
 <div class="catalogo-grid">

@@ -49,4 +49,5 @@ Rails.application.routes.draw do
   get "/mi_perfil", to: "users#profile"
 
   resource :wishlist, only: [:edit, :update]
+  resources :categories
 end
