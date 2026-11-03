@@ -80,3 +80,8 @@ gem "cloudinary"
 #gema de traducción (para tener todo en español)
 gem "rails-i18n"
 gem "devise-i18n"
+
+
+#gema para detectar links
+
+gem "rails_autolink"
