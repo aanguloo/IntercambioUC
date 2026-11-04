@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "historial_transacciones/index"
   get "ratings/new"
   get "ratings/create"
   devise_for :credentials, controllers: {
@@ -32,6 +33,9 @@ Rails.application.routes.draw do
   end
 
   resources :requests, only: [ :index ] do
+    member do
+      patch :cancel
+    end
     resources :ratings, only: [ :new, :create ]
   end
 
@@ -48,6 +52,8 @@ Rails.application.routes.draw do
   resources :users, only: [ :index, :show ]
   get "/mi_perfil", to: "users#profile"
 
-  resource :wishlist, only: [:edit, :update]
+  get "historial", to: "historial_transacciones#index", as: :historial_transacciones
+
+  resource :wishlist, only: [ :edit, :update ]
   resources :categories
 end

@@ -2,7 +2,10 @@ class Notification < ApplicationRecord
   belongs_to :user
   belongs_to :request
 
-  enum :kind, { solicitud: "solicitud", confirmacion_pendiente: "confirmacion_pendiente", completada: "completada" }
+  enum :kind, {
+    solicitud: "solicitud", confirmacion_pendiente: "confirmacion_pendiente",
+    completada: "completada", cancelada: "cancelada"
+  }
 
   validates :kind, uniqueness: { scope: [ :request_id, :user_id ] }
 
@@ -14,6 +17,9 @@ class Notification < ApplicationRecord
     when "completada"
       "#{request.prestamo? ? 'El préstamo' : 'El intercambio'} de #{request.post.titulo} se completó. " \
       "¡Ya puedes calificar al otro usuario!"
+    when "cancelada"
+      "#{contraparte.name} canceló #{request.prestamo? ? 'el préstamo' : 'el intercambio'} " \
+      "de #{request.post.titulo}."
     else
       "#{request.solicitante.name} te ha enviado una solicitud de #{request.prestamo? ? 'préstamo' : 'intercambio'} " \
       "para #{request.post.titulo}. Mensaje: #{request.mensaje}"
