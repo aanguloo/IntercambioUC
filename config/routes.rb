@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "historial_transacciones/index"
   get "ratings/new"
   get "ratings/create"
   devise_for :credentials, controllers: {
@@ -47,4 +48,13 @@ Rails.application.routes.draw do
 
   resources :users, only: [ :index, :show ]
   get "/mi_perfil", to: "users#profile"
+
+  get "historial", to: "historial_transacciones#index", as: :historial_transacciones
+
+  resources :requests do
+    member do
+      patch :cancel
+    end
+  end
+
 end

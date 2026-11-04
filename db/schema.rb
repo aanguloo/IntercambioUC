@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_03_134445) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -138,6 +138,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
     t.boolean "confirmed_by_solicitante"
     t.datetime "created_at", null: false
     t.string "estado"
+    t.datetime "finalized_at"
     t.integer "id_publicacion"
     t.integer "id_requester"
     t.integer "id_solicitado"
@@ -145,7 +146,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
     t.text "mensaje"
     t.bigint "post_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["finalized_at"], name: "index_requests_on_finalized_at"
     t.index ["id_requester"], name: "index_requests_on_id_requester"
+    t.index ["id_solicitado"], name: "index_requests_on_id_solicitado"
+    t.index ["id_solicitante"], name: "index_requests_on_id_solicitante"
     t.index ["post_id"], name: "index_requests_on_post_id"
   end
 
@@ -155,6 +159,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
     t.string "name"
     t.string "status", default: "activo"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "wishlist_items", force: :cascade do |t|
+    t.bigint "category_id"
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.text "note"
+    t.datetime "updated_at", null: false
+    t.bigint "wishlist_id", null: false
+    t.index ["category_id"], name: "index_wishlist_items_on_category_id"
+    t.index ["wishlist_id"], name: "index_wishlist_items_on_wishlist_id"
+  end
+
+  create_table "wishlists", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_wishlists_on_user_id", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
@@ -175,4 +197,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do
   add_foreign_key "ratings", "users", column: "rated_id"
   add_foreign_key "ratings", "users", column: "rater_id"
   add_foreign_key "requests", "posts"
+  add_foreign_key "wishlist_items", "categories"
+  add_foreign_key "wishlist_items", "wishlists"
+  add_foreign_key "wishlists", "users"
 end

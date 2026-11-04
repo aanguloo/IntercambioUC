@@ -72,6 +72,15 @@ class RequestsController < ApplicationController
     end
   end
 
+  def cancel
+    @solicitud = Request.find(params[:id])
+    @solicitud.cancel!(current_user)
+    redirect_back fallback_location: historial_transacciones_path, notice: "Solicitud cancelada"
+    rescue ArgumentError => e
+      redirect_back fallback_location: root_path, alert: e.message
+  end
+
+
   private
 
     def request_params

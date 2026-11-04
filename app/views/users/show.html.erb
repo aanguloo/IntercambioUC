@@ -11,6 +11,8 @@
   <%= button_to "Enviar mensaje", chats_path(user_id: @user.id), method: :post, class: 'btn secondary' %>
 <% end %>
 
+<%= link_to "Historial de Transacciones", historial_transacciones_path %>
+
 <h2>Publicaciones activas</h2>
 
 <% if @post_activos.any? %>
