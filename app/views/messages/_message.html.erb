@@ -1,5 +1,5 @@
 <div id="<%= dom_id(message) %>" class="message">
   <strong><%= message.sender.name %>:</strong>
-  <%= message.mensaje %>
+  <%= auto_link(message.mensaje, html: { target: "_blank", rel: "noopener" }) %>
   <small><%= message.created_at.strftime("%d/%m/%Y %H:%M") %></small>
 </div>

@@ -33,6 +33,9 @@ Rails.application.routes.draw do
   end
 
   resources :requests, only: [ :index ] do
+    member do
+      patch :cancel
+    end
     resources :ratings, only: [ :new, :create ]
   end
 
@@ -51,10 +54,6 @@ Rails.application.routes.draw do
 
   get "historial", to: "historial_transacciones#index", as: :historial_transacciones
 
-  resources :requests do
-    member do
-      patch :cancel
-    end
-  end
-
+  resource :wishlist, only: [ :edit, :update ]
+  resources :categories
 end

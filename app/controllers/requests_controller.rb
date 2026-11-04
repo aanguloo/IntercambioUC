@@ -1,5 +1,5 @@
 class RequestsController < ApplicationController
-  before_action :authenticate_credential!, only: [ :new, :create, :index, :show, :accept, :reject, :confirm ]
+  before_action :authenticate_credential!, only: [ :new, :create, :index, :show, :accept, :reject, :confirm, :cancel ]
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
   before_action :authorize_solicitado!, only: [ :accept, :reject ]
 

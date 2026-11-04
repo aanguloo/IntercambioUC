@@ -1,0 +1,28 @@
+<% wishlist = user.wishlist %>
+<section class="wishlist">
+  <header>
+    <h2>Lista de deseos</h2>
+    <% if current_user == user %>
+      <%= link_to (wishlist ? "Editar" : "Crear"), edit_wishlist_path, class: "btn btn-primary" %>
+    <% end %>
+  </header>
+
+  <% if wishlist %>
+
+    <% if wishlist.wishlist_items.any? %>
+      <ul>
+        <% wishlist.wishlist_items.each do |item| %>
+          <li>
+            <strong><%= item.name %></strong>
+            <% if item.category %><span class="badge"><%= item.category.name %></span><% end %>
+            <% if item.note.present? %><p><%= item.note %></p><% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>Esta lista de deseos no tiene items.</p>
+    <% end %>
+  <% elsif current_user != user %>
+    <p>Este usuario todavía no tiene una lista de deseos.</p>
+  <% end %>
+</section>
