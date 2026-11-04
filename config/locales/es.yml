@@ -85,9 +85,14 @@ es:
         average_rating: "Calificación promedio"
   reports:
     reasons:
-      harrassment: "Acoso"
+      harassment: "Acoso"
       fraud: "Fraude"
       spam: "Spam"
       inappropriate_content: "Contenido inapropiado"
       impersonation: "Suplantación de identidad"
       other: "Otro"
+    statuses:
+      pending: "Pendiente"
+      under_review: "En revisión"
+      reviewed: "Revisado"
+      resolved: "Resuelto"
