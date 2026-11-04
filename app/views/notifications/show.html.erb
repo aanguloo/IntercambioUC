@@ -1,9 +1,20 @@
 <h1>Notificación</h1>
-<p><strong>Solicitante:</strong> <%= @notification.request.solicitante.name %></p>
-<p><strong>Solicitado:</strong> <%= @notification.request.solicitado.name %></p>
-<p><strong>Artículo solicitado:</strong> <%= @notification.request.post.titulo %></p>
-<p><strong>Mensaje:</strong> <%= @notification.texto %></p>
-<p><strong>Fecha de publicación:</strong> <%= @notification.request.created_at.strftime("%d/%m/%Y") %></p>
+<% if @notification.report %>
+  <h1>Reporte de conducta</h1>
+  <p><strong>Reportante:</strong> <%= @notification.report.reporter.name %></p>
+  <p><strong>Usuario reportado:</strong> <%= @notification.report.reported_user.name %></p>
+  <p><strong>Motivo:</strong> <%= t("reports.reasons.#{@notification.report.reason}", default: @notification.report.reason.humanize) %></p>
+  <p><strong>Descripción:</strong> <%= @notification.report.description %></p>
+  <p><strong>Estado:</strong> <%= @notification.report.status.humanize %></p>
+  <%= link_to "Ver reporte", admin_report_path(@notification.report) %>
+<% elsif @notification.request %>
+  <p><strong>Solicitante:</strong> <%= @notification.request.solicitante.name %></p>
+  <p><strong>Solicitado:</strong> <%= @notification.request.solicitado.name %></p>
+  <p><strong>Artículo solicitado:</strong> <%= @notification.request.post.titulo %></p>
+  <p><strong>Mensaje:</strong> <%= @notification.texto %></p>
+  <p><strong>Fecha de publicación:</strong> <%= @notification.request.created_at.strftime("%d/%m/%Y") %></p>
+<% end %>
+
 <p><strong>¿Leido?:</strong> <%= @notification.read %></p>
 
 <%= link_to "Volver", notifications_path, class: 'btn primary' %>

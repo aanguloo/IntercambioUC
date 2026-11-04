@@ -1,0 +1,27 @@
+<h1>Reportes</h1>
+
+<%= form_with url: admin_reports_path, method: :get do |f| %>
+  <%= f.select :status, Report.statuses.keys, { include_blank: "Todos", selected: params[:status] } %>
+  <%= f.submit "Filtrar" %>
+<% end %>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Fecha</th><th>Reportante</th><th>Reportado</th><th>Motivo</th><th>Estado</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% @reports.each do |r| %>
+      <tr>
+        <td><%= r.id %></td>
+        <td><%= l r.created_at, format: :short %></td>
+        <td><%= r.reporter.name %></td>
+        <td><%= r.reported_user.name %></td>
+        <td><%= r.reason.humanize %></td>
+        <td><%= r.status.humanize %></td>
+        <td><%= link_to "Ver", admin_report_path(r) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "Volver", root_path %>

@@ -3,17 +3,29 @@
 <% if @notifications.any? %>
   <% @notifications.each do |notification| %>
     <div class="notification">
-      <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
-      <p><%= notification.texto %></p>
-      <p><%= notification.request.estado %></p>
-      <p><%= notification.read ? "Leído" : "No leído" %></p>
-      <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
-      <% unless notification.read? %>
-        <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
+      <% if notification.report %>
+        <p><strong>Nuevo reporte de conducta</strong></p>
+        <p> Motivo: <%= t("reports.reasons.#{notification.report.reason}", default: notification.report.reason.humanize) %> </p>
+        <p>Usuario reportado: <%= notification.report.reported_user.name %></p>
+        <p>Estado: <%= notification.report.status.humanize %></p>
+      <% elsif notification.request %>
+        <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
+        <p><%= notification.texto %></p>
+        <p><%= notification.request.estado %></p>
       <% end %>
-      <p>
-        <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
-      </p>
+
+        <p><%= notification.read ? "Leído" : "No leído" %></p>
+        <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
+        <% unless notification.read? %>
+          <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
+        <% end %>
+        <p>
+          <% if notification.report %>
+            <%= link_to "Ver reporte", admin_report_path(notification.report) %>
+          <% elsif notification.request %>
+            <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
+          <% end %>
+        </p>
 
     </div>
   <% end %>

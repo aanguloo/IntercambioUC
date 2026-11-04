@@ -1,0 +1,116 @@
+[1mdiff --git a/db/schema.rb b/db/schema.rb[m
+[1mindex bfbd477..b66026a 100644[m
+[1m--- a/db/schema.rb[m
+[1m+++ b/db/schema.rb[m
+[36m@@ -10,7 +10,7 @@[m
+ #[m
+ # It's strongly recommended that you check this file into your version control system.[m
+ [m
+[31m-ActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+[32m+[m[32mActiveRecord::Schema[8.1].define(version: 2026_11_04_160100) do[m
+   # These are extensions that must be enabled in order to support this database[m
+   enable_extension "pg_catalog.plpgsql"[m
+ [m
+[36m@@ -98,9 +98,11 @@[m [mActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+   create_table "notifications", force: :cascade do |t|[m
+     t.datetime "created_at", null: false[m
+     t.boolean "read"[m
+[31m-    t.bigint "request_id", null: false[m
+[32m+[m[32m    t.bigint "report_id"[m
+[32m+[m[32m    t.bigint "request_id"[m
+     t.datetime "updated_at", null: false[m
+     t.bigint "user_id"[m
+[32m+[m[32m    t.index ["report_id"], name: "index_notifications_on_report_id"[m
+     t.index ["request_id"], name: "index_notifications_on_request_id"[m
+     t.index ["user_id"], name: "index_notifications_on_user_id"[m
+   end[m
+[36m@@ -133,11 +135,33 @@[m [mActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+     t.index ["request_id"], name: "index_ratings_on_request_id"[m
+   end[m
+ [m
+[32m+[m[32m  create_table "reports", force: :cascade do |t|[m
+[32m+[m[32m    t.datetime "created_at", null: false[m
+[32m+[m[32m    t.text "description", null: false[m
+[32m+[m[32m    t.integer "reason", null: false[m
+[32m+[m[32m    t.bigint "reportable_id"[m
+[32m+[m[32m    t.string "reportable_type"[m
+[32m+[m[32m    t.text "reported_content"[m
+[32m+[m[32m    t.bigint "reported_user_id", null: false[m
+[32m+[m[32m    t.bigint "reporter_id", null: false[m
+[32m+[m[32m    t.datetime "reviewed_at"[m
+[32m+[m[32m    t.bigint "reviewed_by_id"[m
+[32m+[m[32m    t.integer "status", default: 0, null: false[m
+[32m+[m[32m    t.datetime "updated_at", null: false[m
+[32m+[m[32m    t.index ["reportable_type", "reportable_id"], name: "index_reports_on_reportable"[m
+[32m+[m[32m    t.index ["reported_user_id"], name: "index_reports_on_reported_user_id"[m
+[32m+[m[32m    t.index ["reporter_id", "reportable_type", "reportable_id"], name: "index_reports_on_reporter_and_reportable", unique: true[m
+[32m+[m[32m    t.index ["reporter_id"], name: "index_reports_on_reporter_id"[m
+[32m+[m[32m    t.index ["reviewed_by_id"], name: "index_reports_on_reviewed_by_id"[m
+[32m+[m[32m    t.index ["status"], name: "index_reports_on_status"[m
+[32m+[m[32m  end[m
+[32m+[m
+   create_table "requests", force: :cascade do |t|[m
+     t.boolean "confirmed_by_solicitado"[m
+     t.boolean "confirmed_by_solicitante"[m
+     t.datetime "created_at", null: false[m
+     t.string "estado"[m
+[32m+[m[32m    t.datetime "finalized_at"[m
+     t.integer "id_publicacion"[m
+     t.integer "id_requester"[m
+     t.integer "id_solicitado"[m
+[36m@@ -145,7 +169,10 @@[m [mActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+     t.text "mensaje"[m
+     t.bigint "post_id", null: false[m
+     t.datetime "updated_at", null: false[m
+[32m+[m[32m    t.index ["finalized_at"], name: "index_requests_on_finalized_at"[m
+     t.index ["id_requester"], name: "index_requests_on_id_requester"[m
+[32m+[m[32m    t.index ["id_solicitado"], name: "index_requests_on_id_solicitado"[m
+[32m+[m[32m    t.index ["id_solicitante"], name: "index_requests_on_id_solicitante"[m
+     t.index ["post_id"], name: "index_requests_on_post_id"[m
+   end[m
+ [m
+[36m@@ -157,6 +184,24 @@[m [mActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+     t.datetime "updated_at", null: false[m
+   end[m
+ [m
+[32m+[m[32m  create_table "wishlist_items", force: :cascade do |t|[m
+[32m+[m[32m    t.bigint "category_id"[m
+[32m+[m[32m    t.datetime "created_at", null: false[m
+[32m+[m[32m    t.string "name", null: false[m
+[32m+[m[32m    t.text "note"[m
+[32m+[m[32m    t.datetime "updated_at", null: false[m
+[32m+[m[32m    t.bigint "wishlist_id", null: false[m
+[32m+[m[32m    t.index ["category_id"], name: "index_wishlist_items_on_category_id"[m
+[32m+[m[32m    t.index ["wishlist_id"], name: "index_wishlist_items_on_wishlist_id"[m
+[32m+[m[32m  end[m
+[32m+[m
+[32m+[m[32m  create_table "wishlists", force: :cascade do |t|[m
+[32m+[m[32m    t.datetime "created_at", null: false[m
+[32m+[m[32m    t.datetime "updated_at", null: false[m
+[32m+[m[32m    t.bigint "user_id", null: false[m
+[32m+[m[32m    t.index ["user_id"], name: "index_wishlists_on_user_id", unique: true[m
+[32m+[m[32m  end[m
+[32m+[m
+   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"[m
+   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"[m
+   add_foreign_key "chats", "requests"[m
+[36m@@ -167,6 +212,7 @@[m [mActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+   add_foreign_key "messages", "chats"[m
+   add_foreign_key "messages", "users", column: "reciever_id"[m
+   add_foreign_key "messages", "users", column: "sender_id"[m
+[32m+[m[32m  add_foreign_key "notifications", "reports"[m
+   add_foreign_key "notifications", "requests"[m
+   add_foreign_key "notifications", "users"[m
+   add_foreign_key "posts", "categories"[m
+[36m@@ -174,5 +220,11 @@[m [mActiveRecord::Schema[8.1].define(version: 2026_10_17_192618) do[m
+   add_foreign_key "ratings", "requests"[m
+   add_foreign_key "ratings", "users", column: "rated_id"[m
+   add_foreign_key "ratings", "users", column: "rater_id"[m
+[32m+[m[32m  add_foreign_key "reports", "users", column: "reported_user_id"[m
+[32m+[m[32m  add_foreign_key "reports", "users", column: "reporter_id"[m
+[32m+[m[32m  add_foreign_key "reports", "users", column: "reviewed_by_id"[m
+   add_foreign_key "requests", "posts"[m
+[32m+[m[32m  add_foreign_key "wishlist_items", "categories"[m
+[32m+[m[32m  add_foreign_key "wishlist_items", "wishlists"[m
+[32m+[m[32m  add_foreign_key "wishlists", "users"[m
+ end[m
