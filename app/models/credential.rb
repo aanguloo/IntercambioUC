@@ -17,5 +17,4 @@ class Credential < ApplicationRecord
   def student?
     role == "estudiante"
   end
-  
 end

@@ -49,7 +49,18 @@ Rails.application.routes.draw do
     resources :messages, only: [ :create ]
   end
 
-  resources :users, only: [ :index, :show ]
+  resources :users, only: [ :index, :show ] do
+    resources :reports, only: [ :new, :create ]
+  end
+
+  resources :messages, only: [] do
+    resources :reports, only: [ :new, :create ]
+  end
+
+  namespace :admin do
+    resources :reports, only: [ :index, :show, :update ]
+  end
+
   get "/mi_perfil", to: "users#profile"
 
   get "historial", to: "historial_transacciones#index", as: :historial_transacciones

@@ -9,6 +9,10 @@
 
 <%= render "wishlists/wishlist", user: @user %>
 
+<% unless current_user == @user %>
+  <%= link_to "Reportar", new_user_report_path(@user) %>
+<% end %>
+
 <% if credential_signed_in? && @user != current_user %>
   <%= button_to "Enviar mensaje", chats_path(user_id: @user.id), method: :post, class: 'btn secondary' %>
 <% end %>

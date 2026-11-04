@@ -14,6 +14,10 @@ class User < ApplicationRecord
   has_many :ratings_received, class_name: "Rating", foreign_key: "rated_id", dependent: :destroy
   has_one :wishlist, dependent: :destroy
 
+  has_many :reports, as: :reportable, dependent: :nullify
+  has_many :reports_made, class_name: "Report", foreign_key: :reporter_id, dependent: :destroy
+  has_many :reports_received, class_name: "Report", foreign_key: :reported_user_id, dependent: :destroy
+
   validates :average_rating, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 5 }
   validates :status, inclusion: { in: %w[activo suspendido] }
   validates :name, :status, :average_rating, presence: true
@@ -29,4 +33,9 @@ class User < ApplicationRecord
   def unread_messages_count
     messages_received.where(read_at: nil).count
   end
+
+  def reported_user
+    self
+    end
+
 end

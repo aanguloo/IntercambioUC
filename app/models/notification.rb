@@ -1,6 +1,7 @@
 class Notification < ApplicationRecord
   belongs_to :user
-  belongs_to :request
+  belongs_to :request, optional: true
+  belongs_to :report, optional: true
 
   enum :kind, {
     solicitud: "solicitud", confirmacion_pendiente: "confirmacion_pendiente",
@@ -8,6 +9,7 @@ class Notification < ApplicationRecord
   }
 
   validates :kind, uniqueness: { scope: [ :request_id, :user_id ] }
+  validate :request_or_report_present
 
   def texto
     case kind
@@ -37,4 +39,13 @@ class Notification < ApplicationRecord
   def mark_as_read!
     update!(read: true)
   end
+
+  private
+
+  def request_or_report_present
+    return if request.present? || report.present?
+    errors.add(:request, :required)
+    errors.add(:base, "Debe estar asociado a una solicitud o un reporte")
+  end
+
 end
