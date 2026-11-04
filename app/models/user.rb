@@ -12,7 +12,8 @@ class User < ApplicationRecord
   has_many :messages_received, class_name: "Message", foreign_key: "reciever_id", dependent: :destroy
   has_many :ratings_given, class_name: "Rating", foreign_key: "rater_id", dependent: :destroy
   has_many :ratings_received, class_name: "Rating", foreign_key: "rated_id", dependent: :destroy
-  
+  has_one :wishlist, dependent: :destroy
+
   has_many :reports, as: :reportable, dependent: :nullify
   has_many :reports_made, class_name: "Report", foreign_key: :reporter_id, dependent: :destroy
   has_many :reports_received, class_name: "Report", foreign_key: :reported_user_id, dependent: :destroy

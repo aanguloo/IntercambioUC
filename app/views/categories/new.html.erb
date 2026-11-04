@@ -1,0 +1,18 @@
+<h1>Formulario de categorías</h1>
+
+<%= form_with model: @category do |form| %>
+
+<div>
+    <p>Ingrese categoría a agregar</p>
+    <%= form.label :Nombre %>
+    <%= form.text_field :name %>
+    <% @category.errors.full_messages_for(:name).each do |message| %>
+        <div><%= message %></div>
+    <% end %>
+</div>
+<div>
+    <%= form.submit "Crear categoría" %>
+</div>
+<% end %>
+
+<%= link_to "Cancelar", root_path %>

@@ -11,21 +11,21 @@
       <% elsif notification.request %>
         <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
         <p><%= notification.texto %></p>
-        <p><%= notification.request.estado %></p>
+        <p><%= notification.request.estado_legible %></p>
       <% end %>
 
-        <p><%= notification.read ? "Leído" : "No leído" %></p>
-        <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
-        <% unless notification.read? %>
-          <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
+      <p><%= notification.read? ? "Leído" : "No leído" %></p>
+      <small>Hace <%= time_ago_in_words(notification.created_at) %></small>
+      <% unless notification.read? %>
+        <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
+      <% end %>
+      <p>
+        <% if notification.report %>
+          <%= link_to "Ver reporte", admin_report_path(notification.report) %>
+        <% elsif notification.request %>
+          <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
         <% end %>
-        <p>
-          <% if notification.report %>
-            <%= link_to "Ver reporte", admin_report_path(notification.report) %>
-          <% elsif notification.request %>
-            <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
-          <% end %>
-        </p>
+      </p>
 
     </div>
   <% end %>

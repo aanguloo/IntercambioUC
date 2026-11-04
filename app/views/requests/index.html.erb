@@ -4,7 +4,7 @@
   <% @requests.each do |request| %>
     <article>
       <h2><%= link_to request.post.titulo, post_request_path(request.post, request) %></h2>
-      <p><strong>Estado:</strong> <%= request.estado %></p>
+      <p><strong>Estado:</strong> <%= request.estado_legible %></p>
       <p>
         <strong><%= request.solicitante == current_user ? "Solicitado a" : "Solicitante" %>:</strong>
         <%= request.solicitante == current_user ? request.solicitado.name : request.solicitante.name %>

@@ -11,13 +11,13 @@ class NotificationTest < ActiveSupport::TestCase
     notification = Notification.new(request: requests(:one), read: false)
     notification.user = nil
     assert_not notification.valid?
-    assert_includes notification.errors[:user], "must exist"
+    assert_includes notification.errors[:user], "debe existir"
   end
 
   test "should not save notification with blank request_id" do
     notification = Notification.new(user: users(:one), read: false)
     notification.request = nil
     assert_not notification.valid?
-    assert_includes notification.errors[:request], "must exist"
+    assert_includes notification.errors[:request], "debe existir"
   end
 end

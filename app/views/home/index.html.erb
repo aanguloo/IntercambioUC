@@ -1,15 +1,21 @@
 <!-- app/views/home/index.html.erb -->
-<h1>Welcome</h1>
+<h1>Bienvenido a IntercambiosUC</h1>
 
 <%= link_to "Explorar catálogo", posts_path, class: "btn-catalogo" %>
-<%= link_to "New Post", new_post_path, class: 'btn primary' %>
+<%= link_to "Nuevo Post", new_post_path, class: 'btn primary' %>
 
 <%= link_to "Notificaciones", notifications_path %>
 <%= link_to "Chats", chats_path %>
 <%= link_to "Solicitudes", requests_path, class: "btn primary" if credential_signed_in? %>
 
+
 <%= link_to "Mi perfil", mi_perfil_path %>
 <%= link_to "Buscar Perfil", users_path %>
+
+<div>
+<h2> Panel de administrador </h2>
+<%= link_to "Categorias", categories_path, class: "btn primary" if credential_signed_in? && current_credential.admin? %>
+</div>
 
 <h1>IntercambiosUC</h1>
 

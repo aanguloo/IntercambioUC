@@ -9,4 +9,39 @@
 
 <%= render "messages/form", chat: @chat, message: Message.new %>
 
+
+
+<button type="button" onclick="irA(-33.4984, -70.6101)">San Joaquín</button>
+<button type="button" onclick="irA(-33.4414, -70.6408)">Casa Central</button>
+<button type="button" onclick="irA(-33.4189, -70.6177)">Lo Contador</button>
+<button type="button" onclick="irA(-33.4458, -70.5937)">Oriente</button>
+
+<div id="mapa" style="width: 400px; height: 400px;"></div>
+
+<script>
+  var mapa = L.map("mapa").setView([-33.4984, -70.6101], 16);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(mapa);
+
+  function irA(lat, lng) {
+    mapa.setView([lat, lng], 16);
+  }
+  
+  var marcador;
+  mapa.on("click", function (e) {
+    if (marcador) marcador.remove();
+    marcador = L.marker(e.latlng).addTo(mapa);
+    var lat = e.latlng.lat.toFixed(5), lng = e.latlng.lng.toFixed(5);
+    document.getElementById("message_mensaje").value =
+      "Direccion para reunirnos:📍 https://www.openstreetmap.org/?mlat=" + lat + "&mlon=" + lng + "#map=18/" + lat + "/" + lng;
+  });
+</script>
+
+
+
+<%= link_to "📍 Busca alguna dirección en UbiCate", "https://ubicate.osuc.dev",target: "_blank", rel: "noopener" %>
+
+
+
 <%= link_to "Volver a mis chats", chats_path, class: 'btn primary' %>

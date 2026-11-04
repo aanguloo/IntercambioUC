@@ -1,0 +1,26 @@
+<h1> Categorías existentes </h1>
+
+<p> Al eliminar una categoría todas las publicaciones que la contengan pasarán a no tener categoría </p>
+
+<div>
+    <% @categories.each do |category| %>
+        <div>
+        <h2><%=category.name%></h2>
+        <p>
+        <%= link_to "Ver más", category_path(category), class: 'btn secondary' %>
+        </p>
+        <p>
+        <%= link_to "Editar", edit_category_path(category), class: "btn btn-primary" %>
+        </p>
+        <p>
+        <%= button_to "Eliminar", category_path(category), method: :delete, data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta categoría?" }, class: "btn btn-danger" %>
+        </p>
+        </div>
+    <% end %>
+</div>
+
+
+<%= link_to "Nueva Categoría", new_category_path, class: 'btn primary' %>
+
+
+<%= link_to "Volver", root_path %>

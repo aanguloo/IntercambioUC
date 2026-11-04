@@ -1,0 +1,32 @@
+
+<h1>Historial de Transacciones</h1>
+
+<% link_to "Volver atras", :back, class: 'btn btn-secondary' %>
+
+<% if @solicitudes.empty? %>
+  <p>Aún no tienes transacciones completadas o canceladas.</p>
+<% else %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Producto / Servicio</th>
+        <th>Contraparte</th>
+        <th>Fecha</th>
+        <th>Estado final</th>
+        <th>Calificación otorgada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @solicitudes.each do |s| %>
+        <% rating = s.calificacion_de(current_user) %>
+        <tr>
+          <td><%= s.post.titulo %></td>
+          <td><%= s.contraparte_de(current_user)&.name || "Usuario eliminado" %></td>
+          <td><%= l(s.fecha_cierre, format: :short) %></td>
+          <td><%= s.estado_final_label %></td>
+          <td><%= rating ? "#{rating.score} / 5" : "Sin calificar" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

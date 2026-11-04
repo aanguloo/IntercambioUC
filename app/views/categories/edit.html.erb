@@ -1,0 +1,17 @@
+<h1> Editar categoría </h1>
+
+<%= form_with model: @category do |form| %>
+<div>
+    <div>
+        <%= form.label :Nombre %><br>
+        <%= form.text_field :name %>
+        <% @category.errors.full_messages_for(:name).each do |message| %>
+            <div><%= message %></div>
+        <% end %>
+    </div>
+    
+    <%= form.submit "Guardar cambios" %>
+</div>
+<% end %>
+
+<%= link_to "Cancelar", category_path(@category), class: 'btn primary' %>

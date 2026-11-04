@@ -66,7 +66,22 @@ group :test do
   gem "selenium-webdriver"
 end
 
+# gema registro
 gem "devise"
+
+# gema de busqueda (para hacer la busqueda por categoria, etc)
 gem "ransack"
 gem "active_storage_validations"
 gem "simplecov", require: false, group: :test
+
+#gema para imagenes
+gem "cloudinary"
+
+#gema de traducción (para tener todo en español)
+gem "rails-i18n"
+gem "devise-i18n"
+
+
+#gema para detectar links
+
+gem "rails_autolink"

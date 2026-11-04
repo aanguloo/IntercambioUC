@@ -97,18 +97,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_160100) do
 
   create_table "notifications", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.string "kind", default: "solicitud", null: false
     t.boolean "read"
     t.bigint "report_id"
     t.bigint "request_id"
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["report_id"], name: "index_notifications_on_report_id"
+    t.index ["request_id", "user_id", "kind"], name: "index_notifications_on_request_id_and_user_id_and_kind", unique: true
     t.index ["request_id"], name: "index_notifications_on_request_id"
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
   create_table "posts", force: :cascade do |t|
-    t.bigint "category_id", null: false
+    t.bigint "category_id"
     t.datetime "created_at", null: false
     t.string "descripcion"
     t.string "estado"
