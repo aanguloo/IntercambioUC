@@ -11,7 +11,12 @@ class ReportsController < ApplicationController
     @report.reporter = current_user
     @report.reportable = @reportable
     @report.reported_user = @reportable.reported_user
-    @report.reported_content = @reportable.mensaje if @reportable.is_a?(Message)
+    @report.reported_content = 
+      if @reportable.is_a?(Message)
+        @reportable.mensaje
+      elsif @reportable.is_a?(Post)
+        @reportable.titulo
+      end
 
     if @report.save
       redirect_back fallback_location: root_path, notice: "Tu reporte fue enviado y será revisado por un administrador"
@@ -26,6 +31,8 @@ class ReportsController < ApplicationController
     @reportable =
       if params[:message_id]
         Message.where(reciever_id: current_user.id).find(params[:message_id])
+      elsif params[:post_id]
+        Post.find(params[:post_id])
       else
         User.find(params[:user_id])
       end

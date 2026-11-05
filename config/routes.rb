@@ -30,6 +30,7 @@ Rails.application.routes.draw do
       end
     end
     resources :images
+    resources :reports, only: [ :new, :create ]
   end
 
   resources :requests, only: [ :index ] do
