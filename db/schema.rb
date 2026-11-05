@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_160100) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_05_022137) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_160100) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "badges_sashes", force: :cascade do |t|
+    t.integer "badge_id"
+    t.datetime "created_at"
+    t.boolean "notified_user", default: false
+    t.integer "sash_id"
+    t.index ["badge_id", "sash_id"], name: "index_badges_sashes_on_badge_id_and_sash_id"
+    t.index ["badge_id"], name: "index_badges_sashes_on_badge_id"
+    t.index ["sash_id"], name: "index_badges_sashes_on_sash_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -79,6 +89,42 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_160100) do
     t.bigint "post_id", null: false
     t.datetime "updated_at", null: false
     t.index ["post_id"], name: "index_images_on_post_id"
+  end
+
+  create_table "merit_actions", force: :cascade do |t|
+    t.string "action_method"
+    t.integer "action_value"
+    t.datetime "created_at", null: false
+    t.boolean "had_errors", default: false
+    t.boolean "processed", default: false
+    t.text "target_data"
+    t.integer "target_id"
+    t.string "target_model"
+    t.datetime "updated_at", null: false
+    t.integer "user_id"
+    t.index ["processed"], name: "index_merit_actions_on_processed"
+  end
+
+  create_table "merit_activity_logs", force: :cascade do |t|
+    t.integer "action_id"
+    t.datetime "created_at"
+    t.string "description"
+    t.integer "related_change_id"
+    t.string "related_change_type"
+  end
+
+  create_table "merit_score_points", force: :cascade do |t|
+    t.datetime "created_at"
+    t.string "log"
+    t.bigint "num_points", default: 0
+    t.bigint "score_id"
+    t.index ["score_id"], name: "index_merit_score_points_on_score_id"
+  end
+
+  create_table "merit_scores", force: :cascade do |t|
+    t.string "category", default: "default"
+    t.bigint "sash_id"
+    t.index ["sash_id"], name: "index_merit_scores_on_sash_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -178,10 +224,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_160100) do
     t.index ["post_id"], name: "index_requests_on_post_id"
   end
 
+  create_table "sashes", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "users", force: :cascade do |t|
     t.float "average_rating", default: 0.0
     t.datetime "created_at", null: false
+    t.integer "level", default: 0
     t.string "name"
+    t.integer "sash_id"
     t.string "status", default: "activo"
     t.datetime "updated_at", null: false
   end

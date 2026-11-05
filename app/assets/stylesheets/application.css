@@ -8,3 +8,8 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.achievement-grid { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.achievement { display: flex; flex-direction: column; align-items: center; width: 110px; text-align: center; }
+.achievement img { object-fit: contain; border-radius: 12px; border: 1px solid #ddd; background: #fff; }
+.achievement.locked img { filter: grayscale(1); opacity: .35; }

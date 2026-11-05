@@ -18,6 +18,7 @@ class Credentials::RegistrationsController < Devise::RegistrationsController
       resource.user = @user
 
       if resource.save
+        @user.add_badge(1)
         sign_up(resource_name, resource)
         respond_with resource, location: after_sign_up_path_for(resource)
       else
