@@ -85,3 +85,7 @@ gem "devise-i18n"
 #gema para detectar links
 
 gem "rails_autolink"
+
+# gema para logros
+
+gem "merit"

@@ -8,6 +8,7 @@
 <p>Calificación promedio: <%= number_with_precision(@user.average_rating, precision: 1) %> / 5</p>
 
 <%= render "wishlists/wishlist", user: @user %>
+<%= render "users/logros_obtenidos", user: @user %>
 
 <% unless current_user == @user %>
   <%= link_to "Reportar", new_user_report_path(@user) %>

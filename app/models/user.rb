@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  has_merit
   has_one :credential, dependent: :destroy
   has_many :posts, dependent: :destroy
   has_many :requests_solicitante,
