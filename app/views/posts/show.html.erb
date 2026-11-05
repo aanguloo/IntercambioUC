@@ -85,7 +85,7 @@
       </p>
     <% end %>
 
-    <% if @post.user != current_user && current_credential.admin? %>
+    <% if @post.user != current_user && current_credential&.admin? %>
       <div class="notice notice--danger">
         <%= icon "info", size: 20 %>
         <div class="stack stack--sm stack--start">
