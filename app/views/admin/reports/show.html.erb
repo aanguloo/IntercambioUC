@@ -21,4 +21,7 @@
   <%= f.submit "Actualizar estado" %>
 <% end %>
 
+<p> Si consideras que el usuario reportado tiene un comportamiento inapropiado, puedes suspenderlo. Esto eliminará todas sus publicaciones. </p>
+<%= button_to "Suspender", suspend_admin_user_path(@report.reported_user), method: :patch, data: { turbo_confirm: "Se borrarán todas sus publicaciones. ¿Continuar?" }, class: "btn primary" %>
+
 <%= link_to "Volver", admin_reports_path %>

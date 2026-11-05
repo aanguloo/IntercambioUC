@@ -12,10 +12,11 @@
 <%= link_to "Mi perfil", mi_perfil_path %>
 <%= link_to "Buscar Perfil", users_path %>
 
-<div>
-<h2> Panel de administrador </h2>
-<%= link_to "Categorias", categories_path, class: "btn primary" if credential_signed_in? && current_credential.admin? %>
-</div>
+<% if credential_signed_in? && current_credential.admin? %>
+  <%= link_to "Panel de administrador", admin_root_path, class: "btn primary" %>
+<% end %>
+
+
 
 <h1>IntercambiosUC</h1>
 

@@ -53,12 +53,20 @@ Rails.application.routes.draw do
     resources :reports, only: [ :new, :create ]
   end
 
-  resources :messages, only: [] do
-    resources :reports, only: [ :new, :create ]
-  end
-
   namespace :admin do
     resources :reports, only: [ :index, :show, :update ]
+    root to: "dashboard#index"
+    get "low_rated", to: "users#low_rated"
+    resources :users do
+      member do
+        patch :suspend
+      end
+    end
+  end
+  
+
+  resources :messages, only: [] do
+    resources :reports, only: [ :new, :create ]
   end
 
   get "/mi_perfil", to: "users#profile"
