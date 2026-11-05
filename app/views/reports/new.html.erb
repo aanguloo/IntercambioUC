@@ -1,0 +1,23 @@
+<h1>Reportar <%= @reportable.is_a?(Message) ? "mensaje" : "perfil" %></h1>
+
+<%= form_with model: @report, url: polymorphic_path([@reportable, :reports]) do |f| %>
+  <% if @report.errors.any? %>
+    <ul class="errors">
+      <% @report.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= f.label :reason, "Motivo" %>
+    <%= f.select :reason, Report.reasons.keys.map { |r| [t("reports.reasons.#{r}", default: r.humanize), r] }, { prompt: "Selecciona un motivo" } %>
+  </div>
+
+  <div>
+    <%= f.label :description, "Describe lo ocurrido" %>
+    <%= f.text_area :description%>
+  </div>
+
+  <%= f.submit "Enviar reporte" %>
+<% end %>
+
+<%= link_to "Volver al inicio", root_path, class: "btn btn-secondary" %>

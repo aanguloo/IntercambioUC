@@ -27,6 +27,8 @@
   </div>
 <% end %>
 
-<%= link_to "Usuarios con calificación baja", admin_low_rated_path, class: "btn primary" %>
+<% if credential_signed_in? && current_credential.admin? %>
+  <%= link_to "Usuarios con calificación baja", admin_low_rated_path, class: "btn primary" %>
+<% end %>
 
 <%= link_to "Volver al inicio", root_path, class: 'btn primary' %>

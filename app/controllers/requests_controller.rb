@@ -1,5 +1,5 @@
 class RequestsController < ApplicationController
-  before_action :authenticate_credential!, only: [ :new, :create, :index, :show, :accept, :reject, :confirm ]
+  before_action :authenticate_credential!, only: [ :new, :create, :index, :show, :accept, :reject, :confirm, :cancel ]
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
   before_action :authorize_solicitado!, only: [ :accept, :reject ]
 
@@ -71,6 +71,15 @@ class RequestsController < ApplicationController
                   notice: "Confirmación registrada. Esperando confirmación del otro usuario."
     end
   end
+
+  def cancel
+    @solicitud = Request.find(params[:id])
+    @solicitud.cancel!(current_user)
+    redirect_back fallback_location: historial_transacciones_path, notice: "Solicitud cancelada"
+    rescue ArgumentError => e
+      redirect_back fallback_location: root_path, alert: e.message
+  end
+
 
   private
 

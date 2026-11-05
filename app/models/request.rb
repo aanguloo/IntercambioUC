@@ -7,12 +7,30 @@ class Request < ApplicationRecord
   has_many :chats, dependent: :nullify
   has_many :ratings, dependent: :destroy
 
-  enum :estado, { pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada", completed: "Completada" }
+  enum :estado, {
+    pending: "Pendiente", accepted: "Aceptada", rejected: "Rechazada",
+    completed: "Completada", cancelled: "Cancelada"
+  }
   scope :active, -> { where(estado: [ estados[:pending], estados[:accepted] ]) }
+
+  ESTADOS_FINALIZADOS = %w[completed cancelled rejected].freeze
+
+  scope :finalizadas, -> { where(estado: ESTADOS_FINALIZADOS) }
+
+  scope :historial_de, ->(user) {
+    finalizadas
+      .where(
+        "requests.id_requester = :id OR requests.post_id IN (SELECT id FROM posts WHERE user_id = :id)",
+        id: user.id
+      )
+      .includes({ post: :user }, :solicitante, :ratings)
+      .order(Arel.sql("COALESCE(requests.finalized_at, requests.updated_at) DESC, requests.id DESC"))
+  }
 
   validate :requester_is_not_post_owner
   validate :post_is_available, on: :create
 
+  before_save :registrar_cierre, if: :will_save_change_to_estado?
   after_create_commit :notificacion
 
   def solicitado
@@ -40,6 +58,42 @@ class Request < ApplicationRecord
     return !!confirmed_by_solicitado if user == solicitado
 
     false
+  end
+
+  def finalizada?
+    ESTADOS_FINALIZADOS.include?(estado)
+  end
+
+  def fecha_cierre
+    finalized_at || updated_at
+  end
+
+  def contraparte_de(user)
+    user == solicitante ? solicitado : solicitante
+  end
+
+  def calificacion_de(user)
+    ratings.find { |rating| rating.rater_id == user.id }
+  end
+
+  def estado_final_label
+    estado_legible if finalizada?
+  end
+
+  def can_cancel?(user)
+    return false unless [ solicitante, solicitado ].include?(user)
+
+    (pending? && user == solicitante) || accepted?
+  end
+
+  def cancel!(user)
+    raise ArgumentError, "No tienes permiso para cancelar esta solicitud" unless can_cancel?(user)
+
+    transaction do
+      update!(estado: :cancelled)
+      post.update!(estado: "Disponible") unless post.requests.active.exists?
+      notificar(contraparte_de(user), :cancelada)
+    end
   end
 
   def accept!
@@ -111,8 +165,7 @@ class Request < ApplicationRecord
   end
 
   def notify_pending_confirmation_to_counterpart(user)
-    counterpart = (user == solicitante ? solicitado : solicitante)
-    notificar(counterpart, :confirmacion_pendiente)
+    notificar(contraparte_de(user), :confirmacion_pendiente)
   end
 
   def notificacion
@@ -122,5 +175,9 @@ class Request < ApplicationRecord
 
   def notificar(user, kind)
     notifications.create_with(read: false).find_or_create_by!(user: user, kind: kind)
+  end
+
+  def registrar_cierre
+    self.finalized_at = finalizada? ? (finalized_at || Time.current) : nil
   end
 end

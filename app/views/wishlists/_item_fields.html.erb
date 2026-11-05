@@ -1,0 +1,13 @@
+<fieldset class="wishlist-item">
+  <%= item.text_field :name, placeholder: "Artículo que deseas" %>
+  <%= item.text_field :note, placeholder: "Descripción (opcional)" %>
+  <%= item.collection_select :category_id, @categories, :id, :name,
+        { include_blank: "Sin categoría" } %>
+
+  <% if item.object.persisted? %>
+    <%= item.check_box :_destroy %>
+    <%= item.label :_destroy, "Eliminar" %>
+  <% else %>
+    <button type="button" data-action="nested-form#remove">Quitar</button>
+  <% end %>
+</fieldset>
