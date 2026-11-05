@@ -1,10 +1,21 @@
-<%= form_with model: [@post, @image] do |form| %>
-    <div>
+<% content_for :title, "Agregar imagen · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Agregar imagen", eyebrow: @post.titulo, css: "page-header--center",
+        lead: "Sube una foto en JPG o PNG de tu publicación." %>
+  <div class="panel">
+    <%= form_with model: [@post, @image], html: { class: "form" } do |form| %>
+      <div class="field">
         <%= form.label :file, "Imagen" %>
-        <%= form.file_field :file %>
-    </div>
-    <div>
-        <%= form.submit "Guardar" %>
+        <div class="file-drop"><%= icon "image", size: 22 %><%= form.file_field :file, accept: "image/jpeg,image/png" %></div>
+        <%= render "shared/field_error", record: @image, attribute: :file %>
+      </div>
+      <div class="form__actions form__actions--start">
+        <%= button_tag type: "submit", class: "btn btn--primary" do %>
+          <%= icon "image-plus", size: 18 %> Guardar
+        <% end %>
         <%= link_to "Cancelar", post_path(@post) %>
-    </div>
-<% end %>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,18 +1,9 @@
-<h1>Formulario de categorías</h1>
+<% content_for :title, "Nueva categoría · IntercambiosUC" %>
 
-<%= form_with model: @category do |form| %>
-
-<div>
-    <p>Ingrese categoría a agregar</p>
-    <%= form.label :Nombre %>
-    <%= form.text_field :name %>
-    <% @category.errors.full_messages_for(:name).each do |message| %>
-        <div><%= message %></div>
-    <% end %>
-</div>
-<div>
-    <%= form.submit "Crear categoría" %>
-</div>
-<% end %>
-
-<%= link_to "Cancelar", root_path %>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Formulario de categorías", eyebrow: "Nueva categoría",
+        lead: "Ingrese la categoría a agregar.", css: "page-header--center" %>
+  <div class="panel">
+    <%= render "form", submit_label: "Crear categoría", cancel_path: root_path %>
+  </div>
+</section>

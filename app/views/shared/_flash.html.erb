@@ -1,0 +1,11 @@
+<% messages = { notice: notice, alert: alert }.select { |_type, text| text.present? } %>
+<% if messages.any? %>
+  <div class="flash-region">
+    <% messages.each do |type, text| %>
+      <div class="flash flash--<%= type %>" role="<%= type == :alert ? 'alert' : 'status' %>">
+        <%= icon(type == :alert ? "info" : "check-circle-2", size: 20) %>
+        <p><%= text %></p>
+      </div>
+    <% end %>
+  </div>
+<% end %>

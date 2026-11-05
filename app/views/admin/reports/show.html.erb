@@ -1,38 +1,82 @@
-<h1>Reporte #<%= @report.id %></h1>
+<% content_for :title, "Reporte ##{@report.id} · Administración · IntercambiosUC" %>
+<% delete_confirm = "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." %>
 
-<ul>
-  <li><strong>Reportante:</strong> <%= @report.reporter.name %></li>
-  <li><strong>Reportado:</strong> <%= @report.reported_user.name %></li>
-  <li><strong>Tipo:</strong> <%= @report.reportable_type || "Contenido eliminado" %></li>
-  <li><strong>Motivo:</strong> <%= @report.reason.humanize %></li>
-  <li><strong>Estado:</strong> <%= @report.status.humanize %></li>
-</ul>
+<section class="container--narrow stack stack--lg">
+  <%= render "shared/page_header", title: "Reporte ##{@report.id}", eyebrow: "Administración" %>
 
-<h3>Descripción</h3>
-<%= simple_format(@report.description) %>
+  <div class="panel stack">
+    <dl class="detail-list">
+      <div><dt>Reportante</dt><dd><%= @report.reporter.name %></dd></div>
+      <div><dt>Reportado</dt><dd><%= @report.reported_user.name %></dd></div>
+      <div><dt>Tipo</dt><dd><%= @report.reportable_type || "Contenido eliminado" %></dd></div>
+      <div><dt>Motivo</dt><dd><%= @report.reason.humanize %></dd></div>
+      <div><dt>Estado</dt><dd><%= @report.status.humanize %></dd></div>
+    </dl>
+    <div class="stack stack--sm">
+      <h2 class="h3">Descripción</h2>
+      <div class="text-muted"><%= simple_format(@report.description) %></div>
+    </div>
+  </div>
 
-<% if @report.reportable_type == "Message" %>
-  <h3>Mensaje reportado</h3>
-  <p><%= @report.reportable.mensaje %></p>
-<% elsif @report.reportable_type == "Post" %>
-  <h3>Publicación reportada</h3>
-  <p><strong>Título:</strong> <%= @report.reportable.titulo %></p>
-  <p><strong>Descripción:</strong> <%= @report.reportable.descripcion %></p>
-  <p><strong>Modalidad:</strong> <%= @report.reportable.modalidad %></p>
-  <p><strong>Categoría:</strong> <%= category_name(@report.reportable) %></p>
-  <p><strong>Fecha de publicación:</strong> <%= @report.reportable.created_at.strftime("%d/%m/%Y") %></p>
-  <p><strong>Estado:</strong> <%= @report.reportable.estado %></p>
-  <p> Como administrador, puedes eliminar esta publicación si es inapropiada o viola las normas de la plataforma. </p>
-  <%= button_to "Eliminar", post_path(@report.reportable), method: :delete, form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." } }, class: "btn btn-danger" %>
-<% end %>
+  <% if @report.reportable_type == "Message" %>
+    <div class="panel panel--sm stack stack--sm">
+      <h2 class="h3">Mensaje reportado</h2>
+      <p><%= @report.reportable.mensaje %></p>
+    </div>
+  <% elsif @report.reportable_type == "Post" %>
+    <div class="panel panel--sm stack">
+      <h2 class="h3">Publicación reportada</h2>
+      <dl class="detail-list">
+        <div><dt>Título</dt><dd><%= @report.reportable.titulo %></dd></div>
+        <div><dt>Modalidad</dt><dd><%= @report.reportable.modalidad %></dd></div>
+        <div><dt>Categoría</dt><dd><%= category_name(@report.reportable) %></dd></div>
+        <div><dt>Fecha de publicación</dt><dd><%= @report.reportable.created_at.strftime("%d/%m/%Y") %></dd></div>
+        <div><dt>Estado</dt><dd><%= @report.reportable.estado %></dd></div>
+        <div class="detail-list__full"><dt>Descripción</dt><dd><%= @report.reportable.descripcion %></dd></div>
+      </dl>
+      <div class="notice notice--danger">
+        <%= icon "info", size: 20 %>
+        <div class="stack stack--sm stack--start">
+          <p>Como administrador, puedes eliminar esta publicación si es inapropiada o viola las normas de la plataforma.</p>
+          <%= button_to post_path(@report.reportable), method: :delete, class: "btn btn--danger btn--sm", form_class: "button-form",
+                form: { data: { turbo_confirm: delete_confirm } } do %>
+            <%= icon "trash-2", size: 16 %> Eliminar
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
 
+  <div class="panel panel--sm stack">
+    <h2 class="h3">Gestionar reporte</h2>
+    <%= form_with model: @report, url: admin_report_path(@report), method: :patch, class: "row" do |f| %>
+      <%= f.label :status, "Estado del reporte", class: "visually-hidden" %>
+      <div class="filter-select"><%= f.select :status, Report.statuses.keys.map { |s| [ s.humanize, s ] } %></div>
+      <%= f.submit "Actualizar estado", class: "btn btn--primary" %>
+    <% end %>
 
-<%= form_with model: @report, url: admin_report_path(@report), method: :patch do |f| %>
-  <%= f.select :status, Report.statuses.keys.map { |s| [s.humanize, s] } %>
-  <%= f.submit "Actualizar estado" %>
-<% end %>
+    <div class="notice">
+      <%= icon "info", size: 20 %>
+      <% if @report.reported_user.suspended? %>
+        <div class="stack stack--sm stack--start">
+          <p>El usuario reportado está suspendido. Puedes reactivar su cuenta; sus publicaciones anteriores no se recuperan.</p>
+          <%= button_to "Reactivar", unsuspend_admin_user_path(@report.reported_user), method: :patch,
+                data: { turbo_confirm: "¿Reactivar esta cuenta? Sus publicaciones anteriores no se recuperan." },
+                class: "btn btn--primary btn--sm", form_class: "button-form" %>
+        </div>
+      <% else %>
+        <div class="stack stack--sm stack--start">
+          <p>Si consideras que el usuario reportado tiene un comportamiento inapropiado, puedes suspenderlo. Esto eliminará todas sus publicaciones.</p>
+          <%= button_to "Suspender", suspend_admin_user_path(@report.reported_user), method: :patch,
+                data: { turbo_confirm: "Se borrarán todas sus publicaciones. ¿Continuar?" }, class: "btn btn--danger btn--sm", form_class: "button-form" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
 
-<p> Si consideras que el usuario reportado tiene un comportamiento inapropiado, puedes suspenderlo. Esto eliminará todas sus publicaciones. </p>
-<%= button_to "Suspender", suspend_admin_user_path(@report.reported_user), method: :patch, data: { turbo_confirm: "Se borrarán todas sus publicaciones. ¿Continuar?" }, class: "btn primary" %>
-
-<%= link_to "Volver", admin_reports_path %>
+  <p>
+    <%= link_to admin_reports_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver
+    <% end %>
+  </p>
+</section>

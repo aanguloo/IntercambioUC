@@ -1,13 +1,20 @@
 <fieldset class="wishlist-item">
+  <legend class="visually-hidden">Artículo de la lista</legend>
+  <%= item.label :name, "Artículo", class: "visually-hidden" %>
   <%= item.text_field :name, placeholder: "Artículo que deseas" %>
+  <%= item.label :note, "Descripción", class: "visually-hidden" %>
   <%= item.text_field :note, placeholder: "Descripción (opcional)" %>
-  <%= item.collection_select :category_id, @categories, :id, :name,
-        { include_blank: "Sin categoría" } %>
+  <%= item.label :category_id, "Categoría", class: "visually-hidden" %>
+  <%= item.collection_select :category_id, @categories, :id, :name, { include_blank: "Sin categoría" } %>
 
-  <% if item.object.persisted? %>
-    <%= item.check_box :_destroy %>
-    <%= item.label :_destroy, "Eliminar" %>
-  <% else %>
-    <button type="button" data-action="nested-form#remove">Quitar</button>
-  <% end %>
+  <div class="wishlist-item__actions">
+    <% if item.object.persisted? %>
+      <span class="field--inline">
+        <%= item.check_box :_destroy %>
+        <%= item.label :_destroy, "Eliminar" %>
+      </span>
+    <% else %>
+      <button type="button" class="btn btn--danger btn--sm" data-action="nested-form#remove">Quitar</button>
+    <% end %>
+  </div>
 </fieldset>

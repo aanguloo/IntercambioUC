@@ -1,34 +1,46 @@
-<div class="perfiles-header">
-    <h1>Perfiles</h1>
-</div>
+<% content_for :title, "Buscar perfiles · IntercambiosUC" %>
 
-<%= search_form_for @q, url: users_path, method: :get do |f| %>
-  <%= f.label :name_i_cont, "Nombre" %>
-  <%= f.search_field :name_i_cont, placeholder: "Buscar por nombre" %>
-  <%= f.submit "Buscar" %>
-<% end %>
+<%= render "shared/page_header", title: "Perfiles", eyebrow: "Comunidad UC",
+      lead: "Conoce a otros estudiantes y su reputación antes de coordinar un intercambio." %>
 
-<div class="perfiles-grid">
-  <% @users.each do |user| %>
-    <div class="perfiles">
-      <h2><%= user.name %></h2>
-      <p>
-        Calificación promedio:
-        <%= number_with_precision(user.average_rating, precision: 1) %> / 5
-      </p>
-      <%= link_to "Ver perfil", user_path(user), class: "btn secondary" %>
-    </div>
+<div class="panel panel--sm">
+  <%= search_form_for @q, url: users_path, method: :get, html: { class: "searchbar searchbar--flat", role: "search" } do |f| %>
+    <%= icon "search", size: 22 %>
+    <%= f.label :name_i_cont, "Nombre", class: "visually-hidden" %>
+    <%= f.search_field :name_i_cont, placeholder: "Buscar por nombre" %>
+    <%= button_tag "Buscar", type: "submit", name: nil, class: "btn btn--primary btn--sm" %>
   <% end %>
 </div>
 
-<% if @users.empty? %>
-  <div class="usuarios-vacio">
-    <p>No se encontraron perfiles.</p>
+<% if @users.any? %>
+  <div class="grid grid--cards mt-8">
+    <% @users.each do |user| %>
+      <article class="card card--interactive profile-card">
+        <div class="card__body">
+          <div class="row">
+            <%= avatar(user) %>
+            <h2 class="h3"><%= link_to user.name, user_path(user), class: "post-card__link" %></h2>
+          </div>
+          <div class="row">
+            <%= stars(user.average_rating) %>
+            <span class="text-muted"><%= number_with_precision(user.average_rating, precision: 1) %> / 5</span>
+          </div>
+          <p class="link-arrow" aria-hidden="true">Ver perfil <%= icon "arrow-up-right", size: 16 %></p>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="mt-8">
+    <%= render "shared/empty_state", message: "No se encontraron perfiles.", icon_name: "user-round" %>
   </div>
 <% end %>
 
-<% if credential_signed_in? && current_credential.admin? %>
-  <%= link_to "Usuarios con calificación baja", admin_low_rated_path, class: "btn primary" %>
-<% end %>
-
-<%= link_to "Volver al inicio", root_path, class: 'btn primary' %>
+<div class="row row--between mt-8">
+  <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver al inicio
+  <% end %>
+  <% if credential_signed_in? && current_credential.admin? %>
+    <%= link_to "Usuarios con calificación baja", admin_low_rated_path, class: "btn btn--ghost btn--sm" %>
+  <% end %>
+</div>

@@ -1,17 +1,8 @@
-<h1> Editar categoría </h1>
+<% content_for :title, "Editar categoría · IntercambiosUC" %>
 
-<%= form_with model: @category do |form| %>
-<div>
-    <div>
-        <%= form.label :Nombre %><br>
-        <%= form.text_field :name %>
-        <% @category.errors.full_messages_for(:name).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    
-    <%= form.submit "Guardar cambios" %>
-</div>
-<% end %>
-
-<%= link_to "Cancelar", category_path(@category), class: 'btn primary' %>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Editar categoría", eyebrow: "Categorías", css: "page-header--center" %>
+  <div class="panel">
+    <%= render "form", submit_label: "Guardar cambios", cancel_path: category_path(@category) %>
+  </div>
+</section>

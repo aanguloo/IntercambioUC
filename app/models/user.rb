@@ -24,6 +24,8 @@ class User < ApplicationRecord
   validates :name, :status, :average_rating, presence: true
 
   scope :low_average_rating, -> { where("average_rating < ?", 3) }
+  # Usuarios visibles en listados: excluye a los suspendidos por un administrador.
+  scope :no_suspendidos, -> { where.not(status: "suspendido") }
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[name]
@@ -47,9 +49,13 @@ class User < ApplicationRecord
       update!(status: "suspendido")
     end
   end
-      
+
+  # Reactiva una cuenta suspendida. Las publicaciones borradas al suspender no se recuperan.
+  def unsuspend!
+    update!(status: "activo")
+  end
+
   def reported_user
     self
     end
-
 end

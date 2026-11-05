@@ -1,28 +1,39 @@
-<h1>Reportes</h1>
+<% content_for :title, "Reportes · Administración · IntercambiosUC" %>
 
-<%= form_with url: admin_reports_path, method: :get do |f| %>
-  <%= f.select :status, Report.statuses.keys, { include_blank: "Todos", selected: params[:status] } %>
-  <%= f.submit "Filtrar" %>
-<% end %>
+<%= render "shared/page_header", title: "Reportes", eyebrow: "Administración" %>
 
-<table>
-  <thead>
-    <tr><th>#</th><th>Fecha</th><th>Reportante</th><th>Reportado</th><th>Motivo</th><th>Estado</th><th>Tipo</th><th></th></tr>
-  </thead>
-  <tbody>
-    <% @reports.each do |r| %>
-      <tr>
-        <td><%= r.id %></td>
-        <td><%= l r.created_at, format: :short %></td>
-        <td><%= r.reporter.name %></td>
-        <td><%= r.reported_user.name %></td>
-        <td><%= r.reason.humanize %></td>
-        <td><%= r.status.humanize %></td>
-        <td><%= r.tipo %></td>
-        <td><%= link_to "Ver", admin_report_path(r) %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<div class="panel panel--sm">
+  <%= form_with url: admin_reports_path, method: :get, class: "row" do |f| %>
+    <%= f.label :status, "Estado", class: "visually-hidden" %>
+    <div class="filter-select"><%= f.select :status, Report.statuses.keys, { include_blank: "Todos", selected: params[:status] } %></div>
+    <%= f.submit "Filtrar", class: "btn btn--primary" %>
+  <% end %>
+</div>
 
-<%= link_to "Panel de administrador", admin_root_path, class: "btn primary" %>
+<div class="card table-card mt-6">
+  <table>
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">Fecha</th><th scope="col">Reportante</th><th scope="col">Reportado</th><th scope="col">Motivo</th><th scope="col">Estado</th><th scope="col">Tipo</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr>
+    </thead>
+    <tbody>
+      <% @reports.each do |r| %>
+        <tr>
+          <td><%= r.id %></td>
+          <td><%= l r.created_at, format: :short %></td>
+          <td><%= r.reporter.name %></td>
+          <td><%= r.reported_user.name %></td>
+          <td><%= r.reason.humanize %></td>
+          <td><span class="badge badge--neutral"><%= r.status.humanize %></span></td>
+          <td><%= r.tipo %></td>
+          <td><%= link_to admin_report_path(r), class: "link-arrow" do %>Ver <%= icon "arrow-up-right", size: 16 %><% end %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<p class="mt-8">
+  <%= link_to admin_root_path, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Panel de administrador
+  <% end %>
+</p>

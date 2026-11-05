@@ -8,6 +8,30 @@ DATOS ESTUDIANTES:
 
 Link del proyecto: [IntercambiosUC](https://intercambiosuc.onrender.com/)
 
+## ¿Qué es?
+
+IntercambiosUC es una plataforma para que estudiantes de la UC (campus San Joaquín) **presten e intercambien** apuntes, libros, implementos y servicios, en vez de comprarlos o perderlos en grupos de WhatsApp.
+
+## ¿Cómo funciona?
+
+- **Visitantes:** pueden ver la página de inicio y explorar el catálogo con filtros por nombre, modalidad y categoría.
+- **Usuarios registrados:**
+  1. Publican lo que ofrecen (préstamo o intercambio), con fotos.
+  2. Solicitan publicaciones de otros; el dueño acepta o rechaza.
+  3. Coordinan por **chat**, con un mapa para elegir el punto de encuentro.
+  4. Ambos confirman la entrega o devolución y se **califican** mutuamente.
+  5. Reciben notificaciones, ganan logros, arman su lista de deseos y pueden reportar conductas o publicaciones.
+- **Administradores:** gestionan categorías, revisan reportes, ven usuarios con calificación baja y pueden **suspender o reactivar** cuentas.
+
+La interfaz tiene modo claro y oscuro (interruptor en la barra superior).
+
+## Cuenta de prueba (administrador)
+
+| Correo | Contraseña |
+|---|---|
+| `admindemo@uc.cl` | `123` |
+
+
 
 ## Registro De IA
 

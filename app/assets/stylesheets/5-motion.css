@@ -1,0 +1,200 @@
+/*
+ * Movimiento. Todo en CSS; se anima solo transform y opacity (ver DESIGN.md › Movimiento).
+ * Las animaciones decorativas viven dentro de prefers-reduced-motion: no-preference,
+ * así que con "reducir movimiento" el contenido aparece estático.
+ */
+
+/* Sin View Transitions entre páginas: cada bloque entra con su propia animación (reveal_controller.js).
+   El fundido cruzado encima duplicaba la cabecera y dejaba un parpadeo al terminar (efecto "rebote"). */
+
+@layer motion {
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(var(--rise)); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* Variante al subir: el bloque entra por arriba y baja a su lugar. */
+  @keyframes rise-in-down {
+    from { opacity: 0; transform: translateY(calc(-1 * var(--rise))); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes flash-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes flash-out {
+    to { opacity: 0; transform: translateY(12px) scale(0.98); visibility: hidden; }
+  }
+  @keyframes shimmer { to { transform: translateX(100%); } }
+  @keyframes chip-pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  @keyframes pulse-ring {
+    from { transform: scale(1); opacity: 0.5; }
+    to   { transform: scale(2); opacity: 0; }
+  }
+  @keyframes reveal-failsafe { to { opacity: 1; } }
+
+  /* Flash: siempre se oculta solo (también con reduced-motion, sin desplazamiento). */
+  .flash {
+    animation:
+      fade-in var(--dur-slow) var(--ease-out) both,
+      fade-out var(--dur-slow) var(--ease-in-out) var(--flash-hold) forwards;
+  }
+  /* Los errores (role="alert") no desaparecen solos: solo entran. */
+  .flash.flash--alert { animation: fade-in var(--dur-slow) var(--ease-out) both; }
+
+  .flash-region:hover .flash,
+  .flash-region:focus-within .flash { animation-play-state: paused; }
+
+  /* Barra de progreso de Turbo con el color de acento. */
+  .turbo-progress-bar { height: 3px; background: var(--accent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Sin JS (o antes de que cargue el controlador) las entradas usan keyframes con --i desde ERB.
+       fill-mode backwards libera el transform al terminar, para que el hover de la tarjeta siga funcionando. */
+    html:not(.reveal-ready) .rise-in {
+      animation: rise-in var(--dur-enter) var(--ease-out) backwards;
+      animation-delay: calc(var(--i, 0) * var(--stagger));
+    }
+
+    /* Aparición al entrar en pantalla, al bajar y al subir (reveal_controller.js). Solo bloques de primer nivel:
+       los anidados se mueven con su contenedor. Mientras no son visibles quedan ocultos; si el JS
+       fallara, reveal-failsafe los muestra a los 3s. */
+    /* Mantener sincronizado con reveal_controller.js. */
+    .reveal-ready main :is(.reveal, .rise-in, .card, .panel, .page-header, .achievement):not(:is(.reveal, .rise-in, .card, .panel, .page-header, .achievement) *):not(.is-visible) {
+      opacity: 0;
+      animation: reveal-failsafe 1ms linear 3s forwards;
+    }
+    .reveal-ready main .is-visible {
+      animation: rise-in var(--dur-enter) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+    }
+    .reveal-ready main .is-visible[data-reveal-from="top"] { animation-name: rise-in-down; }
+
+    .flash {
+      animation:
+        flash-in 500ms var(--ease-out) both,
+        flash-out var(--dur-slow) var(--ease-in-out) var(--flash-hold) forwards;
+    }
+
+    .flash.flash--alert { animation: flash-in 500ms var(--ease-out) both; }
+
+    .float-in { animation: float 6s var(--ease-in-out) 900ms infinite; }
+
+    /* Mensajes del chat: incluye los que llegan por turbo_stream. */
+    .message { animation: rise-in 500ms var(--ease-out) backwards; }
+
+    /* Contador de no leídos: anillo que pulsa detrás del badge. */
+    .badge--pulse { position: relative; isolation: isolate; }
+    .badge--pulse::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--accent);
+      animation: pulse-ring 2s var(--ease-out) infinite;
+      z-index: -1;
+    }
+
+    /* Vista previa de Turbo (página en caché al volver atrás): sin animaciones de entrada,
+       para que no se reproduzcan dos veces y se vean "cortadas". */
+    html[data-turbo-preview] :is(.rise-in, .float-in, .message, .flash) { animation: none; }
+    html[data-turbo-preview] main * { opacity: 1 !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+    .skeleton::after { animation: none; }
+  }
+}
+
+/* Superficies sin transiciones propias: funden sus colores al cambiar de tema. */
+@layer motion {
+  :where(.site-footer, .section, .notice, .message, .avatar, .file-drop, .review, .wishlist__item,
+         .chat__header, .icon-tile, .empty-state__icon, .post-card__placeholder, .skeleton, .flash,
+         .cta, .meter, .detail-list, table, th, td, h1, h2, h3, p, label, legend) {
+    transition: var(--theme-transition);
+  }
+}
+
+/* Microinteracciones y feedback (todas respetan "reducir movimiento"). */
+@layer motion {
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+  }
+  @keyframes countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  @keyframes stars-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes meter-fill { from { transform: scaleX(0); } }
+  @keyframes slide-from-right { from { opacity: 0; transform: translateX(24px) scale(0.98); } }
+  @keyframes slide-from-left  { from { opacity: 0; transform: translateX(-24px) scale(0.98); } }
+  @keyframes header-shadow { to { opacity: 1; } }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg); }
+    75% { transform: rotate(10deg); }
+  }
+
+  /* El spinner gira siempre (también con reduced-motion: es indicador de estado, no decoración). */
+  form[aria-busy="true"] button[type="submit"]::after { animation: spin 0.7s linear infinite; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Errores: sacudida corta una sola vez al mostrarse. */
+    :is([aria-invalid="true"], .field_with_errors :is(input, select, textarea), .notice--danger[role="alert"]) {
+      animation: shake 420ms var(--ease-out) 1;
+    }
+
+    /* Flash: la barra se vacía durante el tiempo visible; se pausa con hover/foco igual que el flash. */
+    .flash--notice::after { animation: countdown var(--flash-hold) linear forwards; }
+    .flash-region:is(:hover, :focus-within) .flash--notice::after { animation-play-state: paused; }
+
+    /* Calificaciones: estrellas y barras se rellenan al aparecer su bloque. */
+    .reveal-ready main .is-visible .stars::after,
+    html:not(.reveal-ready) .stars::after {
+      animation: stars-fill 900ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 350ms) backwards;
+    }
+    .reveal-ready main .is-visible .meter span,
+    html:not(.reveal-ready) .meter span {
+      animation: meter-fill 1s var(--ease-out) calc(var(--reveal-delay, 0ms) + 350ms) backwards;
+    }
+
+    /* Chat: cada burbuja entra desde su lado. */
+    .message--own   { animation: slide-from-right 450ms var(--ease-out) backwards; }
+    .message--other { animation: slide-from-left 450ms var(--ease-out) backwards; }
+
+    /* Cabecera: sombra más marcada a medida que se baja (mejora progresiva). */
+    @supports (animation-timeline: scroll()) {
+      .site-header::after {
+        animation: header-shadow linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 140px;
+      }
+    }
+
+    /* Íconos que anticipan la acción. */
+    .icon:not(.theme-toggle__sun, .theme-toggle__moon) { transition: transform var(--dur-base) var(--ease-smooth); }
+    :is(a, button):hover > .icon--plus { transform: rotate(90deg); }
+    :is(a, button):hover > .icon--send { transform: translate(3px, -3px); }
+    :is(a, button):hover > .icon--trash-2 { animation: wiggle 400ms var(--ease-out); }
+    :is(a, button):hover > .icon--pencil { transform: rotate(-12deg); }
+    :is(a, button):hover > .icon--message-circle { transform: scale(1.15); }
+    .empty-state__icon svg { animation: float 5s var(--ease-in-out) infinite; }
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Ítems de la lista de deseos agregados con "Agregar más" (nested_form_controller.js) entran animados. */
+    .wishlist-item { animation: rise-in 450ms var(--ease-out) backwards; }
+  }
+}

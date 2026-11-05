@@ -1,42 +1,60 @@
-<h2>Editar cuenta</h2>
+<% content_for :title, "Editar cuenta · IntercambiosUC" %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<section class="container--narrow stack stack--lg">
+  <header class="page-header">
+    <span class="eyebrow">Tu cuenta</span>
+    <h1>Editar cuenta</h1>
+  </header>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+  <div class="panel rise-in">
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Esperando confirmación de: <%= resource.unconfirmed_email %></div>
-  <% end %>
+      <div class="field">
+        <%= f.label :email, "Correo" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :password %> <i>(déjala en blanco si no quieres cambiarla)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> caracteres como mínimo</em></p>
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <p class="notice"><%= icon "info", size: 20 %> Esperando confirmación de: <%= resource.unconfirmed_email %></p>
+      <% end %>
+
+      <div class="grid grid--2">
+        <div class="field">
+          <%= f.label :password, "Nueva contraseña" %>
+          <%= f.password_field :password, autocomplete: "new-password", aria: { describedby: "password_hint" } %>
+          <p id="password_hint" class="field__hint">
+            Déjala en blanco si no quieres cambiarla.<% if @minimum_password_length %> <%= @minimum_password_length %> caracteres como mínimo.<% end %>
+          </p>
+        </div>
+
+        <div class="field">
+          <%= f.label :password_confirmation, "Confirmar nueva contraseña" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+        </div>
+      </div>
+
+      <div class="field">
+        <%= f.label :current_password, "Contraseña actual" %>
+        <%= f.password_field :current_password, autocomplete: "current-password", aria: { describedby: "current_password_hint" } %>
+        <p id="current_password_hint" class="field__hint">La necesitamos para confirmar los cambios.</p>
+      </div>
+
+      <div class="form__actions">
+        <%= f.submit "Actualizar", class: "btn btn--primary" %>
+        <%= link_to "Volver", :back %>
+      </div>
     <% end %>
   </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  <div class="panel panel--sm stack stack--sm">
+    <h2 class="h3">Eliminar mi cuenta</h2>
+    <p class="text-muted">¿No estás conforme? Esta acción no se puede deshacer.</p>
+    <div>
+      <%= button_to registration_path(resource_name), method: :delete, class: "btn btn--danger", form_class: "button-form",
+            form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer." } } do %>
+        <%= icon "trash-2", size: 18 %> Eliminar mi cuenta
+      <% end %>
+    </div>
   </div>
-
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(necesitamos tu contraseña actual para confirmar los cambios)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Actualizar" %>
-  </div>
-<% end %>
-
-<h3>Eliminar mi cuenta</h3>
-
-<div>¿No estás conforme? <%= button_to "Eliminar mi cuenta", registration_path(resource_name), form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer." } }, method: :delete %></div>
-
-<%= link_to "Volver", :back %>
+</section>

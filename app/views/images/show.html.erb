@@ -1,3 +1,11 @@
-<% if @image.file.attached? %>
-  <%= image_tag @image.file%>
-<% end %>
+<% content_for :title, "Imagen · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <div class="panel panel--sm">
+    <% if @image.file.attached? %>
+      <div class="skeleton gallery-item__media image-show"><%= image_tag @image.file, alt: "Imagen de la publicación" %></div>
+    <% else %>
+      <%= render "shared/empty_state", message: "Esta imagen no tiene archivo.", icon_name: "image" %>
+    <% end %>
+  </div>
+</section>

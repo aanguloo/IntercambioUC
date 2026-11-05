@@ -27,7 +27,6 @@ class Admin::ReportsController < ApplicationController
   private
 
     def require_admin!
-        redirect_to root_path, alert: "No autorizado" unless current_credential.admin?
+      redirect_to root_path, alert: "No autorizado" unless current_credential.admin?
     end
-    
 end

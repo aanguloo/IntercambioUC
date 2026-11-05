@@ -1,0 +1,5 @@
+/*
+ * Orden de la cascada del design system neumorfista (ver DESIGN.md).
+ * Este archivo debe cargarse primero: Propshaft incluye los .css en orden alfabético.
+ */
+@layer tokens, base, layout, components, motion, utilities;

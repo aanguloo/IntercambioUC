@@ -1,20 +1,45 @@
-<h1>Notificación</h1>
-<% if @notification.report %>
-  <h1>Reporte de conducta</h1>
-  <p><strong>Reportante:</strong> <%= @notification.report.reporter.name %></p>
-  <p><strong>Usuario reportado:</strong> <%= @notification.report.reported_user.name %></p>
-  <p><strong>Motivo:</strong> <%= t("reports.reasons.#{@notification.report.reason}", default: @notification.report.reason.humanize) %></p>
-  <p><strong>Descripción:</strong> <%= @notification.report.description %></p>
-  <p><strong>Estado:</strong> <%= @notification.report.status.humanize %></p>
-  <%= link_to "Ver reporte", admin_report_path(@notification.report) %>
-<% elsif @notification.request %>
-  <p><strong>Solicitante:</strong> <%= @notification.request.solicitante.name %></p>
-  <p><strong>Solicitado:</strong> <%= @notification.request.solicitado.name %></p>
-  <p><strong>Artículo solicitado:</strong> <%= @notification.request.post.titulo %></p>
-  <p><strong>Mensaje:</strong> <%= @notification.texto %></p>
-  <p><strong>Fecha de publicación:</strong> <%= @notification.request.created_at.strftime("%d/%m/%Y") %></p>
-<% end %>
+<% content_for :title, "Notificación · IntercambiosUC" %>
 
-<p><strong>¿Leída?:</strong> <%= @notification.read? ? "Sí" : "No" %></p>
+<section class="container--narrow">
+  <% if @notification.report %>
+    <%= render "shared/page_header", title: "Reporte de conducta", eyebrow: "Notificación" %>
+    <div class="panel stack">
+      <dl class="detail-list">
+        <div><dt>Reportante</dt><dd><%= @notification.report.reporter.name %></dd></div>
+        <div><dt>Usuario reportado</dt><dd><%= @notification.report.reported_user.name %></dd></div>
+        <div><dt>Motivo</dt><dd><%= t("reports.reasons.#{@notification.report.reason}", default: @notification.report.reason.humanize) %></dd></div>
+        <div><dt>Estado</dt><dd><%= @notification.report.status.humanize %></dd></div>
+        <div class="detail-list__full"><dt>Descripción</dt><dd><%= @notification.report.description %></dd></div>
+        <div><dt>¿Leída?</dt><dd><%= @notification.read? ? "Sí" : "No" %></dd></div>
+      </dl>
+      <p>
+        <%= link_to admin_report_path(@notification.report), class: "link-arrow" do %>
+          Ver reporte <%= icon "arrow-up-right", size: 16 %>
+        <% end %>
+      </p>
+    </div>
+  <% elsif @notification.request %>
+    <%= render "shared/page_header", title: "Notificación", eyebrow: "Solicitud" %>
+    <div class="panel">
+      <dl class="detail-list">
+        <div><dt>Solicitante</dt><dd><%= @notification.request.solicitante.name %></dd></div>
+        <div><dt>Solicitado</dt><dd><%= @notification.request.solicitado.name %></dd></div>
+        <div><dt>Artículo solicitado</dt><dd><%= @notification.request.post.titulo %></dd></div>
+        <div><dt>Fecha de publicación</dt><dd><%= @notification.request.created_at.strftime("%d/%m/%Y") %></dd></div>
+        <div class="detail-list__full"><dt>Mensaje</dt><dd><%= @notification.texto %></dd></div>
+        <div><dt>¿Leída?</dt><dd><%= @notification.read? ? "Sí" : "No" %></dd></div>
+      </dl>
+    </div>
+  <% else %>
+    <%= render "shared/page_header", title: "Notificación" %>
+    <div class="panel">
+      <p><strong>¿Leída?:</strong> <%= @notification.read? ? "Sí" : "No" %></p>
+    </div>
+  <% end %>
 
-<%= link_to "Volver", notifications_path, class: 'btn primary' %>
+  <p class="mt-8">
+    <%= link_to notifications_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver
+    <% end %>
+  </p>
+</section>

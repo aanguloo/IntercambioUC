@@ -32,7 +32,7 @@ Rails.application.reloader.to_prepare do
     { id: 5, name: "primera-calificacion", description: "Calificar a un usuario",
       custom_fields: { titulo: "Crítico/a", imagen: "logros/primera_calificacion.png" } }
   ].each do |attrs|
-    next if Merit::Badge.all.any? { |b| b.id == attrs[:id] }
+    next if Merit::Badge.all.any? { |badge| badge.id == attrs[:id] }
     Merit::Badge.create!(attrs)
   end
 end

@@ -11,7 +11,7 @@ class ReportsController < ApplicationController
     @report.reporter = current_user
     @report.reportable = @reportable
     @report.reported_user = @reportable.reported_user
-    @report.reported_content = 
+    @report.reported_content =
       if @reportable.is_a?(Message)
         @reportable.mensaje
       elsif @reportable.is_a?(Post)
@@ -27,16 +27,16 @@ class ReportsController < ApplicationController
 
   private
 
-  def set_reportable
-    @reportable =
-      if params[:message_id]
-        Message.where(reciever_id: current_user.id).find(params[:message_id])
-      elsif params[:post_id]
-        Post.find(params[:post_id])
-      else
-        User.find(params[:user_id])
-      end
-  end
+    def set_reportable
+      @reportable =
+        if params[:message_id]
+          Message.where(reciever_id: current_user.id).find(params[:message_id])
+        elsif params[:post_id]
+          Post.find(params[:post_id])
+        else
+          User.find(params[:user_id])
+        end
+    end
 
   def report_params
     params.require(:report).permit(:reason, :description)

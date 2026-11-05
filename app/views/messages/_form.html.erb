@@ -1,7 +1,13 @@
-<%= form_with model: [ chat, message ], id: "message_form" do |form| %>
-  <% message.errors.full_messages.each do |error| %>
-    <div><%= error %></div>
+<%= form_with model: [ chat, message ], id: "message_form", class: "chat-form" do |form| %>
+  <% if message.errors.any? %>
+    <div class="notice notice--danger chat-form__errors" role="alert">
+      <%= icon "info", size: 20 %>
+      <div><% message.errors.full_messages.each do |error| %><p><%= error %></p><% end %></div>
+    </div>
   <% end %>
+  <%= form.label :mensaje, "Mensaje", class: "visually-hidden" %>
   <%= form.text_area :mensaje, rows: 2, placeholder: "Escribe un mensaje..." %>
-  <%= form.submit "Enviar" %>
+  <%= button_tag type: "submit", class: "btn btn--primary" do %>
+    <%= icon "send", size: 18 %> Enviar
+  <% end %>
 <% end %>

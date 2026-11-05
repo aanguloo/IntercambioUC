@@ -1,28 +1,31 @@
 <% wishlist = user.wishlist %>
-<section class="wishlist">
-  <header>
-    <h2>Lista de deseos</h2>
+<section class="panel panel--sm wishlist rise-in" aria-labelledby="wishlist-title">
+  <header class="row row--between">
+    <h2 id="wishlist-title" class="h3">Lista de deseos</h2>
     <% if current_user == user %>
-      <%= link_to (wishlist ? "Editar" : "Crear"), edit_wishlist_path, class: "btn btn-primary" %>
+      <%= link_to edit_wishlist_path, class: "btn btn--primary btn--sm" do %>
+        <%= icon(wishlist ? "pencil" : "plus", size: 16) %> <%= wishlist ? "Editar" : "Crear" %>
+      <% end %>
     <% end %>
   </header>
 
   <% if wishlist %>
-
     <% if wishlist.wishlist_items.any? %>
-      <ul>
+      <ul class="wishlist__items" role="list">
         <% wishlist.wishlist_items.each do |item| %>
-          <li>
-            <strong><%= item.name %></strong>
-            <% if item.category %><span class="badge"><%= item.category.name %></span><% end %>
-            <% if item.note.present? %><p><%= item.note %></p><% end %>
+          <li class="wishlist__item">
+            <div class="row">
+              <strong><%= item.name %></strong>
+              <% if item.category %><span class="badge"><%= item.category.name %></span><% end %>
+            </div>
+            <% if item.note.present? %><p class="text-muted"><%= item.note %></p><% end %>
           </li>
         <% end %>
       </ul>
     <% else %>
-      <p>Esta lista de deseos no tiene items.</p>
+      <p class="text-muted">Esta lista de deseos no tiene items.</p>
     <% end %>
   <% elsif current_user != user %>
-    <p>Este usuario todavía no tiene una lista de deseos.</p>
+    <p class="text-muted">Este usuario todavía no tiene una lista de deseos.</p>
   <% end %>
 </section>
