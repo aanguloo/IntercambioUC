@@ -1,4 +1,4 @@
-<h1>Reportar <%= @reportable.is_a?(Message) ? "mensaje" : "perfil" %></h1>
+<h1>Reportar</h1>
 
 <%= form_with model: @report, url: polymorphic_path([@reportable, :reports]) do |f| %>
   <% if @report.errors.any? %>

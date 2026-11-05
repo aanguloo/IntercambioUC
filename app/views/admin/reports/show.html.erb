@@ -11,10 +11,21 @@
 <h3>Descripción</h3>
 <%= simple_format(@report.description) %>
 
-<% if @report.reported_content.present? %>
+<% if @report.reportable_type == "Message" %>
   <h3>Mensaje reportado</h3>
-  <blockquote><%= @report.reported_content %></blockquote>
+  <p><%= @report.reportable.mensaje %></p>
+<% elsif @report.reportable_type == "Post" %>
+  <h3>Publicación reportada</h3>
+  <p><strong>Título:</strong> <%= @report.reportable.titulo %></p>
+  <p><strong>Descripción:</strong> <%= @report.reportable.descripcion %></p>
+  <p><strong>Modalidad:</strong> <%= @report.reportable.modalidad %></p>
+  <p><strong>Categoría:</strong> <%= category_name(@report.reportable) %></p>
+  <p><strong>Fecha de publicación:</strong> <%= @report.reportable.created_at.strftime("%d/%m/%Y") %></p>
+  <p><strong>Estado:</strong> <%= @report.reportable.estado %></p>
+  <p> Como administrador, puedes eliminar esta publicación si es inapropiada o viola las normas de la plataforma. </p>
+  <%= button_to "Eliminar", post_path(@report.reportable), method: :delete, form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." } }, class: "btn btn-danger" %>
 <% end %>
+
 
 <%= form_with model: @report, url: admin_report_path(@report), method: :patch do |f| %>
   <%= f.select :status, Report.statuses.keys.map { |s| [s.humanize, s] } %>

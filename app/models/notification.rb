@@ -5,11 +5,12 @@ class Notification < ApplicationRecord
 
   enum :kind, {
     solicitud: "solicitud", confirmacion_pendiente: "confirmacion_pendiente",
-    completada: "completada", cancelada: "cancelada"
+    completada: "completada", cancelada: "cancelada", usuario: "Usuario", publicación: "Publicación", mensaje: "Mensaje"
   }
 
-  validates :kind, uniqueness: { scope: [ :request_id, :user_id ] }
+  
   validate :request_or_report_present
+  validates :user, uniqueness: { scope: [ :request_id, :report_id, :kind ] }
 
   def texto
     case kind

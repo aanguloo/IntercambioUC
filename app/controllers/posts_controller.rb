@@ -61,7 +61,7 @@ class PostsController < ApplicationController
     end
 
      def authorize_owner!
-       unless @post.user == current_user
+       unless @post.user == current_user || current_user.credential.role == "administrador"
          redirect_to posts_path, alert: "No autorizado"
        end
     end

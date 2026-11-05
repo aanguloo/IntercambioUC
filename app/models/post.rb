@@ -8,6 +8,7 @@ class Post < ApplicationRecord
   has_many :requests, dependent: :destroy
   has_many :notifications, through: :requests
   has_many :images, dependent: :destroy
+  has_many :reports, as: :reportable, dependent: :destroy
 
   accepts_nested_attributes_for :images, allow_destroy: true, reject_if: proc { |attrs|
  attrs["file"].blank? && attrs["id"].blank? }
@@ -22,4 +23,9 @@ class Post < ApplicationRecord
   def self.ransackable_associations(_auth_object = nil)
     []
   end
+
+  def reported_user
+    user
+  end
+
 end

@@ -18,6 +18,16 @@ class Report < ApplicationRecord
 
   after_create :notify_admins
 
+  def tipo
+    if reportable_type == "Message"
+      "Mensaje"
+    elsif reportable_type == "Post"
+      "Publicación"
+    elsif reportable_type == "User"
+      "Usuario"
+    end
+  end 
+
   private
 
   def cannot_report_yourself
@@ -26,7 +36,7 @@ class Report < ApplicationRecord
 
   def notify_admins
     Credential.where(role: "administrador").includes(:user).find_each do |admin|
-      Notification.create!(user: admin.user, report: self, read: false)
+      Notification.create!(user: admin.user, report: self, read: false, kind: tipo)
     end
   end
 end
