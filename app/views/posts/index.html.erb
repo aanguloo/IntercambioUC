@@ -1,52 +1,71 @@
-<div class="catalogo-header">
-    <h1>Catálogo de publicaciones</h1>
-    <%= link_to "Nueva publicación", new_post_path, class: 'btn primary' %>
-</div>
+<% content_for :title, "Catálogo · IntercambiosUC" %>
 
-<%= search_form_for @q, url: posts_path, method: :get do |f| %>
-  <%= f.label :titulo_i_cont, "Nombre" %>
-  <%= f.text_field :titulo_i_cont %>
-  <%= f.label :descripcion_i_cont, "Descripción" %>
-  <%= f.text_field :descripcion_i_cont %>
-  <%= f.label :modalidad_eq, "Modalidad" %>
-  <%= f.select(
-        :modalidad_eq,
-        [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]],
-        { include_blank: "Todas las modalidades" }
-      ) %>
-  <%= f.label :category_id_eq, "Categoria" %>
-  <%= f.collection_select(
-    :category_id_eq,
-    Category.order(:name),
-    :id,
-    :name,
-    { include_blank: "Cualquier Categoria"}
-  ) %>
-  <%= f.submit "Buscar" %>
-<% end %>
+<%= render "shared/page_header",
+      title: "Catálogo de publicaciones",
+      css: "panel panel--sm page-header--boxed",
+      actions: link_to(safe_join([ icon("plus", size: 18), "Nueva publicación" ], " "), new_post_path, class: "btn btn--primary") %>
 
-<div class="catalogo-grid">
-  <% @posts.each do |post| %>
-    <div class="catalogo-item">
-      <h2><%= post.titulo %></h2>
-      <p><%= truncate(post.descripcion, length: 100) %></p>
-      <% if post.images.any? %>
-        <% post.images.each do |image| %>
-          <% if image.file.attached? %>
-            <%= image_tag image.file, size: "200x200" %>
-          <% end %>
+<section class="panel panel--sm" aria-labelledby="filtros-titulo">
+  <h2 id="filtros-titulo" class="visually-hidden">Filtrar publicaciones</h2>
+  <%= search_form_for @q, url: posts_path, method: :get, html: { class: "form" } do |f| %>
+    <div class="filters">
+      <div class="field">
+        <%= f.label :titulo_i_cont, "Nombre" %>
+        <%= f.text_field :titulo_i_cont, placeholder: "Ej: Cálculo" %>
+      </div>
+      <div class="field">
+        <%= f.label :descripcion_i_cont, "Descripción" %>
+        <%= f.text_field :descripcion_i_cont, placeholder: "Palabras clave" %>
+      </div>
+
+      <fieldset class="chip-group filters__wide">
+        <legend>Modalidad</legend>
+        <% [ [ "Todas", "" ], [ "Préstamo", "prestamo" ], [ "Intercambio", "intercambio" ] ].each do |label, value| %>
+          <label class="chip">
+            <%= f.radio_button :modalidad_eq, value, class: "chip__input" %>
+            <span class="chip__label"><%= label %></span>
+          </label>
         <% end %>
+      </fieldset>
+
+      <fieldset class="chip-group filters__wide">
+        <legend>Categoría</legend>
+        <label class="chip">
+          <%= f.radio_button :category_id_eq, "", class: "chip__input" %>
+          <span class="chip__label">Todas</span>
+        </label>
+        <% Category.order(:name).each do |category| %>
+          <label class="chip">
+            <%= f.radio_button :category_id_eq, category.id, class: "chip__input" %>
+            <span class="chip__label"><%= category.name %></span>
+          </label>
+        <% end %>
+      </fieldset>
+    </div>
+
+    <div class="form__actions">
+      <%= button_tag type: "submit", class: "btn btn--primary", name: nil do %>
+        <%= icon "search", size: 18 %> Buscar
       <% end %>
-      <%= link_to "Ver más", post_path(post), class: 'btn secondary' %>
+      <%= link_to "Limpiar filtros", posts_path, class: "link-muted" %>
     </div>
   <% end %>
-</div>
+</section>
 
-<% if @posts.empty? %>
-  <div class="catalogo-vacio">
-    <p>Todavía no hay publicaciones disponibles.</p>
+<% if @posts.any? %>
+  <section class="grid grid--cards mt-8" aria-label="Publicaciones">
+    <% @posts.each_with_index do |post, index| %>
+      <%= render "shared/post_card", post: post, index: index, heading: :h2 %>
+    <% end %>
+  </section>
+<% else %>
+  <div class="mt-8">
+    <%= render "shared/empty_state", message: "Todavía no hay publicaciones disponibles.", icon_name: "search" %>
   </div>
 <% end %>
 
-
-<%= link_to "Volver al inicio", root_path, class: 'btn primary' %>
+<p class="mt-8">
+  <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver al inicio
+  <% end %>
+</p>

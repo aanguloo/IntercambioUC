@@ -1,0 +1,6 @@
+<%# Locals: message, icon_name (opcional), action (opcional, HTML) %>
+<div class="empty-state panel panel--sm">
+  <span class="empty-state__icon"><%= icon local_assigns.fetch(:icon_name, "inbox"), size: 32 %></span>
+  <p><%= message %></p>
+  <%= local_assigns[:action] %>
+</div>

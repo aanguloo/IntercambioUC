@@ -8,7 +8,7 @@ class Notification < ApplicationRecord
     completada: "completada", cancelada: "cancelada", usuario: "Usuario", publicación: "Publicación", mensaje: "Mensaje"
   }
 
-  
+
   validate :request_or_report_present
   validates :user, uniqueness: { scope: [ :request_id, :report_id, :kind ] }
 
@@ -43,10 +43,9 @@ class Notification < ApplicationRecord
 
   private
 
-  def request_or_report_present
-    return if request.present? || report.present?
-    errors.add(:request, :required)
-    errors.add(:base, "Debe estar asociado a una solicitud o un reporte")
-  end
-
+    def request_or_report_present
+      return if request.present? || report.present?
+      errors.add(:request, :required)
+      errors.add(:base, "Debe estar asociado a una solicitud o un reporte")
+    end
 end

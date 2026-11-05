@@ -1,54 +1,11 @@
-<h1>Formulario de Publicación</h1>
-<%= form_with model: @post, multipart: true do |form| %>
-<div>
-    <div>
-        <%= form.label :Titulo %><br>
-        <%= form.text_field :titulo %>
-        <% @post.errors.full_messages_for(:titulo).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    <div>
-        <%= form.label :Modalidad %><br>
-        <%= form.select :modalidad, [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]], { include_blank: "Selecciona" } %>
-        <% @post.errors.full_messages_for(:modalidad).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    <div>
-        <%= form.label :Categoría %><br>
-        <%= form.collection_select :category_id, Category.all, :id, :name,
-            { include_blank: "Selecciona una categoria" } %>
-        <% @post.errors.full_messages_for(:category_id).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    
+<% content_for :title, "Nueva publicación · IntercambiosUC" %>
 
-    <div>
-        <%= form.label :Descripcion %><br>
-        <%= form.text_area :descripcion %>
-        <% @post.errors.full_messages_for(:descripcion).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Formulario de Publicación", eyebrow: "Nueva publicación",
+        lead: "Completa los datos para que tu publicación sea fácil de encontrar y entender.",
+        css: "page-header--center" %>
 
-    <div>
-        <%= form.fields_for :images do |image_fields| %>
-            <% if image_fields.object.new_record? %>
-                <%= image_fields.label :file, "Imagen (opcional)" %>
-                <%= image_fields.file_field :file %>
-                <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
-                    <div><%= message %></div>
-                <% end %>
-            <% end %>
-        <% end %>
-    </div>
-
-    <div>
-    <%= form.submit "Publicar" %>
-    </div>
-</div>
-<% end %>
-
-<%= link_to "Cancelar", root_path %>
+  <div class="panel rise-in">
+    <%= render "form", submit_label: "Publicar", cancel_path: root_path %>
+  </div>
+</section>

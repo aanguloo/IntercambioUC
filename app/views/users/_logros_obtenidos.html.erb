@@ -1,10 +1,10 @@
 <% ganados = user.badges.map(&:id) %>
 <% todos = Merit::Badge.all.to_a.sort_by(&:id) %>
-<section class="achievements">
-  <h2>Logros (<%= ganados.size %> / <%= todos.size %>)</h2>
+<section class="achievements stack" aria-labelledby="logros-title">
+  <h2 id="logros-title" class="h3 profile__section-title">Logros (<%= ganados.size %> / <%= todos.size %>)</h2>
   <ul class="achievement-grid">
-    <% todos.each do |b| %>
-      <li class="achievement <%= 'locked' unless ganados.include?(b.id) %>" title="<%= b.description %>">
+    <% todos.each_with_index do |b, index| %>
+      <li class="achievement rise-in <%= 'locked' unless ganados.include?(b.id) %>" title="<%= b.description %>" style="<%= stagger(index) %>">
         <%= image_tag b.custom_fields[:imagen], alt: b.custom_fields[:titulo], width: 64, height: 64 %>
         <strong><%= b.custom_fields[:titulo] %></strong>
         <small><%= b.description %></small>

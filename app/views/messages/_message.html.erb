@@ -1,5 +1,6 @@
-<div id="<%= dom_id(message) %>" class="message">
-  <strong><%= message.sender.name %>:</strong>
-  <%= auto_link(message.mensaje, html: { target: "_blank", rel: "noopener" }) %>
-  <small><%= message.created_at.strftime("%d/%m/%Y %H:%M") %></small>
+<% own = message.sender_id == current_user&.id %>
+<div id="<%= dom_id(message) %>" class="message <%= own ? 'message--own' : 'message--other' %>">
+  <p class="message__author"><%= message.sender.name %></p>
+  <div class="message__text"><%= auto_link(message.mensaje, html: { target: "_blank", rel: "noopener" }) %></div>
+  <time class="message__time" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%d/%m/%Y %H:%M") %></time>
 </div>

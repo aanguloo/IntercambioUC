@@ -1,32 +1,40 @@
+<% content_for :title, "Historial de transacciones · IntercambiosUC" %>
 
-<h1>Historial de Transacciones</h1>
-
-<% link_to "Volver atras", :back, class: 'btn btn-secondary' %>
+<%= render "shared/page_header", title: "Historial de transacciones", eyebrow: "Tu actividad",
+      lead: "Préstamos e intercambios completados o cancelados." %>
 
 <% if @solicitudes.empty? %>
-  <p>Aún no tienes transacciones completadas o canceladas.</p>
+  <%= render "shared/empty_state", message: "Aún no tienes transacciones completadas o canceladas.", icon_name: "inbox" %>
 <% else %>
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Producto / Servicio</th>
-        <th>Contraparte</th>
-        <th>Fecha</th>
-        <th>Estado final</th>
-        <th>Calificación otorgada</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @solicitudes.each do |s| %>
-        <% rating = s.calificacion_de(current_user) %>
+  <div class="card table-card">
+    <table>
+      <thead>
         <tr>
-          <td><%= s.post.titulo %></td>
-          <td><%= s.contraparte_de(current_user)&.name || "Usuario eliminado" %></td>
-          <td><%= l(s.fecha_cierre, format: :short) %></td>
-          <td><%= s.estado_final_label %></td>
-          <td><%= rating ? "#{rating.score} / 5" : "Sin calificar" %></td>
+          <th scope="col">Producto / Servicio</th>
+          <th scope="col">Contraparte</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Estado final</th>
+          <th scope="col">Calificación otorgada</th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @solicitudes.each do |s| %>
+          <% rating = s.calificacion_de(current_user) %>
+          <tr>
+            <td><strong><%= s.post.titulo %></strong></td>
+            <td><%= s.contraparte_de(current_user)&.name || "Usuario eliminado" %></td>
+            <td><%= l(s.fecha_cierre, format: :short) %></td>
+            <td><%= estado_badge(s.estado_final_label) %></td>
+            <td><%= rating ? "#{rating.score} / 5" : "Sin calificar" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% end %>
+
+<p class="mt-8">
+  <%= link_to :back, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver atrás
+  <% end %>
+</p>

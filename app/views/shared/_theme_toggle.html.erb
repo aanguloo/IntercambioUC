@@ -1,0 +1,17 @@
+<%#
+  Interruptor de tema. El CSS activa los tokens oscuros con :root:has(#theme-toggle:checked)
+  o :root[data-theme="dark"] (ver 1-tokens.css). El controlador Stimulus "theme" guarda la
+  elección en localStorage y el script del <head> la aplica antes de pintar.
+  data-turbo-permanent conserva el estado al navegar con Turbo.
+%>
+<span class="theme-toggle">
+  <input type="checkbox" id="theme-toggle" class="theme-toggle__input" role="switch" data-turbo-permanent
+         data-controller="theme" data-action="change->theme#toggle">
+  <label for="theme-toggle" class="theme-toggle__track" title="Cambiar entre modo claro y oscuro">
+    <span class="visually-hidden">Modo oscuro</span>
+    <span class="theme-toggle__thumb" aria-hidden="true">
+      <%= icon "sun", size: 16, css: "theme-toggle__sun" %>
+      <%= icon "moon", size: 16, css: "theme-toggle__moon" %>
+    </span>
+  </label>
+</span>

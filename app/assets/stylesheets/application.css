@@ -1,15 +1,43 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * Propshaft incluye todos los .css de app/assets/stylesheets en orden alfabético.
+ * El design system vive en 0-layers.css … 5-motion.css (ver DESIGN.md).
+ * Este archivo queda para estilos de funcionalidades puntuales, dentro de la capa "components".
  */
 
-.achievement-grid { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
-.achievement { display: flex; flex-direction: column; align-items: center; width: 110px; text-align: center; }
-.achievement img { object-fit: contain; border-radius: 12px; border: 1px solid #ddd; background: #fff; }
-.achievement.locked img { filter: grayscale(1); opacity: .35; }
+@layer components {
+  /* Logros (Merit) */
+  .achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--s-4);
+    list-style: none;
+    padding: 0;
+  }
+  .achievement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-4) var(--s-3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-out-sm);
+    text-align: center;
+    font-size: var(--fs-xs);
+    transition: transform var(--dur-slow) var(--ease-smooth), var(--theme-transition);
+  }
+  .achievement:hover { transform: translateY(var(--lift-card)); }
+  .achievement strong { font-size: 13px; }
+  .achievement small { color: var(--muted); }
+  .achievement img {
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--sunken);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .achievement:hover img { transform: scale(1.06) rotate(-3deg); }
+  .achievement.locked { box-shadow: var(--shadow-in); }
+  .achievement.locked img { filter: grayscale(1); opacity: 0.35; }
+  .achievement.locked:hover img { transform: none; }
+}

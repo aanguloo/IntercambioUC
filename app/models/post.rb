@@ -27,5 +27,4 @@ class Post < ApplicationRecord
   def reported_user
     user
   end
-
 end

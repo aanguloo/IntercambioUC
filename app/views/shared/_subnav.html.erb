@@ -1,0 +1,17 @@
+<nav class="subnav" aria-label="Principal">
+  <ul class="container subnav__list">
+    <li><%= nav_link "Inicio", root_path %></li>
+    <li><%= nav_link "Catálogo", posts_path %></li>
+    <% if credential_signed_in? %>
+      <li><%= nav_link "Nueva publicación", new_post_path %></li>
+      <li><%= nav_link "Notificaciones", notifications_path %></li>
+      <li><%= nav_link "Chats", chats_path %></li>
+      <li><%= nav_link "Solicitudes", requests_path %></li>
+      <li><%= nav_link "Mi perfil", mi_perfil_path %></li>
+    <% end %>
+    <li><%= nav_link "Buscar perfil", users_path %></li>
+    <% if credential_signed_in? && current_credential.admin? %>
+      <li><%= nav_link "Administración", admin_root_path, section: true %></li>
+    <% end %>
+  </ul>
+</nav>

@@ -25,5 +25,4 @@ class Credential < ApplicationRecord
   def inactive_message
     !user.suspended? ? super : :suspended
   end
-  
 end

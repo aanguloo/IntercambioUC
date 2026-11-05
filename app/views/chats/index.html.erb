@@ -1,38 +1,51 @@
-<h1>Bandeja de entrada</h1>
+<% content_for :title, "Bandeja de entrada · IntercambiosUC" %>
 
-<% if @chats.any? %>
-  <% @chats.each do |chat| %>
-    <% otro = chat.other_user(current_user) %>
-    <% ultimo = chat.last_message %>
-    <% no_leidos = chat.unread_count_for(current_user) %>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Bandeja de entrada", eyebrow: "Mensajes",
+        lead: "Tus conversaciones para coordinar préstamos e intercambios." %>
 
-    <div class="chat">
-      <p>
-        <strong><%= otro.name %></strong>
-        <% if no_leidos > 0 %>
-          <span class="badge-no-leidos">(<%= no_leidos %> sin leer)</span>
-        <% end %>
-      </p>
+  <% if @chats.any? %>
+    <ul class="chat-list" role="list">
+      <% @chats.each_with_index do |chat, index| %>
+        <% otro = chat.other_user(current_user) %>
+        <% ultimo = chat.last_message %>
+        <% no_leidos = chat.unread_count_for(current_user) %>
 
-      <p>
-        <% if ultimo %>
-          <%= ultimo.sender_id == current_user.id ? "Tú: " : "" %><%= truncate(ultimo.mensaje, length: 80) %>
-        <% else %>
-          Aún no hay mensajes
-        <% end %>
-      </p>
-
-      <small>Última actividad: hace <%= time_ago_in_words(ultimo&.created_at || chat.created_at) %></small>
-
-      <p><%= link_to "Abrir chat", chat_path(chat), class: "btn primary" %></p>
-
-      <% if chat.request %>
-        <p><%= link_to "Ver solicitud", post_request_path(chat.request.post, chat.request) %></p>
+        <li class="card card--interactive chat-list__item rise-in <%= 'chat-list__item--unread' if no_leidos > 0 %>" style="<%= stagger(index) %>">
+          <%= avatar(otro) %>
+          <div class="chat-list__body">
+            <div class="row">
+              <h2 class="chat-list__name"><%= link_to otro.name, chat_path(chat), class: "post-card__link" %></h2>
+              <% if no_leidos > 0 %>
+                <span class="badge badge--count badge--pulse"><%= no_leidos %><span class="visually-hidden"> sin leer</span></span>
+              <% end %>
+            </div>
+            <p class="chat-list__preview">
+              <% if ultimo %>
+                <%= ultimo.sender_id == current_user.id ? "Tú: " : "" %><%= truncate(ultimo.mensaje, length: 80) %>
+              <% else %>
+                Aún no hay mensajes
+              <% end %>
+            </p>
+            <p class="chat-list__meta">Última actividad: hace <%= time_ago_in_words(ultimo&.created_at || chat.created_at) %></p>
+          </div>
+          <div class="chat-list__actions">
+            <% if chat.request %>
+              <%= link_to "Ver solicitud", post_request_path(chat.request.post, chat.request), class: "chat-list__secondary" %>
+            <% end %>
+            <span class="link-arrow" aria-hidden="true">Abrir chat <%= icon "arrow-up-right", size: 16 %></span>
+          </div>
+        </li>
       <% end %>
-    </div>
+    </ul>
+  <% else %>
+    <%= render "shared/empty_state", icon_name: "message-circle",
+          message: "Tu bandeja está vacía. Cuando contactes a alguien o te acepten una solicitud, la conversación aparecerá aquí." %>
   <% end %>
-<% else %>
-  <p>Tu bandeja está vacía. Cuando contactes a alguien o te acepten una solicitud, la conversación aparecerá aquí.</p>
-<% end %>
 
-<%= link_to "Volver", root_path, class: "btn primary" %>
+  <p class="mt-8">
+    <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver
+    <% end %>
+  </p>
+</section>

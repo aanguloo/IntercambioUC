@@ -74,15 +74,15 @@ gem "ransack"
 gem "active_storage_validations"
 gem "simplecov", require: false, group: :test
 
-#gema para imagenes
+# gema para imagenes
 gem "cloudinary"
 
-#gema de traducción (para tener todo en español)
+# gema de traducción (para tener todo en español)
 gem "rails-i18n"
 gem "devise-i18n"
 
 
-#gema para detectar links
+# gema para detectar links
 
 gem "rails_autolink"
 

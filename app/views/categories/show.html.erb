@@ -1,10 +1,26 @@
-<h1>Categoría</h1>
+<% content_for :title, "#{@category.name} · Categoría · IntercambiosUC" %>
 
-<p><strong>Nombre:</strong> <%= @category.name %></p>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: @category.name, eyebrow: "Categoría" %>
 
-<p>
-<%= button_to "Eliminar", category_path(@category), method: :delete, data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta categoría?" }, class: "btn btn-danger" %>
-</p>
+  <div class="panel stack">
+    <dl class="detail-list">
+      <div><dt>Nombre</dt><dd><%= @category.name %></dd></div>
+    </dl>
+    <div class="row">
+      <%= link_to edit_category_path(@category), class: "btn btn--primary" do %>
+        <%= icon "pencil", size: 18 %> Editar
+      <% end %>
+      <%= button_to category_path(@category), method: :delete, class: "btn btn--danger", form_class: "button-form",
+            data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta categoría?" } do %>
+        <%= icon "trash-2", size: 18 %> Eliminar
+      <% end %>
+    </div>
+  </div>
 
-<%= link_to "Editar", edit_category_path(@category), class: "btn btn-primary" %>
-<%= link_to "Volver", categories_path, class: 'btn primary' %>
+  <p class="mt-8">
+    <%= link_to categories_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver
+    <% end %>
+  </p>
+</section>

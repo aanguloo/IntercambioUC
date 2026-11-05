@@ -1,0 +1,9 @@
+<%# Locals: title, eyebrow (opcional), lead (opcional), actions (HTML opcional), css %>
+<header class="page-header <%= local_assigns[:css] %>">
+  <% if local_assigns[:eyebrow] %><span class="badge badge--eyebrow"><%= eyebrow %></span><% end %>
+  <div class="page-header__row">
+    <h1><%= title %></h1>
+    <%= local_assigns[:actions] %>
+  </div>
+  <% if local_assigns[:lead] %><p class="page-header__lead"><%= lead %></p><% end %>
+</header>

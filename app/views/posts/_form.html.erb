@@ -1,0 +1,61 @@
+<%# Formulario de publicación. Locals: submit_label, new_image (solo en editar), cancel_path. %>
+<%= form_with model: @post, multipart: true, html: { class: "form" } do |form| %>
+  <div class="field">
+    <%= form.label :titulo, "Título" %>
+    <%= form.text_field :titulo, aria: field_error_aria(@post, :titulo) %>
+    <%= render "shared/field_error", record: @post, attribute: :titulo %>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="field">
+      <%= form.label :modalidad, "Modalidad" %>
+      <%= form.select :modalidad, [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]], { include_blank: "Selecciona" },
+            aria: field_error_aria(@post, :modalidad) %>
+      <%= render "shared/field_error", record: @post, attribute: :modalidad %>
+    </div>
+
+    <div class="field">
+      <%= form.label :category_id, "Categoría" %>
+      <%= form.collection_select :category_id, Category.all, :id, :name, { include_blank: "Selecciona una categoría" },
+            aria: field_error_aria(@post, :category_id) %>
+      <%= render "shared/field_error", record: @post, attribute: :category_id %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.label :descripcion, "Descripción" %>
+    <%= form.text_area :descripcion, rows: 5, aria: field_error_aria(@post, :descripcion) %>
+    <%= render "shared/field_error", record: @post, attribute: :descripcion %>
+  </div>
+
+  <% if local_assigns[:new_image] %>
+    <%= form.fields_for :images, new_image do |image_fields| %>
+      <div class="field">
+        <%= image_fields.label :file, "Agregar una imagen" %>
+        <div class="file-drop"><%= icon "image", size: 22 %><%= image_fields.file_field :file, accept: "image/jpeg,image/png" %></div>
+        <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
+          <p class="field__error"><%= message %></p>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <%= form.fields_for :images do |image_fields| %>
+      <% if image_fields.object.new_record? %>
+        <div class="field">
+          <%= image_fields.label :file, "Imagen (opcional)" %>
+          <div class="file-drop"><%= icon "image", size: 22 %><%= image_fields.file_field :file, accept: "image/jpeg,image/png" %></div>
+          <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
+            <p class="field__error"><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <div class="form__actions form__actions--start">
+    <%= button_tag type: "submit", class: "btn btn--primary" do %>
+      <%= icon "plus", size: 18 %> <%= submit_label %>
+    <% end %>
+    <%= link_to "Cancelar", cancel_path %>
+  </div>
+<% end %>

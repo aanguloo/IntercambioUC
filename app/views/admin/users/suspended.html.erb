@@ -1,0 +1,32 @@
+<% content_for :title, "Usuarios suspendidos · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Usuarios suspendidos", eyebrow: "Administración",
+        lead: "Reactivar una cuenta le permite volver a iniciar sesión. Sus publicaciones anteriores no se recuperan." %>
+
+  <% if @users.any? %>
+    <ul class="stack" role="list">
+      <% @users.each do |user| %>
+        <li class="card user-row">
+          <%= avatar(user) %>
+          <div class="user-row__body">
+            <span class="h3"><%= user.name %></span>
+            <p class="text-muted">Suspendido hace <%= time_ago_in_words(user.updated_at) %></p>
+          </div>
+          <%= button_to unsuspend_admin_user_path(user), method: :patch, class: "btn btn--primary btn--sm", form_class: "button-form",
+                data: { turbo_confirm: "¿Reactivar la cuenta de #{user.name}? Sus publicaciones anteriores no se recuperan." } do %>
+            <%= icon "check", size: 16 %> Reactivar
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <%= render "shared/empty_state", message: "No hay usuarios suspendidos.", icon_name: "user-round" %>
+  <% end %>
+
+  <p class="mt-8">
+    <%= link_to admin_root_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Panel de administrador
+    <% end %>
+  </p>
+</section>

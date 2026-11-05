@@ -1,67 +1,107 @@
-<h1><%= @request.post.titulo %></h1>
-<p><strong>Solicitante:</strong> <%= @request.solicitante.name %></p>
-<p><strong>Solicitado:</strong> <%= @request.solicitado.name %></p>
-<p><strong>Articulo solicitado:</strong> <%= @request.post.titulo %></p>
-<p><strong>Mensaje:</strong> <%= @request.mensaje %></p>
-<p><strong>Fecha de publicación:</strong> <%= @request.created_at.strftime("%d/%m/%Y") %></p>
-<p><strong>Estado:</strong> <%= @request.estado_legible %></p>
+<% content_for :title, "#{@request.post.titulo} · Solicitud · IntercambiosUC" %>
 
-<% if @request.pending? %>
-  <% if current_user == @request.solicitado %>
-    <p>
-      <%= button_to "Aceptar solicitud", accept_post_request_path(@request.post, @request), method: :patch, class: "btn primary" %>
-      <%= button_to "Rechazar solicitud", reject_post_request_path(@request.post, @request), method: :patch, class: "btn secondary", data: { turbo_confirm: "¿Estás seguro de que deseas rechazar esta solicitud?" } %>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: @request.post.titulo, eyebrow: "Detalle de solicitud" %>
+
+  <div class="panel stack">
+    <div class="row row--between">
+      <span class="text-muted">Estado</span>
+      <%= estado_badge(@request.estado_legible) %>
+    </div>
+
+    <dl class="detail-list">
+      <div><dt>Solicitante</dt><dd><%= @request.solicitante.name %></dd></div>
+      <div><dt>Solicitado</dt><dd><%= @request.solicitado.name %></dd></div>
+      <div><dt>Artículo solicitado</dt><dd><%= @request.post.titulo %></dd></div>
+      <div><dt>Fecha de publicación</dt><dd><%= @request.created_at.strftime("%d/%m/%Y") %></dd></div>
+      <div class="detail-list__full"><dt>Mensaje</dt><dd><%= @request.mensaje %></dd></div>
+    </dl>
+
+    <% if @request.pending? %>
+      <% if current_user == @request.solicitado %>
+        <div class="row">
+          <%= button_to accept_post_request_path(@request.post, @request), method: :patch, class: "btn btn--primary", form_class: "button-form" do %>
+            <%= icon "check", size: 18 %> Aceptar solicitud
+          <% end %>
+          <%= button_to "Rechazar solicitud", reject_post_request_path(@request.post, @request), method: :patch,
+                class: "btn btn--danger", form_class: "button-form",
+                data: { turbo_confirm: "¿Estás seguro de que deseas rechazar esta solicitud?" } %>
+        </div>
+      <% else %>
+        <p class="notice"><%= icon "info", size: 20 %> Tu solicitud está en espera de la respuesta de <%= @request.solicitado.name %>.</p>
+      <% end %>
+    <% end %>
+
+    <% if @request.accepted? %>
+      <% if @request.conversation.present? %>
+        <p>
+          <%= link_to chat_path(@request.conversation), class: "btn btn--ghost" do %>
+            <%= icon "message-circle", size: 18 %> Ir al chat
+          <% end %>
+        </p>
+      <% end %>
+
+      <% if @request.intercambio? %>
+        <div class="panel--sunken confirmation stack stack--sm">
+          <p>Coordinen el intercambio por el chat. Cuando ambos lo hayan realizado, confírmenlo aquí.</p>
+          <dl class="detail-list">
+            <div><dt>Confirmación solicitante</dt><dd><%= @request.confirmed_by_solicitante? ? "Confirmado" : "Pendiente" %></dd></div>
+            <div><dt>Confirmación solicitado</dt><dd><%= @request.confirmed_by_solicitado? ? "Confirmado" : "Pendiente" %></dd></div>
+          </dl>
+          <% unless @request.confirmed_by?(current_user) %>
+            <div>
+              <%= button_to confirm_post_request_path(@request.post, @request), method: :patch, class: "btn btn--primary", form_class: "button-form" do %>
+                <%= icon "check", size: 18 %> Confirmar intercambio
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="panel--sunken confirmation stack stack--sm">
+          <p>Préstamo en curso. Cuando el artículo sea devuelto, ambos deben confirmar la devolución.</p>
+          <dl class="detail-list">
+            <div><dt>Devolución confirmada por solicitante</dt><dd><%= @request.confirmed_by_solicitante? ? "Sí" : "Pendiente" %></dd></div>
+            <div><dt>Devolución confirmada por solicitado</dt><dd><%= @request.confirmed_by_solicitado? ? "Sí" : "Pendiente" %></dd></div>
+          </dl>
+          <% unless @request.confirmed_by?(current_user) %>
+            <div>
+              <%= button_to confirm_post_request_path(@request.post, @request), method: :patch, class: "btn btn--primary", form_class: "button-form" do %>
+                <%= icon "check", size: 18 %> Confirmar devolución del préstamo
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+
+    <% if @request.completed? %>
+      <p class="notice notice--success">
+        <%= icon "circle-check", size: 20 %>
+        <strong><%= @request.prestamo? ? "Préstamo finalizado (artículo devuelto)" : "Intercambio completado" %></strong>
+      </p>
+
+      <div class="row">
+        <% if @request.ratings.exists?(rater: current_user) %>
+          <button class="btn btn--primary" disabled>Usuario ya calificado</button>
+        <% else %>
+          <%= link_to new_request_rating_path(@request), class: "btn btn--primary" do %>
+            <%= icon "star", size: 18 %> Calificar usuario
+          <% end %>
+        <% end %>
+        <%= link_to "Volver", notifications_path %>
+      </div>
+    <% end %>
+
+    <% if @request.rejected? %>
+      <p class="notice notice--danger"><%= icon "info", size: 20 %> Esta solicitud fue rechazada.</p>
+    <% end %>
+  </div>
+
+  <% unless @request.completed? %>
+    <p class="mt-8">
+      <%= link_to notifications_path, class: "link-arrow link-arrow--back" do %>
+        <%= icon "arrow-left", size: 16 %> Volver
+      <% end %>
     </p>
-  <% else %>
-    <p>Tu solicitud está en espera de la respuesta de <%= @request.solicitado.name %>.</p>
   <% end %>
-<% end %>
-
-<% if @request.accepted? %>
-  <% if @request.conversation.present? %>
-    <p><%= link_to "Ir al chat", chat_path(@request.conversation), class: 'btn secondary' %></p>
-  <% end %>
-
-  <% if @request.intercambio? %>
-  
-    <div class="confirmacion-intercambio">
-      <p>Coordinen el intercambio por el chat. Cuando ambos lo hayan realizado, confírmenlo aquí.</p>
-      <p><strong>Confirmación solicitante:</strong> <%= @request.confirmed_by_solicitante? ? "Confirmado" : "Pendiente" %></p>
-      <p><strong>Confirmación solicitado:</strong> <%= @request.confirmed_by_solicitado? ? "Confirmado" : "Pendiente" %></p>
-
-      <% unless @request.confirmed_by?(current_user) %>
-        <%= button_to "Confirmar intercambio", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
-      <% end %>
-    </div>
-
-  <% else %>
-
-    <div class="confirmacion-prestamo">
-      <p>Préstamo en curso. Cuando el artículo sea devuelto, ambos deben confirmar la devolución.</p>
-      <p><strong>Devolución confirmada por solicitante:</strong> <%= @request.confirmed_by_solicitante? ? "Sí" : "Pendiente" %></p>
-      <p><strong>Devolución confirmada por solicitado:</strong> <%= @request.confirmed_by_solicitado? ? "Sí" : "Pendiente" %></p>
-
-      <% unless @request.confirmed_by?(current_user) %>
-        <%= button_to "Confirmar devolución del préstamo", confirm_post_request_path(@request.post, @request), method: :patch, class: 'btn primary' %>
-      <% end %>
-    </div>
-  <% end %>
-<% end %>
-
-<% if @request.completed? %>
-  <p class="badge-estado badge-no-disponible">
-    <%= @request.prestamo? ? "Préstamo finalizado (artículo devuelto)" : "Intercambio completado" %>
-  </p>
-
-  <% if @request.ratings.exists?(rater: current_user) %>
-    <button class="btn primary" disabled>Usuario ya calificado</button>
-  <% else %>
-    <%= link_to "Calificar usuario", new_request_rating_path(@request), class: "btn primary" %>
-  <% end %>
-<% end %>
-
-<% if @request.rejected? %>
-  <p>Esta solicitud fue rechazada.</p>
-<% end %>
-
-<%= link_to "Volver", notifications_path, class: "btn primary" %>
+</section>

@@ -1,58 +1,101 @@
+<% content_for :title, "#{@post.titulo} · IntercambiosUC" %>
+<% own_post = @post.user == current_user %>
+<% delete_confirm = "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." %>
 
-<h1><%= @post.titulo %></h1>
-<p>
-<strong>Creado por:</strong>
-<%= link_to @post.user.name, user_path(@post.user) %>
+<p class="mb-6">
+  <%= link_to posts_path, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver al catálogo
+  <% end %>
 </p>
-<p><strong>Descripción:</strong> <%= @post.descripcion %></p>
-<p><strong>Modalidad:</strong> <%= @post.modalidad %></p>
-<p><strong>Categoría:</strong> <%= category_name(@post) %></p>
-<p><strong>Fecha de publicación:</strong> <%= @post.created_at.strftime("%d/%m/%Y") %></p>
-<p><strong>Estado:</strong> <%= @post.estado %></p>
 
-<div>
-  <% attached_images = @post.images.select { |image| image.file.attached? } %>
-  <% if attached_images.any? %>
-    <h3>Imágenes:</h3>
-    <% attached_images.each do |image| %>
-      <%= image_tag url_for(image.file), alt: @post.titulo %>
+<header class="page-header">
+  <% if own_post %><span class="badge badge--eyebrow">Tu publicación</span><% end %>
+  <div class="page-header__row">
+    <h1><%= @post.titulo %></h1>
+    <%= estado_badge(@post.estado) %>
+  </div>
+</header>
+
+<div class="post-detail">
+  <section class="panel panel--sm stack stack--sm rise-in" aria-labelledby="imagenes-title">
+    <h2 id="imagenes-title" class="post-detail__label">Imágenes</h2>
+    <% attached_images = @post.images.select { |image| image.file.attached? } %>
+    <% if attached_images.any? %>
+      <div class="post-detail__gallery">
+        <% attached_images.each do |image| %>
+          <div class="skeleton post-detail__media">
+            <%= image_tag url_for(image.file), alt: @post.titulo, loading: "lazy", decoding: "async" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="post-card__placeholder post-detail__media">
+        <%= icon "image", size: 40 %>
+        <p>No hay imágenes disponibles para esta publicación.</p>
+      </div>
     <% end %>
-  <% else %>
-    <p>No hay imágenes disponibles para esta publicación.</p>
-  <% end %>
-</div>
+  </section>
 
-
-<% if @post.user == current_user %>
-  <p>No puedes solicitar tu propia publicación.</p>
-<% else %>
-  <%= link_to "Reportar", new_post_report_path(@post) %>
-  <% if @post.estado == "Disponible" %>
-    <%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn-primary" %>
-    
-    <% if credential_signed_in? && @post.user != current_user %>
-      <%= button_to "Contactar", chats_path(user_id: @post.user_id), method: :post, class: "btn secondary" %>
-    <% end %>
-
-  <% else %>
-    <p>Esta publicación ya no está disponible para nuevas solicitudes.</p>
-  
-  <% end %>
-<% end %>
-
-<% if @post.user == current_user %>
-    <p>
-    <%= link_to "Agregar Imagen", new_post_image_path(@post), class: "btn btn-primary" %>
-    <%= link_to "Editar", edit_post_path(@post), class: "btn btn-primary" %>
-    <%= button_to "Eliminar", post_path(@post), method: :delete, form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." } }, class: "btn btn-danger" %>
+  <div class="stack rise-in" style="<%= stagger(1) %>">
+    <p class="text-muted">
+      Creado por: <%= link_to @post.user.name, user_path(@post.user) %>
     </p>
-<% end %>
 
-<div>
-<% if @post.user != current_user && current_credential.admin? %>
-  <p> Como administrador, puedes eliminar esta publicación si es inapropiada o viola las normas de la plataforma. </p>
-  <%= button_to "Eliminar", post_path(@post), method: :delete, form: { data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta publicación? Esta acción no se puede deshacer." } }, class: "btn btn-danger" %>
-<% end %>
+    <section class="panel panel--sm" aria-label="Detalles de la publicación">
+      <dl class="detail-list">
+        <div class="detail-list__full"><dt>Descripción</dt><dd><%= @post.descripcion %></dd></div>
+        <div><dt>Modalidad</dt><dd><%= modalidad_label(@post.modalidad) %></dd></div>
+        <div><dt>Categoría</dt><dd><%= category_name(@post) %></dd></div>
+        <div><dt>Fecha de publicación</dt><dd><%= @post.created_at.strftime("%d/%m/%Y") %></dd></div>
+        <div><dt>Estado</dt><dd><%= @post.estado %></dd></div>
+      </dl>
+    </section>
+
+    <% if own_post %>
+      <p class="notice"><%= icon "info", size: 20 %> No puedes solicitar tu propia publicación.</p>
+      <div class="row">
+        <%= link_to new_post_image_path(@post), class: "btn btn--ghost" do %>
+          <%= icon "image-plus", size: 18 %> Agregar imagen
+        <% end %>
+        <%= link_to edit_post_path(@post), class: "btn btn--primary" do %>
+          <%= icon "pencil", size: 18 %> Editar
+        <% end %>
+        <%= button_to post_path(@post), method: :delete, class: "btn btn--danger", form_class: "button-form",
+              form: { data: { turbo_confirm: delete_confirm } } do %>
+          <%= icon "trash-2", size: 18 %> Eliminar
+        <% end %>
+      </div>
+    <% else %>
+      <% if @post.estado == "Disponible" %>
+        <div class="row">
+          <%= link_to "Solicitar", new_post_request_path(@post), class: "btn btn--primary" %>
+          <% if credential_signed_in? && @post.user != current_user %>
+            <%= button_to chats_path(user_id: @post.user_id), method: :post, class: "btn btn--ghost", form_class: "button-form" do %>
+              <%= icon "message-circle", size: 18 %> Contactar
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="notice"><%= icon "info", size: 20 %> Esta publicación ya no está disponible para nuevas solicitudes.</p>
+      <% end %>
+      <p>
+        <%= link_to new_post_report_path(@post), class: "link-arrow link-muted" do %>
+          <%= icon "flag", size: 16 %> Reportar publicación
+        <% end %>
+      </p>
+    <% end %>
+
+    <% if @post.user != current_user && current_credential&.admin? %>
+      <div class="notice notice--danger">
+        <%= icon "info", size: 20 %>
+        <div class="stack stack--sm stack--start">
+          <p>Como administrador, puedes eliminar esta publicación si es inapropiada o viola las normas de la plataforma.</p>
+          <%= button_to post_path(@post), method: :delete, class: "btn btn--danger btn--sm", form_class: "button-form",
+                form: { data: { turbo_confirm: delete_confirm } } do %>
+            <%= icon "trash-2", size: 16 %> Eliminar
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 </div>
-
-<%= link_to "Volver al catalogo", posts_path, class: 'btn primary' %>

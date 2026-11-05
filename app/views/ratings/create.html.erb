@@ -1,2 +1,7 @@
-<h1>Ratings#create</h1>
-<p>Find me in app/views/ratings/create.html.erb</p>
+<% content_for :title, "Calificación · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Calificación", eyebrow: "Tu experiencia" %>
+  <%= render "shared/empty_state", message: "Gracias por calificar. Puedes revisar tus intercambios en el historial.", icon_name: "star",
+        action: link_to("Ver historial", historial_transacciones_path, class: "btn btn--primary btn--sm") %>
+</section>

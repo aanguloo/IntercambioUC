@@ -1,20 +1,35 @@
-<h1>Solicitudes activas</h1>
+<% content_for :title, "Solicitudes · IntercambiosUC" %>
 
-<% if @requests.any? %>
-  <% @requests.each do |request| %>
-    <article>
-      <h2><%= link_to request.post.titulo, post_request_path(request.post, request) %></h2>
-      <p><strong>Estado:</strong> <%= request.estado_legible %></p>
-      <p>
-        <strong><%= request.solicitante == current_user ? "Solicitado a" : "Solicitante" %>:</strong>
-        <%= request.solicitante == current_user ? request.solicitado.name : request.solicitante.name %>
-      </p>
-      <p><strong>Mensaje:</strong> <%= request.mensaje %></p>
-      <%= link_to "Ver solicitud", post_request_path(request.post, request), class: "btn secondary" %>
-    </article>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Solicitudes activas", eyebrow: "Tus intercambios",
+        lead: "Préstamos e intercambios en curso, como solicitante o como dueño de la publicación." %>
+
+  <% if @requests.any? %>
+    <div class="stack">
+      <% @requests.each do |request| %>
+        <% mine = request.solicitante == current_user %>
+        <article class="card card--interactive">
+          <div class="card__body">
+            <div class="row row--between">
+              <h2 class="h3"><%= link_to request.post.titulo, post_request_path(request.post, request), class: "post-card__link" %></h2>
+              <%= estado_badge(request.estado_legible) %>
+            </div>
+            <dl class="detail-list">
+              <div><dt><%= mine ? "Solicitado a" : "Solicitante" %></dt><dd><%= mine ? request.solicitado.name : request.solicitante.name %></dd></div>
+              <div class="detail-list__full"><dt>Mensaje</dt><dd><%= request.mensaje %></dd></div>
+            </dl>
+            <p class="link-arrow" aria-hidden="true">Ver solicitud <%= icon "arrow-up-right", size: 16 %></p>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state", message: "No tienes solicitudes activas.", icon_name: "inbox" %>
   <% end %>
-<% else %>
-  <p>No tienes solicitudes activas.</p>
-<% end %>
 
-<%= link_to "Volver al inicio", root_path, class: "btn primary" %>
+  <p class="mt-8">
+    <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver al inicio
+    <% end %>
+  </p>
+</section>

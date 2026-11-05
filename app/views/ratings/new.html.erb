@@ -1,16 +1,30 @@
-<h1>Formulario de rating</h1>
-<%= form_with model: @rating, url: request_ratings_path(@request), method: :post do |form| %>
-<div>
-    <div>
-        <%= form.label :score, "Puntuación" %>
-        <%= form.number_field :score, min: 1, max: 5, required: true %>
-    </div>
+<% content_for :title, "Calificar usuario · IntercambiosUC" %>
 
-    <div>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Calificar usuario", eyebrow: "Tu experiencia", css: "page-header--center",
+        lead: "Evalúa el cuidado del material y la puntualidad con respeto y honestidad." %>
+  <div class="panel">
+    <%= form_with model: @rating, url: request_ratings_path(@request), method: :post, html: { class: "form" } do |form| %>
+      <fieldset class="chip-group rating-input">
+        <legend>Puntuación</legend>
+        <% (1..5).each do |score| %>
+          <label class="chip">
+            <%= form.radio_button :score, score, class: "chip__input", required: true %>
+            <span class="chip__label"><%= "★" * score %> <span class="visually-hidden"><%= score %> de 5</span></span>
+          </label>
+        <% end %>
+      </fieldset>
+
+      <div class="field">
         <%= form.label :comment, "Comentario" %>
-        <%= form.text_area :comment %>
-    </div>
+        <%= form.text_area :comment, rows: 4 %>
+      </div>
 
-    <%= form.submit "Calificar" %>
-</div>
-<% end %>
+      <div class="form__actions form__actions--start">
+        <%= button_tag type: "submit", class: "btn btn--primary" do %>
+          <%= icon "star", size: 18 %> Calificar
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
