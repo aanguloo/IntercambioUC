@@ -1,67 +1,310 @@
-<!-- app/views/home/index.html.erb -->
-<h1>Welcome</h1>
+<% content_for :title, "IntercambiosUC · Comparte con la comunidad UC" %>
+<% content_for :full_bleed, true %>
+<% content_for :main_class, "site-main site-main--flush" %>
+<% signed_in = credential_signed_in? %>
 
-<%= link_to "Explorar catálogo", posts_path, class: "btn-catalogo" %>
-<%= link_to "New Post", new_post_path, class: 'btn primary' %>
+<%# 1. Presentación %>
+<section class="section" aria-labelledby="hero-title">
+  <div class="container hero">
+    <div class="hero__copy rise-in">
+      <span class="badge badge--eyebrow">Menos comprar. Más compartir.</span>
+      <h1 id="hero-title">Lo que necesitas, quizás ya está en la UC.</h1>
+      <p class="hero__lead">
+        Intercambia y pide prestados apuntes, libros e implementos. Comparte lo que sabes con
+        servicios entre estudiantes, en campus o en digital.
+      </p>
+      <div class="row">
+        <%= link_to posts_path, class: "btn btn--primary btn--lg" do %>
+          Explorar catálogo <%= icon "arrow-up-right", size: 18 %>
+        <% end %>
+        <% if signed_in %>
+          <%= link_to "Nueva publicación", new_post_path, class: "btn btn--ghost btn--lg" %>
+        <% else %>
+          <%= link_to "Publicar con cuenta UC", new_credential_session_path, class: "btn btn--ghost btn--lg" %>
+        <% end %>
+      </div>
+      <p class="hero__note">
+        <%= icon "check-circle-2", size: 16 %>
+        <%= signed_in ? "Sesión iniciada · Comparte con tu comunidad UC" : "Explora sin registrarte · Conecta con tu cuenta UC" %>
+      </p>
+    </div>
 
-<%= link_to "Notificaciones", notifications_path %>
-<%= link_to "Chats", chats_path %>
-<%= link_to "Solicitudes", requests_path, class: "btn primary" if credential_signed_in? %>
+    <div class="hero__visual rise-in" style="<%= stagger(2) %>">
+      <%= image_tag "landing/hero-encuentro.jpg", alt: "Estudiantes conversando en el campus San Joaquín",
+            class: "hero__photo", width: 1200, height: 896, fetchpriority: "high" %>
+      <div class="card hero__featured stack stack--sm">
+        <div class="row">
+          <span class="badge">PRÉSTAMO</span>
+          <%= icon "book-open", size: 22, css: "feature__icon" %>
+        </div>
+        <p class="hero__featured-title">Un libro, otro semestre.</p>
+        <p class="text-muted">Cálculo de Stewart · Biblioteca San Joaquín</p>
+      </div>
+      <p class="hero__caption">Comunidad UC · Personas, no anónimos</p>
+    </div>
+  </div>
+</section>
 
-<%= link_to "Mi perfil", mi_perfil_path %>
-<%= link_to "Buscar Perfil", users_path %>
+<%# 2. Beneficios %>
+<section class="section" aria-labelledby="beneficios-title">
+  <div class="container">
+    <header class="section__header reveal">
+      <p class="eyebrow">La vida universitaria, más simple</p>
+      <h2 id="beneficios-title">Que circule la ayuda, no el ruido.</h2>
+    </header>
+    <div class="grid grid--3">
+      <% [
+           [ "messages-square", "Menos mensajes perdidos", "Los grupos de WhatsApp se saturan. Encuentra cada publicación por categoría, sin buscar entre cientos de mensajes." ],
+           [ "wallet", "Tu presupuesto rinde más", "Evita gastos innecesarios. Pide prestado lo que usarás una vez e intercambia lo que ya no necesitas." ],
+           [ "handshake", "Más confianza al compartir", "Conoce el perfil y la reputación de la otra persona antes de coordinar una entrega o un servicio." ]
+         ].each do |icon_name, title, text| %>
+        <article class="card feature reveal">
+          <%= icon icon_name, size: 28, css: "feature__icon" %>
+          <h3 class="feature__title"><%= title %></h3>
+          <p class="feature__text"><%= text %></p>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>
 
-<h1>IntercambiosUC</h1>
+<%# 3. Catálogo abierto %>
+<section class="section" aria-labelledby="catalogo-title">
+  <div class="container">
+    <header class="section__header section__header--row reveal">
+      <div class="stack stack--sm">
+        <p class="eyebrow"><%= signed_in ? "Recién publicado" : "Explora sin iniciar sesión" %></p>
+        <h2 id="catalogo-title">Tu próximo hallazgo está aquí.</h2>
+        <p class="section__lead">Materiales que siguen sirviendo. Talentos que pueden ayudarte.</p>
+      </div>
+      <%= link_to posts_path, class: "link-arrow" do %>
+        Ver todo el catálogo <%= icon "arrow-up-right", size: 16 %>
+      <% end %>
+    </header>
 
-<h2>1. El problema que resolvemos</h2>
-  <p>Cada semestre, conseguir buen material de estudio o herramientas para la universidad es un dolor de cabeza:</p>
-  <ul>
-    <li><strong>Grupos de WhatsApp saturados:</strong> El material útil se pierde entre cientos de mensajes o links de drives desactualizados.</li>
-    <li><strong>Gasto innecesario:</strong> Comprar libros caros, calculadoras científicas o batas de laboratorio que solo usarás por un par de meses.</li>
-    <li><strong>Desconfianza:</strong> No saber a quién le estás prestando tus cosas o si te las devolverán en buen estado.</li>
-  </ul>
+    <%= form_with url: posts_path, method: :get, class: "searchbar reveal", role: "search" do %>
+      <%= icon "search", size: 22 %>
+      <%= label_tag "landing_busqueda", "Buscar publicaciones", class: "visually-hidden" %>
+      <%= search_field_tag "q[titulo_i_cont]", nil, id: "landing_busqueda",
+            placeholder: "¿Qué necesitas? Busca apuntes, libros, implementos o servicios" %>
+      <%= button_tag "Buscar", type: "submit", name: nil, class: "btn btn--primary btn--sm" %>
+    <% end %>
 
-  <p><strong>Nuestra solución:</strong></p>
-  <p>IntercambiosUC centraliza todo el apoyo académico en un solo lugar. Conectamos a estudiantes del campus San Joaquín para compartir apuntes, resúmenes, guías resueltas, libros y materiales útiles de forma ordenada, segura y colaborativa.</p>
+    <nav class="chip-row" aria-label="Categorías">
+      <%= link_to "Todo", posts_path, class: "chip__label chip__label--active" %>
+      <% Category.order(:name).each do |category| %>
+        <%= link_to category.name, posts_path(q: { category_id_eq: category.id }), class: "chip__label" %>
+      <% end %>
+    </nav>
 
-  <h2>2. ¿Cómo funciona la plataforma?</h2>
-  
-  <h3>Catálogo abierto para todos</h3>
-  <p>Cualquier visitante puede entrar, explorar las publicaciones y filtrar por categorías sin necesidad de iniciar sesión.</p>
+    <% posts = landing_posts %>
+    <% if posts.any? %>
+      <div class="grid grid--cards">
+        <% posts.each_with_index do |post, index| %>
+          <%= render "shared/post_card", post: post, index: index %>
+        <% end %>
+      </div>
+    <% else %>
+      <%= render "shared/empty_state", message: "Todavía no hay publicaciones. ¡Sé la primera persona en compartir!",
+            icon_name: "book-open" %>
+    <% end %>
+  </div>
+</section>
 
-  <h3>Publica lo que ya no uses</h3>
-  <p>Inicia sesión con tu cuenta UC para publicar tus apuntes, resúmenes, libros de semestres anteriores o implementos que quieras prestar o intercambiar.</p>
+<%# 4. Cómo funciona %>
+<section id="como-funciona" class="section section--alt" aria-labelledby="pasos-title">
+  <div class="container">
+    <header class="section__header reveal">
+      <p class="eyebrow">De un hallazgo a un encuentro</p>
+      <h2 id="pasos-title">Compartir es así de simple.</h2>
+    </header>
+    <ol class="grid grid--4" role="list">
+      <% [
+           [ "Explora libremente", "Busca materiales y servicios. Revisa publicaciones y perfiles sin iniciar sesión." ],
+           [ "Publica con tu cuenta UC", "Inscríbete o ingresa con tu cuenta UC y cuenta qué ofreces o necesitas." ],
+           [ "Pónganse de acuerdo", "Conversa por mensajería y define las condiciones, el lugar y la fecha." ],
+           [ "Comparte y evalúa", "Entrega en campus o en digital. Al terminar, califica el cuidado y la puntualidad." ]
+         ].each_with_index do |(title, text), index| %>
+        <li class="card feature reveal">
+          <span class="step__num" aria-hidden="true"><%= format("%02d", index + 1) %></span>
+          <h3 class="feature__title"><%= title %></h3>
+          <p class="feature__text"><%= text %></p>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>
 
-  <h3>Mensajería directa</h3>
-  <p>Coordina entregas físicas dentro del campus o intercambios digitales a través del chat integrado con el dueño de la publicación.</p>
+<%# 5. Confianza y reputación %>
+<section class="section" aria-labelledby="confianza-title">
+  <div class="container trust">
+    <div class="stack">
+      <header class="section__header reveal">
+        <p class="eyebrow">La confianza también se construye</p>
+        <h2 id="confianza-title">Detrás de cada publicación, una persona de la UC.</h2>
+        <p class="section__lead">No se trata solo de encontrar algo. Se trata de saber con quién estás compartiendo.</p>
+      </header>
+      <% [
+           [ "badge-check", "Identidad vinculada a una cuenta UC", "Perfiles con carrera, publicaciones e historial de evaluaciones." ],
+           [ "star", "Reputación que cuenta la experiencia", "Calificaciones del cuidado de los materiales y la puntualidad." ],
+           [ "flag", "Un espacio con reglas claras", "Reporta publicaciones o conductas inadecuadas para su revisión." ]
+         ].each do |icon_name, title, text| %>
+        <div class="guarantee reveal">
+          <%= icon icon_name, size: 22 %>
+          <div class="stack stack--sm">
+            <p class="guarantee__title"><%= title %></p>
+            <p class="guarantee__text"><%= text %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
 
-  <h3>Sistema de reputación y confianza</h3>
-  <p>Al finalizar un préstamo o intercambio, se habilitará un sistema de calificación. Así construimos una comunidad transparente donde se premia el cuidado de los materiales y la puntualidad en las devoluciones. Además se podrán reportar usuarios que no cumplan con los términos del intercambio.</p>
+    <aside class="card profile-sample reveal" aria-label="Perfil de ejemplo">
+      <div class="row">
+        <span class="avatar avatar--lg" aria-hidden="true">CR</span>
+        <div class="stack stack--sm">
+          <p class="h3">Camila Rojas</p>
+          <p class="text-muted">Ingeniería · San Joaquín</p>
+          <p class="eyebrow">✓ Cuenta UC verificada</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="rating__value">4,9</span>
+        <div class="stack stack--sm">
+          <%= stars(4.9) %>
+          <p class="text-muted">18 evaluaciones · Perfil de ejemplo</p>
+        </div>
+      </div>
+      <div class="criterion">
+        <div class="row"><span>Cuidado de materiales</span><strong>5,0</strong></div>
+        <div class="meter" style="--pct: 100%"><span></span></div>
+      </div>
+      <div class="criterion">
+        <div class="row"><span>Puntualidad</span><strong>4,8</strong></div>
+        <div class="meter" style="--pct: 96%"><span></span></div>
+      </div>
+      <blockquote class="review">
+        <p>“El libro llegó impecable y coordinamos la devolución sin problemas. ¡Muy buena onda!”</p>
+        <p>Diego M. · Préstamo de libro</p>
+      </blockquote>
+      <%= link_to users_path, class: "link-arrow" do %>
+        Buscar perfiles <%= icon "arrow-up-right", size: 16 %>
+      <% end %>
+    </aside>
+  </div>
+</section>
 
-   <h2>3. Dinámica entre usuarios</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Si eres visitante</th>
-        <th>Si eres usuario registrado</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Ver la propuesta de valor</td>
-        <td>Realizar publicaciones e interactuar con otras</td>
-      </tr>
-      <tr>
-        <td>Explorar todo el catálogo</td>
-        <td>Contactar usuarios mediante mensajería interna</td>
-      </tr>
-      <tr>
-        <td>Filtrar por categorías</td>
-        <td>Coordinar el intercambio o préstamo</td>
-      </tr>
-      <tr>
-        <td>Conocer las calificaciones públicas</td>
-        <td>Calificar la puntualidad y el estado del material</td>
-      </tr>
-    </tbody>
-  </table>
+<%# 6. Encuentros en campus %>
+<section class="section" aria-labelledby="campus-title">
+  <div class="container campus">
+    <%= image_tag "landing/estudiar-en-comunidad.jpg", alt: "Estudiantes caminando por el campus San Joaquín",
+          class: "campus__photo reveal", width: 1376, height: 768, loading: "lazy" %>
+    <div class="stack reveal">
+      <header class="section__header">
+        <p class="eyebrow">Cerca de tu próxima clase</p>
+        <h2 id="campus-title">Nos vemos en San Joaquín.</h2>
+        <p class="section__lead">Coordina un punto de encuentro en el campus o comparte tus materiales y servicios digitalmente.</p>
+      </header>
+      <ul class="row" role="list">
+        <li class="badge">Biblioteca</li>
+        <li class="badge">Patios del campus</li>
+        <li class="badge">También en digital</li>
+      </ul>
+      <p class="text-muted">Acuerden un lugar público, revisen el estado del material y confirmen la entrega por el chat.</p>
+    </div>
+  </div>
+</section>
+
+<%# 7. Visitantes y cuentas UC %>
+<section class="section section--alt" aria-labelledby="acceso-title">
+  <div class="container stack stack--lg">
+    <header class="section__header reveal">
+      <p class="eyebrow">Entra a mirar. Quédate a compartir.</p>
+      <h2 id="acceso-title">Un catálogo abierto. Una comunidad UC.</h2>
+      <p class="section__lead">No necesitas una cuenta para descubrir. Para participar, inscríbete con tu cuenta UC.</p>
+    </header>
+    <div class="card access-table reveal">
+      <table>
+        <thead>
+          <tr><th scope="col">¿Qué puedes hacer?</th><th scope="col">Como visitante</th><th scope="col">Con tu cuenta UC</th></tr>
+        </thead>
+        <tbody>
+          <% [
+               [ "Explorar catálogo y buscar publicaciones", "Sin iniciar sesión" ],
+               [ "Buscar perfiles y consultar reputación", "Sin iniciar sesión" ],
+               [ "Publicar materiales y ofrecer servicios", "Requiere cuenta UC" ],
+               [ "Coordinar por chats y recibir notificaciones", "Requiere cuenta UC" ],
+               [ "Evaluar experiencias y enviar reportes", "Requiere cuenta UC" ]
+             ].each do |action, visitor| %>
+            <tr>
+              <th scope="row"><%= action %></th>
+              <td><%= visitor %></td>
+              <td><span class="included"><%= icon "check", size: 18 %> Incluido</span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="row row--between reveal">
+      <p class="text-muted">Tu cuenta UC conecta tu identidad con tus publicaciones y evaluaciones.</p>
+      <% if signed_in %>
+        <%= link_to mi_perfil_path, class: "btn btn--primary btn--lg" do %>
+          Ir a mi perfil <%= icon "arrow-up-right", size: 18 %>
+        <% end %>
+      <% else %>
+        <%= link_to new_credential_registration_path, class: "btn btn--primary btn--lg" do %>
+          Inscribirme con cuenta UC <%= icon "arrow-up-right", size: 18 %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%# 8. Preguntas frecuentes %>
+<section class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <header class="section__header reveal">
+      <p class="eyebrow">Antes de comenzar</p>
+      <h2 id="faq-title">Algunas dudas, resueltas.</h2>
+    </header>
+    <div class="faq">
+      <article class="reveal">
+        <h3>¿Todo tiene un precio?</h3>
+        <p>No. Puedes prestar sin costo, intercambiar materiales u ofrecer servicios con una tarifa. Cada publicación indica sus condiciones.</p>
+      </article>
+      <article class="reveal">
+        <h3>¿Cómo coordino una entrega?</h3>
+        <p>Ingresa con tu cuenta UC y escribe desde la publicación. Acuerden por chat un punto en campus o una entrega digital.</p>
+      </article>
+      <article class="reveal">
+        <h3>¿Qué hago si hay un problema?</h3>
+        <p>Conserva la conversación y envía un reporte desde el perfil o la publicación. Evalúa la experiencia con respeto y honestidad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<%# 9. Invitación final %>
+<section class="section section--plain" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta reveal">
+      <div class="stack stack--sm">
+        <h2 id="cta-title" class="cta__title">Tu próximo intercambio empieza contigo.</h2>
+        <p class="text-muted">Ese libro que ya leíste. Ese ramo que dominas. Alguien en la UC lo necesita.</p>
+      </div>
+      <div class="cta__actions">
+        <% if signed_in %>
+          <%= link_to new_post_path, class: "btn btn--primary btn--lg" do %>
+            Nueva publicación <%= icon "plus", size: 18 %>
+          <% end %>
+          <%= link_to "Revisa tus solicitudes y sigue compartiendo", requests_path %>
+        <% else %>
+          <%= link_to new_credential_registration_path, class: "btn btn--primary btn--lg" do %>
+            Crear mi cuenta UC <%= icon "arrow-up-right", size: 18 %>
+          <% end %>
+          <%= link_to "¿Ya tienes cuenta? Ingresa con UC", new_credential_session_path %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

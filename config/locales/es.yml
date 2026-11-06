@@ -1,0 +1,98 @@
+es:
+  activerecord:
+    models:
+      category:
+        one: "Categoría"
+        other: "Categorías"
+      chat:
+        one: "Chat"
+        other: "Chats"
+      credential:
+        one: "Cuenta"
+        other: "Cuentas"
+      image:
+        one: "Imagen"
+        other: "Imágenes"
+      message:
+        one: "Mensaje"
+        other: "Mensajes"
+      notification:
+        one: "Notificación"
+        other: "Notificaciones"
+      post:
+        one: "Publicación"
+        other: "Publicaciones"
+      rating:
+        one: "Calificación"
+        other: "Calificaciones"
+      report:
+        one: "Reporte"
+        other: "Reportes"
+      request:
+        one: "Solicitud"
+        other: "Solicitudes"
+      user:
+        one: "Usuario"
+        other: "Usuarios"
+    attributes:
+      category:
+        name: "Nombre"
+      credential:
+        email: "Correo"
+        password: "Contraseña"
+        password_confirmation: "Confirmar contraseña"
+        current_password: "Contraseña actual"
+        remember_me: "Recordarme"
+        role: "Rol"
+        name: "Nombre"
+        user: "Usuario"
+      image:
+        file: "Archivo"
+        post: "Publicación"
+      message:
+        mensaje: "Mensaje"
+        sender: "Remitente"
+        reciever: "Destinatario"
+      notification:
+        user: "Usuario"
+        request: "Solicitud"
+        report: "Reporte"
+      post:
+        titulo: "Título"
+        descripcion: "Descripción"
+        modalidad: "Modalidad"
+        category: "Categoría"
+        user: "Usuario"
+        user_id: "Usuario"
+        images: "Imágenes"
+      rating:
+        score: "Puntuación"
+        comment: "Comentario"
+        rater_id: "Calificador"
+      report:
+        reason: "Motivo"
+        description: "Descripción"
+        reporter: "Reportante"
+        reported_user: "Usuario reportado"
+        status: "Estado"
+      request:
+        mensaje: "Mensaje"
+        post: "Publicación"
+        solicitante: "Solicitante"
+      user:
+        name: "Nombre"
+        status: "Estado"
+        average_rating: "Calificación promedio"
+  reports:
+    reasons:
+      harassment: "Acoso"
+      fraud: "Fraude"
+      spam: "Spam"
+      inappropriate_content: "Contenido inapropiado"
+      impersonation: "Suplantación de identidad"
+      other: "Otro"
+    statuses:
+      pending: "Pendiente"
+      under_review: "En revisión"
+      reviewed: "Revisado"
+      resolved: "Resuelto"

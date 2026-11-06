@@ -1,0 +1,36 @@
+<% content_for :title, "Categorías · IntercambiosUC" %>
+
+<%= render "shared/page_header", title: "Categorías existentes", eyebrow: "Administración",
+      css: "panel panel--sm page-header--boxed",
+      actions: link_to(safe_join([ icon("plus", size: 18), "Nueva categoría" ], " "), new_category_path, class: "btn btn--primary") %>
+
+<p class="notice"><%= icon "info", size: 20 %> Al eliminar una categoría, todas las publicaciones que la contengan pasarán a no tener categoría.</p>
+
+<% if @categories.any? %>
+  <div class="grid grid--cards mt-8">
+    <% @categories.each do |category| %>
+      <article class="card card--interactive">
+        <div class="card__body">
+          <h2 class="h3"><%= link_to category.name, category_path(category), class: "post-card__link" %></h2>
+          <div class="row card__actions">
+            <%= link_to edit_category_path(category), class: "btn btn--ghost btn--sm" do %>
+              <%= icon "pencil", size: 16 %> Editar
+            <% end %>
+            <%= button_to category_path(category), method: :delete, class: "btn btn--danger btn--sm", form_class: "button-form",
+                  data: { turbo_confirm: "¿Estás seguro de que deseas eliminar esta categoría?" } do %>
+              <%= icon "trash-2", size: 16 %> Eliminar
+            <% end %>
+          </div>
+        </div>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="mt-8"><%= render "shared/empty_state", message: "Todavía no hay categorías.", icon_name: "book-open" %></div>
+<% end %>
+
+<p class="mt-8">
+  <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver
+  <% end %>
+</p>

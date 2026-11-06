@@ -1,0 +1,13 @@
+<%# Formulario de categoría. Locals: submit_label, cancel_path %>
+<%= form_with model: @category, html: { class: "form" } do |form| %>
+  <div class="field">
+    <%= form.label :name, "Nombre" %>
+    <%= form.text_field :name, aria: field_error_aria(@category, :name) %>
+    <%= render "shared/field_error", record: @category, attribute: :name %>
+  </div>
+
+  <div class="form__actions form__actions--start">
+    <%= form.submit submit_label, class: "btn btn--primary" %>
+    <%= link_to "Cancelar", cancel_path %>
+  </div>
+<% end %>

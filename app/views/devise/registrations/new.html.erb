@@ -1,34 +1,49 @@
-<h2>Sign up</h2>
+<% content_for :title, "Registrarse · IntercambiosUC" %>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<section class="auth">
+  <div class="split">
+    <%= render "shared/identity" %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+    <div class="panel auth-panel rise-in">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "form" }) do |f| %>
+        <header class="stack stack--sm stack--start">
+          <span class="badge badge--eyebrow">Comunidad UC</span>
+          <h1>Registrarse</h1>
+          <p class="auth-panel__lead">Crea tu cuenta para publicar materiales, ofrecer servicios y coordinar intercambios con estudiantes de la UC.</p>
+        </header>
+
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="field">
+          <%= f.label :email, "Correo" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :password, "Contraseña" %>
+          <%= f.password_field :password, autocomplete: "new-password", aria: { describedby: ("password_hint" if @minimum_password_length) } %>
+          <% if @minimum_password_length %>
+            <p id="password_hint" class="field__hint"><%= @minimum_password_length %> caracteres como mínimo</p>
+          <% end %>
+        </div>
+
+        <div class="field">
+          <%= f.label :password_confirmation, "Confirmar contraseña" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :name, "Nombre" %>
+          <%= f.text_field :name, autocomplete: "name" %>
+        </div>
+
+        <div class="form__actions">
+          <%= button_tag type: "submit", class: "btn btn--primary" do %>
+            <%= icon "arrow-right", size: 20 %> Registrarse
+          <% end %>
+          <%= link_to "Iniciar sesión", new_session_path(resource_name) %>
+        </div>
+      <% end %>
+    </div>
   </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <%= f.label :name %><br />
-    <%= f.text_field :name %>
-  </div>
-  
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</section>

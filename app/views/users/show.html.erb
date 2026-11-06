@@ -1,28 +1,77 @@
-<% if @user == current_user %>
-  <h1>Mi perfil</h1>
-<% else %>
-  <h1>Perfil de <%= @user.name %></h1>
-<% end %>
+<% own_profile = @user == current_user %>
+<% content_for :title, "#{own_profile ? 'Mi perfil' : "Perfil de #{@user.name}"} · IntercambiosUC" %>
 
-<p>Nombre: <%= @user.name %></p>
-<p>Calificación promedio: <%= number_with_precision(@user.average_rating, precision: 1) %> / 5</p>
+<header class="page-header">
+  <span class="badge badge--eyebrow">Perfil de estudiante</span>
+  <h1><%= own_profile ? "Mi perfil" : "Perfil de #{@user.name}" %></h1>
+</header>
 
-<% if credential_signed_in? && @user != current_user %>
-  <%= button_to "Enviar mensaje", chats_path(user_id: @user.id), method: :post, class: 'btn secondary' %>
-<% end %>
+<div class="profile split split--sidebar">
+  <aside class="card profile__card rise-in" aria-label="Datos del perfil">
+    <div class="card__body stack">
+      <%= avatar(@user, size: "lg") %>
+      <div class="stack stack--sm">
+        <p class="text-muted">Nombre</p>
+        <p><strong><%= @user.name %></strong></p>
+      </div>
+      <div class="panel--sunken profile__rating stack stack--sm">
+        <p class="text-muted">Calificación promedio</p>
+        <p class="rating">
+          <span class="rating__value"><%= number_with_precision(@user.average_rating, precision: 1, separator: ",") %></span>
+          <span class="rating__max">/ 5</span>
+        </p>
+        <%= stars(@user.average_rating) %>
+      </div>
 
-<h2>Publicaciones activas</h2>
+      <div class="stack stack--sm">
+        <% if credential_signed_in? && @user != current_user %>
+          <%= button_to chats_path(user_id: @user.id), method: :post, class: "btn btn--primary", form_class: "button-form" do %>
+            <%= icon "message-circle", size: 18 %> Enviar mensaje
+          <% end %>
+        <% end %>
+        <%= link_to historial_transacciones_path, class: "link-arrow" do %>
+          Historial de transacciones <%= icon "arrow-up-right", size: 16 %>
+        <% end %>
+        <% unless current_user == @user %>
+          <%= link_to new_user_report_path(@user), class: "link-arrow link-muted" do %>
+            <%= icon "flag", size: 16 %> Reportar
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </aside>
 
-<% if @post_activos.any? %>
-  <% @post_activos.each do |post| %>
-    <article>
-      <h3><%= link_to post.titulo, post_path(post) %></h3>
-      <p><%= post.descripcion %></p>
-      <p><strong>Modalidad:</strong> <%= post.modalidad %></p>
-    </article>
+  <div class="stack stack--lg">
+    <%= render "wishlists/wishlist", user: @user %>
+
+    <section class="stack" aria-labelledby="activas-title">
+      <h2 id="activas-title" class="h3 profile__section-title">Publicaciones activas</h2>
+      <% if @post_activos.any? %>
+        <% @post_activos.each_with_index do |post, index| %>
+          <article class="card card--interactive rise-in" style="<%= stagger(index + 1) %>">
+            <div class="card__body">
+              <div class="row row--between">
+                <h3 class="h3"><%= link_to post.titulo, post_path(post), class: "post-card__link" %></h3>
+                <%= estado_badge(post.estado) %>
+              </div>
+              <p class="text-muted"><%= post.descripcion %></p>
+              <dl class="detail-list">
+                <div><dt>Modalidad</dt><dd><%= modalidad_label(post.modalidad) %></dd></div>
+              </dl>
+            </div>
+          </article>
+        <% end %>
+      <% else %>
+        <%= render "shared/empty_state", message: "Este usuario no tiene publicaciones activas.", icon_name: "book-open" %>
+      <% end %>
+    </section>
+
+    <%= render "users/logros_obtenidos", user: @user %>
+  </div>
+</div>
+
+<p class="mt-8">
+  <%= link_to :back, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver atrás
   <% end %>
-<% else %>
-  <p>Este usuario no tiene publicaciones activas.</p>
-<% end %>
-
-<%= link_to 'Volver atras', :back, class: 'btn btn-secondary' %>
+</p>

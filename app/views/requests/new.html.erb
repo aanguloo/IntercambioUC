@@ -1,18 +1,25 @@
-<h1>Solicitud de Artículo</h1>
-<%= form_with model: [@post, @request] do |request_form| %>
+<% content_for :title, "Solicitar artículo · IntercambiosUC" %>
 
-<div>
-    <p>Complete el siguiente formulario para solicitar un artículo </p>
-    <p>Articulo solicitado: Completar</p>
-    <%= request_form.label :mensaje %><br>
-    <%= request_form.text_area :mensaje %>
-    <% @request.errors.full_messages_for(:mensaje).each do |message| %>
-        <div><%= message %></div>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Solicitud de artículo", eyebrow: "Nueva solicitud",
+        lead: "Complete el siguiente formulario para solicitar un artículo.", css: "page-header--center" %>
+
+  <div class="panel">
+    <%= form_with model: [@post, @request], html: { class: "form" } do |request_form| %>
+      <p class="notice"><%= icon "book-open", size: 20 %> Artículo solicitado: <strong><%= @post.titulo %></strong></p>
+
+      <div class="field">
+        <%= request_form.label :mensaje, "Mensaje" %>
+        <%= request_form.text_area :mensaje, rows: 4, aria: field_error_aria(@request, :mensaje) %>
+        <%= render "shared/field_error", record: @request, attribute: :mensaje %>
+      </div>
+
+      <div class="form__actions form__actions--start">
+        <%= button_tag type: "submit", class: "btn btn--primary" do %>
+          <%= icon "send", size: 18 %> Enviar solicitud
+        <% end %>
+        <%= link_to "Cancelar", root_path %>
+      </div>
     <% end %>
-</div>
-<div>
-    <%= request_form.submit %>
-</div>
-<% end %>
-
-<%= link_to "Cancelar", root_path %>
+  </div>
+</section>

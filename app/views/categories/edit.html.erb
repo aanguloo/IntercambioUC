@@ -1,0 +1,8 @@
+<% content_for :title, "Editar categoría · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Editar categoría", eyebrow: "Categorías", css: "page-header--center" %>
+  <div class="panel">
+    <%= render "form", submit_label: "Guardar cambios", cancel_path: category_path(@category) %>
+  </div>
+</section>

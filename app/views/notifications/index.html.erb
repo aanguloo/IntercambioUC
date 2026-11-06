@@ -1,24 +1,63 @@
-<h1>Tus Notificaciones</h1>
+<% content_for :title, "Notificaciones · IntercambiosUC" %>
 
-<% if @notifications.any? %>
-  <% @notifications.each do |notification| %>
-    <div class="notification">
-      <p><strong>Solicitante:</strong> <%= notification.request.solicitante.name %></p>
-      <p><%= notification.texto %></p>
-      <p><%= notification.request.estado %></p>
-      <p><%= notification.read ? "Leído" : "No leído" %></p>
-      <small><%= time_ago_in_words(notification.created_at) %> atrás</small>
-      <% unless notification.read? %>
-        <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch %>
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Tus notificaciones", eyebrow: "Centro de notificaciones",
+        lead: "Revisa solicitudes, confirmaciones y actualizaciones de tus intercambios en San Joaquín." %>
+
+  <% if @notifications.any? %>
+    <div class="stack">
+      <% @notifications.each do |notification| %>
+        <article class="card notification <%= 'notification--unread' unless notification.read? %>">
+          <span class="icon-tile"><%= icon(notification.read? ? "circle-check" : "bell", size: 22) %></span>
+
+          <div class="notification__body">
+            <% if notification.report %>
+              <div class="row row--between">
+                <h2 class="notification__title">Nuevo reporte de conducta</h2>
+                <span class="badge badge--danger"><%= notification.report.status.humanize %></span>
+              </div>
+              <p>Motivo: <%= t("reports.reasons.#{notification.report.reason}", default: notification.report.reason.humanize) %></p>
+              <p class="text-muted">Usuario reportado: <%= notification.report.reported_user.name %></p>
+            <% elsif notification.request %>
+              <div class="row row--between">
+                <h2 class="notification__title">Solicitante: <%= notification.request.solicitante.name %></h2>
+                <%= estado_badge(notification.request.estado_legible) %>
+              </div>
+              <p><%= notification.texto %></p>
+            <% end %>
+
+            <div class="row row--between notification__footer">
+              <p class="notification__meta">
+                <span class="<%= notification.read? ? '' : 'notification__dot' %>"><%= notification.read? ? "Leído" : "No leído" %></span>
+                · Hace <%= time_ago_in_words(notification.created_at) %>
+              </p>
+              <div class="row">
+                <% unless notification.read? %>
+                  <%= button_to "Marcar como leída", mark_as_read_notification_path(notification), method: :patch,
+                        class: "btn btn--ghost btn--sm", form_class: "button-form" %>
+                <% end %>
+                <% if notification.report %>
+                  <%= link_to admin_report_path(notification.report), class: "link-arrow" do %>
+                    Ver reporte <%= icon "arrow-up-right", size: 16 %>
+                  <% end %>
+                <% elsif notification.request %>
+                  <%= link_to post_request_path(notification.request.post, notification.request), class: "link-arrow" do %>
+                    Ver solicitud <%= icon "arrow-up-right", size: 16 %>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </article>
       <% end %>
-      <p>
-        <%= link_to "Ver solicitud", post_request_path(notification.request.post, notification.request) %>
-      </p>
-
     </div>
+  <% else %>
+    <%= render "shared/empty_state", message: "No tienes notificaciones.", icon_name: "bell" %>
   <% end %>
-<% else %>
-  <p>No tienes notificaciones.</p>
-<% end %>
 
-<%= link_to "Volver", root_path, class: "btn primary" %>
+  <p class="mt-8">
+    <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver
+    <% end %>
+  </p>
+</section>

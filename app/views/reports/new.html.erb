@@ -1,0 +1,33 @@
+<% content_for :title, "Reportar · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Reportar", eyebrow: "Cuida la comunidad", css: "page-header--center",
+        lead: "Cuéntanos qué ocurrió. El equipo revisará el reporte." %>
+  <div class="panel">
+    <%= form_with model: @report, url: polymorphic_path([@reportable, :reports]), html: { class: "form" } do |f| %>
+      <% if @report.errors.any? %>
+        <div class="notice notice--danger errors" role="alert">
+          <%= icon "info", size: 20 %>
+          <ul><% @report.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %></ul>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= f.label :reason, "Motivo" %>
+        <%= f.select :reason, Report.reasons.keys.map { |r| [t("reports.reasons.#{r}", default: r.humanize), r] }, { prompt: "Selecciona un motivo" } %>
+      </div>
+
+      <div class="field">
+        <%= f.label :description, "Describe lo ocurrido" %>
+        <%= f.text_area :description, rows: 5 %>
+      </div>
+
+      <div class="form__actions form__actions--start">
+        <%= button_tag type: "submit", class: "btn btn--danger" do %>
+          <%= icon "flag", size: 18 %> Enviar reporte
+        <% end %>
+        <%= link_to "Volver al inicio", root_path %>
+      </div>
+    <% end %>
+  </div>
+</section>

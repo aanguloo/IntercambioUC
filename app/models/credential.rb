@@ -9,4 +9,20 @@ class Credential < ApplicationRecord
     message: "Solo se acepta correo institucional" }
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+
+  def admin?
+    role == "administrador"
+  end
+
+  def student?
+    role == "estudiante"
+  end
+
+  def active_for_authentication?
+    super && !user.suspended?
+  end
+
+  def inactive_message
+    !user.suspended? ? super : :suspended
+  end
 end

@@ -1,0 +1,26 @@
+<header class="site-header">
+  <nav class="container navbar" aria-label="Cuenta">
+    <%= link_to root_path, class: "brand" do %>
+      <span class="brand__emblem"><%= icon "arrow-left-right", size: 24 %></span>
+      IntercambiosUC
+    <% end %>
+
+    <div class="navbar__session">
+      <%= render "shared/theme_toggle" %>
+      <% if credential_signed_in? %>
+        <span class="navbar__user">Sesión iniciada como <strong><%= current_credential.user.name %></strong></span>
+        <%= link_to chats_path, class: "navbar__inbox" do %>
+          Bandeja de entrada
+          <% unread = current_user.unread_messages_count %>
+          <span class="badge badge--count <%= 'badge--pulse' if unread.positive? %>"><%= unread %><span class="visually-hidden"> mensajes sin leer</span></span>
+        <% end %>
+        <%= link_to "Editar cuenta", edit_credential_registration_path %>
+        <%= button_to "Cerrar sesión", destroy_credential_session_path, method: :delete, class: "btn btn--ghost btn--sm", form_class: "button-form" %>
+      <% else %>
+        <%= link_to "Iniciar sesión", new_credential_session_path %>
+        <%= link_to "Registrarse", new_credential_registration_path, class: "btn btn--primary btn--sm" %>
+      <% end %>
+    </div>
+  </nav>
+  <%= render "shared/subnav" %>
+</header>

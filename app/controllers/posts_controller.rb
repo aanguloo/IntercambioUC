@@ -4,7 +4,7 @@ class PostsController < ApplicationController
   before_action :authorize_owner!, only: [ :edit, :update, :destroy ]
 
   def index
-    @q = Post.ransack(params[:q])
+    @q = Post.en_catalogo.ransack(params[:q])
     @posts = @q.result.includes(:category).order(created_at: :desc)
   end
 
@@ -61,7 +61,7 @@ class PostsController < ApplicationController
     end
 
      def authorize_owner!
-       unless @post.user == current_user
+       unless @post.user == current_user || current_user.credential.role == "administrador"
          redirect_to posts_path, alert: "No autorizado"
        end
     end

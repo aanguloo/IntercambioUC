@@ -1,0 +1,23 @@
+<%# Tarjeta de publicación. Locals: post, index (entrada escalonada), heading (:h2/:h3, por defecto :h3). %>
+<% cover = post_cover(post) %>
+<article class="card card--interactive post-card rise-in" style="<%= stagger(local_assigns.fetch(:index, 0)) %>">
+  <div class="post-card__media <%= 'skeleton' if cover %>">
+    <% if cover %>
+      <%= image_tag cover.file, alt: "", loading: "lazy", decoding: "async" %>
+    <% else %>
+      <div class="post-card__placeholder"><%= icon "image", size: 40 %></div>
+    <% end %>
+    <span class="post-card__badge"><%= modalidad_badge(post.modalidad) %></span>
+  </div>
+
+  <div class="post-card__body">
+    <%= content_tag local_assigns.fetch(:heading, :h3), class: "post-card__title" do %>
+      <%= link_to post.titulo, post_path(post), class: "post-card__link" %>
+    <% end %>
+    <% if post.descripcion.present? %>
+      <p class="post-card__desc"><%= truncate(post.descripcion, length: 100) %></p>
+    <% end %>
+    <p class="post-card__meta"><%= category_name(post) %><% if post.user %> · <%= post.user.name %><% end %></p>
+    <p class="post-card__footer link-arrow" aria-hidden="true">Ver más <%= icon "arrow-up-right", size: 16 %></p>
+  </div>
+</article>

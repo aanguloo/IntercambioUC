@@ -1,0 +1,41 @@
+<% content_for :title, "Administración · IntercambiosUC" %>
+
+<%= render "shared/page_header", title: "Panel de administración", eyebrow: "Administración" %>
+
+<div class="grid grid--stats">
+  <% [
+       [ "user-round", "Usuarios registrados", @cantidad_usuarios ],
+       [ "star", "Usuarios con calificación baja", @cantidad_usuarios_baja_calificacion ],
+       [ "log-out", "Usuarios suspendidos", @cantidad_usuarios_suspendidos ],
+       [ "book-open", "Categorías", @cantidad_categorias ],
+       [ "image", "Publicaciones", @cantidad_posts ],
+       [ "flag", "Reportes", @cantidad_reportes ]
+     ].each do |icon_name, label, value| %>
+    <article class="card stat">
+      <span class="icon-tile"><%= icon icon_name, size: 22 %></span>
+      <p class="stat__value"><%= value %></p>
+      <p class="stat__label"><%= label %></p>
+    </article>
+  <% end %>
+</div>
+
+<nav class="grid grid--4 mt-8" aria-label="Secciones de administración">
+  <% [
+       [ "book-open", "Categorías", "Crea y edita las categorías del catálogo.", categories_path ],
+       [ "star", "Usuarios con calificación baja", "Revisa perfiles con reputación menor a 3.", admin_low_rated_path ],
+       [ "log-out", "Usuarios suspendidos", "Reactiva cuentas suspendidas (sin recuperar sus publicaciones).", admin_suspended_path ],
+       [ "flag", "Reportes", "Gestiona los reportes de conducta y contenido.", admin_reports_path ]
+     ].each do |icon_name, title, text, path| %>
+    <article class="card card--interactive feature">
+      <%= icon icon_name, size: 28, css: "feature__icon" %>
+      <h2 class="feature__title"><%= link_to title, path, class: "post-card__link" %></h2>
+      <p class="feature__text"><%= text %></p>
+    </article>
+  <% end %>
+</nav>
+
+<p class="mt-8">
+  <%= link_to root_path, class: "link-arrow link-arrow--back" do %>
+    <%= icon "arrow-left", size: 16 %> Volver
+  <% end %>
+</p>

@@ -1,69 +1,31 @@
-<h1> Editar Publicación </h1>
-<%= form_with model: @post do |form| %>
-<div>
-    <div>
-        <%= form.label :Titulo %><br>
-        <%= form.text_field :titulo %>
-        <% @post.errors.full_messages_for(:titulo).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    <div>
-        <%= form.label :Modalidad %><br>
-        <%= form.select :modalidad, [["Préstamo", "prestamo"], ["Intercambio", "intercambio"]], { include_blank: "Selecciona" } %>
-        <% @post.errors.full_messages_for(:modalidad).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    <div>
-        <%= form.label :Categoría %><br>
-        <%= form.collection_select :category_id, Category.all, :id, :name,
-            { include_blank: "Selecciona una categoria" } %>
-        <% @post.errors.full_messages_for(:category_id).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
-    
-    <div>
-        <%= form.label :Descripcion %><br>
-        <%= form.text_area :descripcion %>
-        <% @post.errors.full_messages_for(:descripcion).each do |message| %>
-            <div><%= message %></div>
-        <% end %>
-    </div>
+<% content_for :title, "Editar publicación · IntercambiosUC" %>
 
-    <div>
-        <%= form.fields_for :images, @new_image do |image_fields| %>
-            <%= image_fields.label :file, "Agregar una imagen" %>
-            <%= image_fields.file_field :file %>
-            <% image_fields.object.errors.full_messages_for(:file).each do |message| %>
-                <div><%= message %></div>            
-            <% end %>
-        <% end %>
-    </div>
+<section class="container--narrow stack stack--lg">
+  <%= render "shared/page_header", title: "Editar publicación", eyebrow: "Tu publicación",
+        css: "page-header--center" %>
 
-    <%= form.submit%>
-    </div>
+  <div class="panel rise-in">
+    <%= render "form", submit_label: "Guardar cambios", new_image: @new_image, cancel_path: post_path(@post) %>
+  </div>
 
-    
-</div>
-<% end %>
-
-<%= link_to "Cancelar", post_path(@post) %>
-
-
-<div>
-    <% if @post.images.any? %>
-        <p>Imágenes:</p>
-        <% @post.images.select(&:persisted?).each do |image| %>
-            <div>
+  <% if @post.images.any? %>
+    <section class="panel panel--sm stack" aria-labelledby="imagenes-title">
+      <h2 id="imagenes-title" class="h3">Imágenes</h2>
+      <div class="grid grid--cards">
+        <% @post.images.select(&:persisted?).each_with_index do |image, index| %>
+          <figure class="gallery-item rise-in" style="<%= stagger(index) %>">
             <% if image.file.attached? %>
-            <%= image_tag url_for(image.file) %>
+              <div class="skeleton gallery-item__media"><%= image_tag url_for(image.file), alt: "Imagen de #{@post.titulo}", loading: "lazy" %></div>
             <% else %>
-                <span>Sin imagen</span>
+              <div class="gallery-item__media post-card__placeholder"><%= icon "image", size: 32 %><span>Sin imagen</span></div>
             <% end %>
-            <%= button_to "Eliminar", post_image_path(@post, image), method: :delete, data: { turbo_confirm: "¿Quieres eliminar esta imagen?" }, class: "btn btn-danger" %>
-            </div>
+            <%= button_to post_image_path(@post, image), method: :delete, data: { turbo_confirm: "¿Quieres eliminar esta imagen?" },
+                  class: "btn btn--danger btn--sm", form_class: "button-form" do %>
+              <%= icon "trash-2", size: 16 %> Eliminar
+            <% end %>
+          </figure>
         <% end %>
-    <% end %>
-</div>
+      </div>
+    </section>
+  <% end %>
+</section>

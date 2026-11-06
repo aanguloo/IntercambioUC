@@ -1,0 +1,9 @@
+<% content_for :title, "Nueva categoría · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <%= render "shared/page_header", title: "Formulario de categorías", eyebrow: "Nueva categoría",
+        lead: "Ingrese la categoría a agregar.", css: "page-header--center" %>
+  <div class="panel">
+    <%= render "form", submit_label: "Crear categoría", cancel_path: root_path %>
+  </div>
+</section>

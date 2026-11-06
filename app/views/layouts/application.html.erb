@@ -1,10 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
-    <title><%= content_for(:title) || "Proyecto Software" %></title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <title><%= content_for(:title) || "IntercambiosUC" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <%# Turbo no muestra la versión en caché antes de la real: la página nueva entra animada una sola vez. %>
+    <meta name="turbo-cache-control" content="no-preview">
+    <%# Antes de pintar: aplica el tema guardado (theme_controller.js) y prepara las apariciones
+        al hacer scroll (reveal_controller.js), para que el contenido no se vea y luego se anime. %>
+    <%= javascript_tag nonce: true do %>
+      (function (root) {
+        try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+        if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) root.classList.add("reveal-ready");
+      })(document.documentElement);
+    <% end %>
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Proyecto Software">
+    <meta name="application-name" content="IntercambiosUC">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -14,29 +28,30 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="icon" href="/icon.png?v=2" type="image/png">
+    <link rel="apple-touch-icon" href="/icon.png?v=2">
 
+    <%= preload_link_tag "dm-sans-latin-wght.woff2", as: "font", type: "font/woff2", crossorigin: "anonymous" %>
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-  <% if credential_signed_in? %>
-    <p>Logged in as <%= current_credential.user.name %></p>
-    <%= link_to "Bandeja de entrada (#{current_user.unread_messages_count})", chats_path %>
-    <%= link_to "Edit", edit_credential_registration_path %>
-    <%= button_to "Sign out", destroy_credential_session_path, method: :delete %>
-  <% else %>
-    <%= link_to "Sign in", new_credential_session_path %>
-    <%= link_to "Sign up", new_credential_registration_path %>
-  <% end %>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <%= render "shared/navbar" %>
+    <%= render "shared/flash" %>
 
-  <p class="notice"><%= notice %></p>
-  <p class="alert"><%= alert %></p>
+    <main id="contenido" class="<%= content_for(:main_class).presence || 'site-main' %>" data-controller="reveal">
+      <% if content_for?(:full_bleed) %>
+        <%= yield %>
+      <% else %>
+        <div class="container">
+          <%= yield %>
+        </div>
+      <% end %>
+    </main>
 
-  <%= yield %>
+    <%= render "shared/footer" %>
   </body>
 </html>

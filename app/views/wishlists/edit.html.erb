@@ -1,0 +1,48 @@
+<% content_for :title, "Lista de deseos · IntercambiosUC" %>
+
+<section class="container--narrow">
+  <p class="mb-6">
+    <%= link_to mi_perfil_path, class: "link-arrow link-arrow--back" do %>
+      <%= icon "arrow-left", size: 16 %> Volver atrás
+    <% end %>
+  </p>
+
+  <%= render "shared/page_header", title: (@wishlist.persisted? ? "Editar mi lista de deseos" : "Crear mi lista de deseos"),
+        eyebrow: "Lista de deseos", lead: "Cuenta qué materiales o servicios estás buscando." %>
+
+  <div class="panel">
+    <%= form_with model: @wishlist, url: wishlist_path, method: :patch, html: { class: "form" } do |f| %>
+      <% if @wishlist.errors.any? %>
+        <div class="notice notice--danger" role="alert">
+          <%= icon "info", size: 20 %>
+          <ul><% @wishlist.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %></ul>
+        </div>
+      <% end %>
+
+      <h2 class="h3">Items de la lista de deseos</h2>
+
+      <div data-controller="nested-form" class="stack">
+        <div data-nested-form-target="container" class="stack">
+          <%= f.fields_for :wishlist_items do |item| %>
+            <%= render "wishlists/item_fields", item: item %>
+          <% end %>
+        </div>
+
+        <template data-nested-form-target="template">
+          <%= f.fields_for :wishlist_items, WishlistItem.new, child_index: "NEW_RECORD" do |item| %>
+            <%= render "wishlists/item_fields", item: item %>
+          <% end %>
+        </template>
+
+        <div>
+          <button type="button" class="btn btn--ghost btn--sm" data-action="nested-form#add">Agregar más</button>
+        </div>
+      </div>
+
+      <div class="form__actions form__actions--start">
+        <%= f.submit(@wishlist.persisted? ? "Guardar cambios" : "Crear lista de deseos", class: "btn btn--primary") %>
+        <%= link_to "Cancelar", mi_perfil_path %>
+      </div>
+    <% end %>
+  </div>
+</section>
