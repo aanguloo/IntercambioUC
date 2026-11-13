@@ -52,7 +52,6 @@
     </section>
 
     <% if own_post %>
-      <p class="notice"><%= icon "info", size: 20 %> No puedes solicitar tu propia publicación.</p>
       <div class="row">
         <%= link_to new_post_image_path(@post), class: "btn btn--ghost" do %>
           <%= icon "image-plus", size: 18 %> Agregar imagen
