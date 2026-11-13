@@ -2,6 +2,8 @@ class RequestsController < ApplicationController
   before_action :authenticate_credential!, only: [ :new, :create, :index, :show, :accept, :reject, :confirm, :cancel ]
   before_action :set_request, only: [ :show, :accept, :reject, :confirm ]
   before_action :authorize_solicitado!, only: [ :accept, :reject ]
+  before_action :set_post, only: [ :new, :create ]
+  before_action :prevent_own_post_request, only: [ :new, :create ]
 
   def index
     @requests = Request.active
@@ -15,12 +17,10 @@ class RequestsController < ApplicationController
   end
 
   def new
-    @post = Post.find(params[:post_id])
     @request = Request.new(post: @post)
   end
 
   def create
-    @post = Post.find(params[:post_id])
     @request = Request.new(request_params)
     @request.estado = "Pendiente"
     @request.solicitante = current_user
@@ -86,6 +86,15 @@ class RequestsController < ApplicationController
     def request_params
       params.require(:request).permit(:mensaje)
     end
+
+  def set_post
+    @post = Post.find(params[:post_id])
+  end
+
+  # El dueño de la publicación no puede solicitarla: se le devuelve a la publicación.
+  def prevent_own_post_request
+    redirect_to post_path(@post) if @post.user == current_user
+  end
 
   def set_request
     @request = Request.find(params[:id])
