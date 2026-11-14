@@ -8,7 +8,7 @@ class Credential < ApplicationRecord
   validates :email, format: { with: /\A[^@\s]+@(estudiante\.uc\.cl|uc\.cl)\z/,
     message: "Solo se acepta correo institucional" }
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable
+         :rememberable, :validatable
 
   def admin?
     role == "administrador"

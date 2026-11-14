@@ -1,0 +1,6 @@
+
+
+es:
+  devise:
+    failure:
+      suspended: "Tu cuenta ha sido suspendida. Por favor, contacta con el soporte para más información."
