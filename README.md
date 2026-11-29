@@ -133,14 +133,3 @@ Después de correr los tests, el reporte de cobertura queda en `coverage/index.h
 
 ---
 
-## Documentación
-
-En la carpeta [`docs/`](docs/) están:
-
-- Diagrama Entidad-Relación
-- Historias de Usuario
-- Lógica de las Historias de Usuario
-- Reglamento Interno del Equipo
-
----
-
